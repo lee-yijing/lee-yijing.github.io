@@ -463,7 +463,9 @@
     .sheet{padding:9px 12px 8px}
     .sheetbtns .cbtn{min-height:35px}
   }
-  @media (max-height:640px){
+  /* 620, not 640: a 480x640 embed (itch / Game Jolt) keeps the rule
+     line, progress and invite-code footer inside the frame */
+  @media (max-height:620px){
     .subtitle{display:none}
     .rule{display:none}
     .progress{display:none}
@@ -495,21 +497,23 @@
     .langseg button{padding:2px 6px}
     .fsbtn{width:30px;height:30px;min-height:30px;font-size:16px}
   }
-  /* ---------- desktop: a centred, width-capped stage ----------
-     The whole game sits on one centred stage whose width follows the
-     board: the board is at most 1.28x as wide as it is tall (capped
-     at 960px), and the header, info row, message and keys share
-     exactly that width, with comfortable empty space at the sides.
-     The chrome rows have fixed heights totalling 144px with padding
-     and gaps, which is what the width formula subtracts, so board
-     and chrome stay the same width at any window size, fullscreen
-     included. Everything fits one screen. */
+  /* ---------- desktop & fullscreen: a smaller centred stage ----------
+     The board no longer fills the space between the top info and
+     the bottom keys: it takes about 74% of that height (and at most
+     1.28x as wide as tall, capped at 760px), centred with calm
+     background on all four sides, so bridges stay short instead of
+     stretching across a full screen. The header, info row, message
+     and keys share exactly the board's width. The chrome rows have
+     fixed heights totalling 165px with padding and gaps, which is
+     what the width formula subtracts (0.947 = 1.28 x 0.74), so
+     board and chrome stay the same width at any window size,
+     fullscreen included. Everything fits one screen. */
   @media (min-width:900px){
     .app{
-      width:min(960px,calc((100dvh - 144px)*1.28 + 16px),97vw);
+      width:min(760px,calc((100dvh - 165px)*0.947 + 16px),94vw);
       padding:7px 8px calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
       column-gap:8px;row-gap:3px;
-      grid-template-rows:29px 25px minmax(0,1fr) 21px 43px;
+      grid-template-rows:29px 25px 18px minmax(0,1fr) 21px 43px;
     }
     header{grid-row:1}
     h1{font-size:20px}
@@ -518,30 +522,35 @@
     .seal.seal-en{font-size:9px}
     .langseg button{padding:3px 14px;font-size:12.5px;min-height:24px}
     .soundbtn{width:33px;height:26px;min-height:26px;font-size:14px}
-    /* stats, chapter/score, progress and rule share one row, all
-       inside the stage width; chip labels give way to their icons
-       so the rule keeps room to read in full */
-    .stats{grid-column:1/4;grid-row:2;gap:5px}
-    .chip{padding:2px 5px}
+    /* stats and chapter/score share one row inside the stage width
+       and the rule gets its own full-width row under them, so
+       nothing overlaps or truncates on the narrower stage; the
+       level chip gives way (the chapter tag already says 1-1) and
+       chip labels give way to their icons */
+    .stats{grid-column:1/6;grid-row:2;gap:5px}
+    .stats .chip:first-child{display:none}
+    .chip{padding:2px 4px}
     .chip .lab{display:none}
-    .chip .val{font-size:14px}
-    .levelrow{grid-column:4/7;grid-row:2}
-    .chaptertag{font-size:13px;padding:3px 12px}
-    .scorebox{font-size:12.5px}
-    .scorebox b{font-size:15px}
-    .progress{grid-column:7/8;grid-row:2;height:5px}
-    .rule{grid-column:8/-1;grid-row:2;font-size:12px}
-    .boardzone{grid-row:3}
+    .chip .val{font-size:13.5px}
+    .levelrow{grid-column:6/12;grid-row:2}
+    .chaptertag{font-size:12.5px;padding:3px 10px}
+    .scorebox{font-size:12px}
+    .scorebox b{font-size:14px}
+    .progress{grid-column:12/-1;grid-row:2;height:5px}
+    .rule{grid-column:1/-1;grid-row:3;font-size:12px;text-align:center}
+    .boardzone{grid-row:4}
     .board{
+      width:min(100cqw,94.7cqh);
+      height:min(74cqh,112cqw);
       border-radius:22px;
       box-shadow:0 18px 44px rgba(70,90,160,.30),inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1.5px rgba(120,140,190,.12);
     }
     .fsbtn{width:34px;height:34px;min-height:34px;font-size:18px}
     .fsbtn:hover{filter:brightness(1.05)}
-    .msg{grid-column:1/8;grid-row:4;min-height:19px;font-size:13.5px}
-    footer{grid-column:8/-1;grid-row:4;font-size:10.5px}
+    .msg{grid-column:1/8;grid-row:5;min-height:19px;font-size:13.5px}
+    footer{grid-column:8/-1;grid-row:5;font-size:10.5px}
     footer .code{font-size:11.5px;min-height:19px;padding:0 7px}
-    .controls{grid-row:5;width:100%;justify-self:center;gap:8px}
+    .controls{grid-row:6;width:100%;justify-self:center;gap:8px}
     .controls .cbtn,.diffbtn{min-height:43px;font-size:15px;border-radius:14px}
     .cbtn small{font-size:10.5px}
     .diffbtn .diffsub{font-size:10px}
@@ -550,17 +559,47 @@
     .lvlbtn{min-height:52px;font-size:17px}
     .celebrate{width:min(78vw,340px)}
   }
-  /* short desktop windows (laptop with browser bars): type steps
-     down a touch; row heights stay put so the stage width formula
-     above keeps board and chrome exactly the same width */
+  /* short desktop windows (laptop with browser bars): the stage is
+     narrower because it follows the height, so the subtitle and
+     then the seal give way before the title or tools can overflow;
+     row heights stay put so the stage width formula above keeps
+     board and chrome exactly the same width */
+  @media (min-width:900px) and (max-height:760px){
+    .subtitle{display:none}
+  }
   @media (min-width:900px) and (max-height:700px){
     h1{font-size:19px}
     .msg{font-size:13px}
     .controls .cbtn,.diffbtn{font-size:14px}
   }
+  @media (min-width:900px) and (max-height:560px){
+    .seal{display:none}
+    .langseg button{padding:3px 9px}
+  }
   @media (max-width:899px) and (min-height:700px){
     .msg{min-height:22px;font-size:14px}
     .controls .cbtn,.diffbtn{min-height:48px;font-size:15px}
+  }
+  /* ---------- embeds & squarish windows: same smaller stage ----------
+     A 480x640 embed (itch / Game Jolt), a tablet or a narrow
+     desktop window is much squarer than a phone in portrait
+     (aspect 0.6 or wider, but not a short landscape phone). Those
+     get the desktop treatment: the whole game is one centred stage
+     the width of the board, the board takes about 74% of the
+     height left between the top info and the bottom keys, and the
+     keys stay inside the frame instead of below the fold. The
+     width formula subtracts roughly 156px of chrome rows; the
+     board's own 74cqh height cap does the exact work. Phone
+     portrait (aspect under 0.6) keeps the full-size board. */
+  @media (max-width:899px) and (min-height:521px) and (min-aspect-ratio:3/5){
+    .app{width:min(600px,calc((100dvh - 156px)*0.947 + 4px),94vw)}
+    .board{
+      width:min(100cqw,94.7cqh);
+      height:min(74cqh,112cqw);
+    }
+  }
+  @media (max-width:820px) and (min-height:521px) and (min-aspect-ratio:3/5){
+    .subtitle{display:none}
   }
   /* short landscape (fullscreen phone): keep the whole stage, chrome
      included, as one centred column the width of the board */
@@ -1222,8 +1261,15 @@ function renderBoard(){
      stroke in CSS; S scales the drawn radii and offsets here.
      Platform centres and the nearest-platform tap reach are
      unchanged, so picking stays accurate. Sparse levels also cap
-     the disc radius, so a few-platform level is not all disc. */
-  var S=bw>0?Math.max(0.42,Math.min(0.88,320/bw)):0.8;
+     the disc radius, so a few-platform level is not all disc.
+     On the smaller centred stage (desktop, fullscreen, embeds —
+     the same conditions as the CSS) discs and bridges draw a
+     further step finer and smaller, about 7.9px bridge decks
+     instead of 9.6px; phone portrait keeps the bolder art. */
+  var shrinkStage=window.innerWidth>=900||
+    (window.innerHeight>520&&window.innerWidth>=window.innerHeight*0.6);
+  var S=bw>0?Math.max(shrinkStage?0.36:0.42,
+    Math.min(0.88,(shrinkStage?262:320)/bw)):0.8;
   board.style.setProperty("--artS",S.toFixed(3));
   var R=Math.min(L.platR,7.0)*S,CR=Math.min(L.castleR,8.2)*S;
   /* The board's proportions are clamped in CSS (near square) and
