@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>Maze Treasure · One Stroke</title>
+<title>Bridgebound · One-Stroke Bridge Treasure</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+SC:wght@400;500;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
@@ -580,8 +580,8 @@
 <div class="app">
   <header>
     <div class="titlebox">
-      <h1 id="gameTitle">Maze Treasure</h1>
-      <div class="subtitle" id="gameSubtitle">One Stroke · Sky Bridges</div>
+      <h1 id="gameTitle">Bridgebound</h1>
+      <div class="subtitle" id="gameSubtitle">One-Stroke Bridge Treasure</div>
     </div>
     <div class="seal seal-en" id="seal" aria-hidden="true">PLAY</div>
     <div class="headtools">
@@ -608,7 +608,7 @@
   <div class="rule" id="ruleLine"></div>
 
   <div class="boardzone">
-    <div class="board ch0" id="board" role="application" aria-label="Maze board">
+    <div class="board ch0" id="board" role="application" aria-label="Bridgebound board">
       <svg id="svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div class="hero" id="hero"><svg viewBox="0 0 60 74" aria-hidden="true"><defs>
         <radialGradient id="heroHalo" cx="50%" cy="50%" r="50%">
@@ -732,8 +732,8 @@
 /* ================= i18n ================= */
 var LANG = "en"; /* English by default; a manual choice is remembered */
 var STR = {
-  title:{zh:"迷宫探险·一笔画",en:"Maze Treasure"},
-  subtitle:{zh:"悬浮桥探宝",en:"One Stroke · Sky Bridges"},
+  title:{zh:"悬桥寻宝",en:"Bridgebound"},
+  subtitle:{zh:"一笔画",en:"One-Stroke Bridge Treasure"},
   seal:{zh:"游戏",en:"PLAY"},
   level:{zh:"关卡",en:"Level"}, stars:{zh:"星星",en:"Stars"},
   gems:{zh:"宝石",en:"Gems"}, streak:{zh:"连过",en:"Streak"},
@@ -1882,7 +1882,7 @@ function makeShareCard(){
   x.fillStyle="#8a94b8";
   x.font=LANG==="en"?"600 40px 'Baloo 2',sans-serif"
                     :"700 42px 'Noto Sans SC',sans-serif";
-  x.fillText(LANG==="en"?"ONE STROKE · SKY BRIDGES":"悬浮桥 · 一笔画到城堡",540,252);
+  x.fillText(LANG==="en"?"ONE-STROKE BRIDGE TREASURE":"一笔画",540,252);
   x.font="230px serif";x.fillText("🏰",540,540);
   x.font="110px serif";x.fillStyle="#e3e8f4";
   var starStr="";
@@ -1916,7 +1916,7 @@ function saveCard(){
   if(!shareCanvas)return;
   var a=document.createElement("a");
   a.href=shareCanvas.toDataURL("image/png");
-  a.download="maze-treasure-"+(lastWin.diff||DIFF)+"-"+levelLabel(lastWin.idx)+".png";
+  a.download="bridgebound-"+(lastWin.diff||DIFF)+"-"+levelLabel(lastWin.idx)+".png";
   document.body.appendChild(a);a.click();a.remove();
   setMsg("cardSaved");
 }
@@ -1928,7 +1928,7 @@ function shareCard(){
     " ★".repeat(lastWin.stars)+" "+lastWin.total+
     (LANG==="en"?" pts · Muse invite code A6WCEK":"分 · Muse 邀请码 A6WCEK");
   shareCanvas.toBlob(function(blob){
-    var file=blob?new File([blob],"maze-treasure.png",{type:"image/png"}):null;
+    var file=blob?new File([blob],"bridgebound.png",{type:"image/png"}):null;
     if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
       navigator.share({files:[file],text:text}).catch(function(){});
     }else if(navigator.share){
@@ -1964,13 +1964,13 @@ function renderHUD(){
 function renderTexts(){
   document.documentElement.lang=LANG==="en"?"en":"zh-CN";
   document.body.className="lang-"+LANG;
-  document.title=LANG==="en"?"Maze Treasure · One Stroke":"迷宫探险·一笔画";
+  document.title=LANG==="en"?"Bridgebound · One-Stroke Bridge Treasure":"悬桥寻宝 · 一笔画";
   $("gameTitle").textContent=t("title");
   $("gameSubtitle").textContent=t("subtitle");
   var seal=$("seal");seal.textContent=t("seal");
   seal.className="seal"+(LANG==="en"?" seal-en":"");
   $("soundBtn").setAttribute("aria-label",LANG==="en"?"Sound on/off":"声音开关");
-  board.setAttribute("aria-label",LANG==="en"?"Maze board":"迷宫棋盘");
+  board.setAttribute("aria-label",LANG==="en"?"Bridgebound board":"悬桥寻宝棋盘");
   $("shareImg").alt=LANG==="en"?"Share card":"分享成绩卡";
   $("exitShareImg").alt=LANG==="en"?"Share card":"分享成绩卡";
   document.querySelectorAll("[data-i18n]").forEach(function(n){
