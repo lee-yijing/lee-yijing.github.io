@@ -465,20 +465,24 @@
   @media (max-width:380px){
     .chip .lab{display:none}
   }
-  /* ---------- desktop: board fills the height, keys stay short ----------
-     On a wide screen the phone layout stretched the five bottom keys
-     across the whole window and left the board stranded in the middle
-     with wide empty sides. Desktop instead: the top info merges into
-     two compact rows (stats beside the chapter/score, progress beside
-     the rule) so the board gets the height back, the board itself is
-     wider for its height, and the bottom keys sit in a short centred
-     row of moderate height. Everything still fits one screen; the
-     phone layout below 900px is untouched. */
+  /* ---------- desktop: a centred, width-capped stage ----------
+     The board used to stretch to 2.05x its height across almost the
+     whole window: bridges looked thick, the middle was one big empty
+     sky, and the top info and bottom keys ran wider than the board.
+     Desktop now keeps the whole game on one centred stage whose width
+     follows the board: the board is 1.75x as wide as it is tall
+     (capped at 1100px), and the header, info row, message and keys
+     share exactly that width, with comfortable empty space at the
+     sides. The chrome rows have fixed heights totalling 144px with
+     padding and gaps, which is what the width formula subtracts, so
+     board and chrome stay the same width at any window size.
+     Everything still fits one screen; phones below 900px untouched. */
   @media (min-width:900px){
     .app{
-      padding:5px 8px calc(5px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      width:min(1100px,calc((100dvh - 144px)*1.75 + 16px),97vw);
+      padding:7px 8px calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
       column-gap:8px;row-gap:3px;
-      grid-template-rows:auto auto minmax(0,1fr) auto auto;
+      grid-template-rows:29px 25px minmax(0,1fr) 21px 43px;
     }
     header{grid-row:1}
     h1{font-size:20px}
@@ -487,57 +491,68 @@
     .seal.seal-en{font-size:9px}
     .langseg button{padding:3px 14px;font-size:12.5px;min-height:24px}
     .soundbtn{width:33px;height:26px;min-height:26px;font-size:14px}
-    /* stats, chapter/score, progress and rule share one row */
-    .stats{grid-column:1/5;grid-row:2;gap:6px}
-    .chip{padding:2px 8px}
-    .chip .lab{font-size:11px}
+    /* stats, chapter/score, progress and rule share one row, all
+       inside the stage width; chip labels give way to their icons
+       so the rule keeps room to read in full */
+    .stats{grid-column:1/4;grid-row:2;gap:5px}
+    .chip{padding:2px 5px}
+    .chip .lab{display:none}
     .chip .val{font-size:14px}
-    .levelrow{grid-column:5/8;grid-row:2}
+    .levelrow{grid-column:4/7;grid-row:2}
     .chaptertag{font-size:13px;padding:3px 12px}
     .scorebox{font-size:12.5px}
     .scorebox b{font-size:15px}
-    .progress{grid-column:8/9;grid-row:2;height:5px}
-    .rule{grid-column:9/-1;grid-row:2;font-size:12px}
+    .progress{grid-column:7/8;grid-row:2;height:5px}
+    .rule{grid-column:8/-1;grid-row:2;font-size:12px}
     .boardzone{grid-row:3}
-    .board{border-radius:20px}
-    /* desktop refinement: discs, bridges and roads draw at 0.64x
+    .board{
+      width:min(100cqw,175cqh);
+      height:min(100cqh,57.14cqw);
+      border-radius:22px;
+      box-shadow:0 18px 44px rgba(70,90,160,.30),inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1.5px rgba(120,140,190,.12);
+    }
+    /* desktop refinement: discs, bridges and roads draw at 0.5x
        (stroke widths here, radii/offsets in renderBoard) so the
-       wide board looks delicate, not crowded. Board size, layout
-       and tap targets are unchanged; phones keep the chunky art. */
-    .bridge-shadow{stroke-width:3.2}
-    .bridge-side{stroke-width:2.88}
-    .bridge-top{stroke-width:2.43}
-    .bridge-center{stroke-width:.54;stroke-dasharray:1.1 1.1}
-    .plank{stroke-width:.29}
-    .rope{stroke-width:.28}
-    .log-body{stroke-width:2.3}
-    .log-under{stroke-width:2.62}
-    .log-shine{stroke-width:.77}
-    .log-bark{stroke-width:.29;stroke-dasharray:1.35 1.66}
-    .log-ring{stroke-width:.26}
-    .plank-deck{stroke-width:2.94}
-    .plank-under{stroke-width:3.26}
-    .plank-line{stroke-width:.22}
-    .plank-beam{stroke-width:.46}
-    .rope-main{stroke-width:.51}
-    .rope-slat{stroke-width:.77}
-    .bridge.castle .rope{stroke-width:.32}
-    .edge-gold{stroke-width:1.6}
-    .edge-hint{stroke-width:1.6;stroke-dasharray:1.47 1.09}
-    .plat-top{stroke-width:.42}
-    .plat-inner{stroke-width:.19}
-    .plat-plank{stroke-width:.2}
-    .plat-rim{stroke-width:.59;stroke-dasharray:1.54 1.09}
-    .castle-top{stroke-width:.45}
-    .castle-inner{stroke-width:.22}
-    .castle-rim{stroke-width:.96}
-    .bridgehead-rim{stroke-width:.74;stroke-dasharray:1.41 .9}
-    .node-ring{stroke-width:.42}
-    .undofloat{top:12px;right:12px;width:56px;height:56px;min-height:56px;font-size:24px}
+       smaller board looks delicate, not crowded. Tap targets are
+       unchanged; phones keep the chunky art. */
+    .bridge-shadow{stroke-width:2.5}
+    .bridge-side{stroke-width:2.25}
+    .bridge-top{stroke-width:1.9}
+    .bridge-center{stroke-width:.42;stroke-dasharray:.86 .86}
+    .plank{stroke-width:.23}
+    .rope{stroke-width:.22}
+    .log-body{stroke-width:1.8}
+    .log-under{stroke-width:2.05}
+    .log-shine{stroke-width:.6}
+    .log-bark{stroke-width:.23;stroke-dasharray:1.05 1.3}
+    .log-ring{stroke-width:.2}
+    .plank-deck{stroke-width:2.3}
+    .plank-under{stroke-width:2.55}
+    .plank-line{stroke-width:.17}
+    .plank-beam{stroke-width:.36}
+    .rope-main{stroke-width:.4}
+    .rope-slat{stroke-width:.6}
+    .bridge.castle .rope{stroke-width:.25}
+    .edge-gold{stroke-width:1.25}
+    .edge-hint{stroke-width:1.25;stroke-dasharray:1.15 .85}
+    .plat-top{stroke-width:.33}
+    .plat-inner{stroke-width:.15}
+    .plat-plank{stroke-width:.16}
+    .plat-rim{stroke-width:.46;stroke-dasharray:1.2 .85}
+    .castle-top{stroke-width:.35}
+    .castle-inner{stroke-width:.17}
+    .castle-rim{stroke-width:.75}
+    .bridgehead-rim{stroke-width:.58;stroke-dasharray:1.1 .7}
+    .node-ring{stroke-width:.33}
+    .hero{width:min(13cqw,9.5cqh)}
+    .item{font-size:min(6.2cqw,6.2cqh)}
+    .item.flag{font-size:min(5cqw,5cqh)}
+    .item.lock{font-size:min(3.2cqw,3.2cqh)}
+    .undofloat{top:12px;right:12px;width:52px;height:52px;min-height:52px;font-size:23px}
     .msg{grid-column:1/8;grid-row:4;min-height:19px;font-size:13.5px}
     footer{grid-column:8/-1;grid-row:4;font-size:10.5px}
     footer .code{font-size:11.5px;min-height:19px;padding:0 7px}
-    .controls{grid-row:5;width:min(840px,100%);justify-self:center;gap:10px}
+    .controls{grid-row:5;width:100%;justify-self:center;gap:8px}
     .controls .cbtn,.diffbtn{min-height:43px;font-size:15px;border-radius:14px}
     .cbtn small{font-size:10.5px}
     .diffbtn .diffsub{font-size:10px}
@@ -546,13 +561,13 @@
     .lvlbtn{min-height:52px;font-size:17px}
     .celebrate{width:min(78vw,340px)}
   }
-  /* short desktop windows (laptop with browser bars): shave the chrome
-     a little more so the board keeps its height */
+  /* short desktop windows (laptop with browser bars): type steps
+     down a touch; row heights stay put so the stage width formula
+     above keeps board and chrome exactly the same width */
   @media (min-width:900px) and (max-height:700px){
-    .app{padding-top:3px;row-gap:2px}
     h1{font-size:19px}
-    .msg{min-height:17px;font-size:13px}
-    .controls .cbtn,.diffbtn{min-height:40px;font-size:14px}
+    .msg{font-size:13px}
+    .controls .cbtn,.diffbtn{font-size:14px}
   }
   @media (prefers-reduced-motion:reduce){
     .item .spark,.hero .fig,.hero .halo,.hero.walking .leg,.hero.walking .arm,.cloud,.bridge,.bridge.sway,.node-ring.on,.edge-hint.on,.cbtn.pulse,.undofloat.pulse,.celebrate .cel-stars .st.lit{animation:none}
@@ -1195,11 +1210,11 @@ function loadLevel(idx){
 function renderBoard(){
   var ci=chapterOf(L.idx),ch=CHAPTERS[ci];
   /* Desktop (>=900px, same breakpoint as the CSS): discs, bridges
-     and roads draw at 0.64x for a finer, less crowded picture.
-     Platform centres, board size and the nearest-platform tap
-     reach stay exactly as they are, so picking stays accurate.
-     Phones draw at 1x, untouched. */
-  var S=window.matchMedia("(min-width:900px)").matches?0.64:1;
+     and roads draw at 0.5x for a finer, less crowded picture on
+     the smaller, centred board. Platform centres and the
+     nearest-platform tap reach stay exactly as they are, so
+     picking stays accurate. Phones draw at 1x, untouched. */
+  var S=window.matchMedia("(min-width:900px)").matches?0.5:1;
   var R=L.platR*S,CR=L.castleR*S;
   /* The board fills the middle of the screen: taller than square on
      phones, wider on desktop. Draw the scene in coordinates shaped
