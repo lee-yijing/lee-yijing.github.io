@@ -1,0 +1,1720 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>九子棋游戏｜五角星棋盘益智游戏 · 免费在线玩 · Pentagram Puzzle — Nine Stones</title>
+<meta name="description" content="免费在线玩九子棋：五角星棋盘益智游戏，十个点、九个彩色棋子。选一个空点为起点，沿五角星直线跨过中间点落子，把九个棋子全部放完、只剩一个空点即获胜。Play Nine Stones free online — a pentagram puzzle game where you hop over the middle point and place all nine stones." />
+<meta name="keywords" content="九子棋,九子棋游戏,五角星棋盘,五角星益智游戏,益智游戏,棋类益智,单人益智游戏,脑力游戏,免费在线游戏,在线益智游戏,nine stones,pentagram puzzle,puzzle game,brain teaser,logic puzzle,star puzzle,free online puzzle game,nine pieces puzzle" />
+<meta name="robots" content="index,follow" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="九子棋游戏｜五角星棋盘益智游戏 · Pentagram Puzzle — Nine Stones" />
+<meta property="og:description" content="免费在线玩九子棋：跨过中间点，把九个彩色棋子全部放进五角星棋盘。Play the free pentagram puzzle game online and place all nine stones." />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="九子棋游戏｜五角星棋盘益智游戏 · Pentagram Puzzle — Nine Stones" />
+<meta name="twitter:description" content="免费在线玩九子棋：跨过中间点，把九个彩色棋子全部放进五角星棋盘。Play the free pentagram puzzle game online." />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"九子棋","alternateName":["九子棋游戏","Nine Stones","Pentagram Puzzle"],"description":"免费在线玩九子棋：五角星棋盘益智游戏，十个点、九个彩色棋子，跨过中间点落子，把九子全部放完即获胜。A free online pentagram puzzle game: hop over the middle point and place all nine stones.","genre":["Puzzle","益智游戏"],"gamePlatform":"Web browser","inLanguage":["zh-CN","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root{
+    --gold:#c9971c; --gold-dark:#8a5f0a; --gold-soft:#f3dfae;
+    --ink:#3d2c14; --muted:#7d6a4f;
+    --panel:rgba(255,255,255,.82); --line:rgba(185,138,46,.4);
+    --red:#d92b20;
+  }
+  html,body{margin:0;padding:0;overflow-x:hidden;max-width:100%;
+    -webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  body{
+    min-height:100vh; color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    background:
+      radial-gradient(900px 520px at 50% -14%, #ffffff 0%, transparent 62%),
+      linear-gradient(180deg,#faf6ec 0%,#f6ecd7 58%,#efdfc0 100%);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  /* faint tabletop grain */
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;
+    background:repeating-linear-gradient(93deg, rgba(160,110,40,.045) 0 2px, transparent 2px 26px);}
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:18px 18px 28px;}
+
+  header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+  .titlebox{display:flex;align-items:center;gap:14px;}
+  h1{
+    margin:0;font-family:"Noto Serif SC",serif;font-weight:900;
+    font-size:clamp(34px,5vw,50px);letter-spacing:.14em;line-height:1.05;
+    background:linear-gradient(180deg,#a8741a,#7c5208 75%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  h1 .en{font-family:"Cinzel",serif;letter-spacing:.06em;font-size:.62em;}
+  .seal{
+    flex:none;width:44px;height:44px;border-radius:8px;background:linear-gradient(145deg,#e0483c,#b02a20);
+    color:#fff;font-family:"Noto Serif SC",serif;font-weight:900;font-size:17px;line-height:1.15;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    transform:rotate(4deg);box-shadow:0 4px 14px rgba(176,42,32,.35), inset 0 0 0 2px rgba(255,255,255,.35);
+    writing-mode:vertical-rl;letter-spacing:.1em;
+  }
+  .subtitle{margin:6px 0 0;color:var(--muted);font-size:15px;letter-spacing:.04em;}
+  .headctl{display:flex;gap:10px;align-items:center;padding-top:8px;}
+  .seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.85);}
+  .seg button{
+    border:0;background:transparent;color:var(--muted);padding:9px 16px;min-height:38px;
+    font-size:14px;cursor:pointer;font-family:inherit;
+  }
+  .seg button.on{background:linear-gradient(180deg,#f6d67c,#dfae3e);color:#4a3205;font-weight:700;}
+  .iconbtn{
+    border:1px solid var(--line);background:rgba(255,255,255,.85);color:var(--gold-dark);
+    border-radius:999px;min-width:44px;min-height:38px;padding:8px 12px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;
+    display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  }
+  .iconbtn svg{width:18px;height:18px;flex:none;}
+  .iconbtn.off{opacity:.45;}
+
+  .layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(262px,.58fr);gap:20px;margin-top:16px;align-items:start;}
+  .side{display:grid;gap:18px;}
+  @media (max-width:860px){ .layout{grid-template-columns:minmax(0,1fr);} .side{min-width:0;} }
+
+  /* ---- board: a light wooden disc on the table ---- */
+  .boardcard{
+    position:relative;border:1px solid var(--line);border-radius:24px;padding:10px 10px 12px;
+    background:radial-gradient(620px 620px at 50% 38%, #fffaf0 0%, #f8ead0 62%, #efdcb2 100%);
+    box-shadow:0 18px 40px rgba(122,84,20,.18), inset 0 1px 0 #fff;
+  }
+  .boardbox{position:relative;width:100%;max-width:780px;margin:0 auto;aspect-ratio:1/1;}
+  svg.board{width:100%;height:100%;display:block;touch-action:manipulation;}
+  .status{
+    text-align:center;font-size:clamp(15px,2.2vw,18px);line-height:1.45;
+    width:fit-content;max-width:94%;margin:10px auto 2px;padding:7px 18px;
+    color:var(--gold-dark);letter-spacing:.03em;font-weight:600;
+    background:rgba(255,255,255,.62);border:1px solid rgba(185,138,46,.28);border-radius:999px;
+  }
+  .status.bad{color:#c22e1f;}
+  .status.win{color:#12805c;font-weight:800;}
+
+  /* ---- board foot: stone dish bottom-left, demo button bottom-right ---- */
+  .boardfoot{
+    position:relative;z-index:6;display:flex;justify-content:space-between;align-items:flex-start;
+    gap:14px;margin:-13% 0 0;padding:0 16px;pointer-events:none;
+  }
+  .dishwrap{width:clamp(98px,21%,142px);flex:none;text-align:center;}
+  .bowl{
+    position:relative;margin:0 auto;padding:15px 14px;border-radius:50%/46%;
+    background:
+      radial-gradient(ellipse at 50% 34%, #a9713a 0%, #8a5527 58%, #6d3f1a 100%);
+    box-shadow:
+      inset 0 10px 22px rgba(40,20,4,.55), inset 0 -6px 14px rgba(255,214,150,.35),
+      0 14px 26px rgba(90,55,12,.35);
+  }
+  .bowl::after{content:"";position:absolute;left:6%;right:6%;bottom:-9px;height:16px;border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(90,55,12,.35), transparent 70%);z-index:-1;}
+  .tray{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;justify-items:center;}
+  .tray i{
+    position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:50%;
+    box-shadow:0 4px 0 var(--dark,#555), 0 9px 13px rgba(30,16,2,.5),
+      inset 0 -7px 11px rgba(0,0,0,.34), inset 0 3px 6px rgba(255,255,255,.4);
+    transition:opacity .35s, transform .35s, box-shadow .35s;
+  }
+  .tray i::before{content:"";position:absolute;left:17%;top:11%;width:34%;height:24%;border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(255,255,255,.95), rgba(255,255,255,0) 70%);
+    transform:rotate(-24deg);}
+  .tray i::after{content:"";position:absolute;inset:15%;border-radius:50%;
+    border:2px solid rgba(255,255,255,.5);
+    box-shadow:inset 0 3px 5px rgba(0,0,0,.22), 0 1px 0 rgba(255,255,255,.35);}
+  .tray i.used{
+    background:radial-gradient(circle at 42% 38%, rgba(60,34,10,.55), rgba(60,34,10,.8)) !important;
+    box-shadow:inset 0 4px 9px rgba(20,10,0,.7), inset 0 -2px 4px rgba(255,214,150,.25);
+    transform:scale(.86);
+  }
+  .tray i.used::before,.tray i.used::after{display:none;}
+  .tray i.next{animation:bob 1.6s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @media (prefers-reduced-motion: reduce){ .tray i.next{animation:none} }
+  .traylabel{
+    display:inline-block;color:var(--gold-dark);font-size:12.5px;font-weight:700;
+    margin:8px 0 0;padding:2px 12px;border-radius:999px;letter-spacing:.14em;
+    background:rgba(255,255,255,.85);border:1px solid var(--line);
+  }
+
+  .panel{
+    border:1px solid var(--line);border-radius:22px;padding:18px;
+    background:var(--panel);
+    box-shadow:0 14px 32px rgba(122,84,20,.13), inset 0 1px 0 #fff;
+  }
+  .stats{display:flex;border:1px solid rgba(185,138,46,.3);border-radius:16px;overflow:hidden;background:rgba(255,251,240,.9);}
+  .stat{flex:1;text-align:center;padding:10px 6px;}
+  .stat+.stat{border-left:1px solid rgba(185,138,46,.25);}
+  .stat b{display:block;font-size:28px;color:var(--gold-dark);font-family:"Cinzel",serif;line-height:1.1;}
+  .stat span{font-size:13px;color:var(--muted);letter-spacing:.08em;}
+
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+  .btn{
+    border-radius:14px;padding:13px 10px;min-height:52px;cursor:pointer;font-family:inherit;
+    font-size:16px;line-height:1.3;letter-spacing:.05em;border:1px solid var(--line);
+    background:linear-gradient(180deg,#ffffff,#fdf1d7);color:var(--ink);
+    box-shadow:0 4px 12px rgba(122,84,20,.14);
+    transition:transform .12s, filter .12s;
+  }
+  .btn:hover{filter:brightness(1.03);}
+  .btn:active{transform:scale(.97);}
+  .btn:disabled{opacity:.4;cursor:default;}
+  .btn.primary{background:linear-gradient(180deg,#f6d67c,#dfae3e);color:#4a3205;font-weight:800;border-color:#e9c766;}
+  .btn small{display:block;font-size:11px;opacity:.7;letter-spacing:.14em;margin-top:2px;font-family:"Cinzel",serif;}
+  /* 2026-12-17 按键缩小、不压棋盘:按钮组收窄收矮,并整体下移
+     到棋盘圆边之外的右下角空处(棋子盘那一列的高度正好容得下,
+     总高不变);开始键仍在右上,示范/撤销/重开一排在下。 */
+  .cornerbtns{
+    pointer-events:auto;flex:0 1 196px;min-width:0;width:clamp(164px,28%,196px);
+    display:grid;gap:6px;margin-top:74px;
+  }
+  .corner-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0;}
+  .btn.corner{
+    min-height:38px;min-width:0;padding:4px 1px;font-size:13px;border-radius:10px;
+    white-space:nowrap;overflow:hidden;letter-spacing:.02em;
+  }
+  .btn.corner small{font-size:8.5px;letter-spacing:.03em;white-space:nowrap;}
+  .btn.start{
+    justify-self:end;width:64%;max-width:100%;min-width:0;overflow:hidden;
+    white-space:nowrap;line-height:1.15;
+    min-height:28px;padding:2px 6px;font-size:12.5px;font-weight:900;letter-spacing:.1em;color:#fff;
+    background:linear-gradient(180deg,#e0483c,#b02a20);border-color:#b02a20;
+    box-shadow:0 8px 20px rgba(176,42,32,.38), inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .btn.start small{font-size:8.5px;letter-spacing:.22em;opacity:.85;margin-top:0;}
+  .btn.start.idle{animation:startPulse 1.8s ease-in-out infinite;}
+  @keyframes startPulse{
+    0%,100%{box-shadow:0 8px 20px rgba(176,42,32,.38),0 0 0 0 rgba(224,72,60,.45),inset 0 1px 0 rgba(255,255,255,.45);}
+    50%{box-shadow:0 8px 20px rgba(176,42,32,.38),0 0 0 9px rgba(224,72,60,0),inset 0 1px 0 rgba(255,255,255,.45);}
+  }
+  @media (prefers-reduced-motion: reduce){ .btn.start.idle{animation:none} }
+  .btn.start:disabled{
+    opacity:.9;cursor:default;color:#8a6a2a;border-color:var(--line);
+    background:linear-gradient(180deg,#f3e3bd,#e8d29b);box-shadow:none;
+  }
+  .btn.demo{
+    background:linear-gradient(180deg,#2fae6e,#178a4c);color:#fff;border-color:#178a4c;font-weight:800;
+    box-shadow:0 5px 13px rgba(23,138,76,.3), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .btn.demo small{opacity:.85;}
+  #undoBtn{
+    display:block;position:relative;z-index:7;opacity:1;visibility:visible;
+    background:linear-gradient(180deg,#38bdf8,#0284c7);color:#fff;border-color:#0277b6;font-weight:800;
+    box-shadow:0 5px 13px rgba(2,132,199,.35), inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  #undoBtn small{opacity:.92;}
+  #undoBtn:disabled{opacity:1;filter:saturate(.95);}
+  @media (max-width:560px){
+    .wrap{padding:10px 5px 24px;}
+    /* title + 游戏 seal on the left, language/sound on the right, subtitle
+       full-width below — grid flow, so the controls can never cover the seal */
+    header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;}
+    header>div{display:contents;}
+    /* explicit rows: DOM order is title, subtitle, controls, so without
+       rows the 中文/EN buttons land on a third row below the subtitle */
+    .titlebox{grid-column:1;grid-row:1;min-width:0;gap:8px;}
+    h1{font-size:clamp(27px,8vw,34px);letter-spacing:.06em;min-width:0;white-space:nowrap;flex:none;}
+    .headctl{grid-column:2;grid-row:1;padding-top:0;gap:6px;}
+    .subtitle{grid-column:1/-1;grid-row:2;}
+    .seg button{padding:7px 10px;font-size:13px;min-height:36px;}
+    .iconbtn{min-width:36px;min-height:36px;padding:7px;}
+    .seal{width:36px;height:36px;font-size:15px;}
+    .subtitle{margin-top:8px;font-size:14px;}
+    .boardcard{padding:4px 4px 10px;border-radius:20px;}
+    .boardfoot{gap:8px;padding:0 8px;}
+    /* dish sits lower on phones, clear of the board's edge */
+    .dishwrap{width:88px;flex:0 1 88px;min-width:72px;margin-top:48px;}
+    /* smaller buttons, pushed down below the disc's bottom edge */
+    .cornerbtns{width:min(164px,52%);flex:0 1 164px;gap:5px;margin-top:58px;}
+    .corner-row{gap:5px;}
+    .btn.corner{font-size:12.5px;min-height:38px;}
+    .btn.corner small{font-size:8px;}
+    .btn.start{min-height:28px;font-size:12.5px;width:66%;}
+    .panel{padding:16px;}
+  }
+
+  .howto{margin-top:16px;border-top:1px dashed rgba(185,138,46,.45);padding-top:15px;}
+  .howto h2{margin:0 0 10px;font-size:17px;color:var(--gold-dark);font-family:"Noto Serif SC",serif;letter-spacing:.12em;}
+  .howto ol{margin:0;padding-left:22px;color:#5d4a2e;line-height:1.75;font-size:15px;}
+  .howto b{color:#a8741a;}
+
+  footer.invite{
+    margin-top:20px;border:1px solid var(--line);border-radius:20px;padding:16px 20px;
+    background:linear-gradient(120deg,rgba(255,255,255,.92),rgba(253,240,210,.92));
+    box-shadow:0 16px 36px rgba(122,84,20,.15);
+    display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  }
+  .invite p{margin:0;color:#5d4a2e;line-height:1.65;font-size:15px;max-width:640px;}
+  .invite b{color:#a8741a;}
+  .codebox{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .code{
+    font-family:"Cinzel",serif;font-size:28px;font-weight:700;letter-spacing:.22em;color:#7c5208;
+    border:1.5px dashed var(--gold);border-radius:14px;padding:10px 16px 10px 20px;background:rgba(255,251,240,.95);
+  }
+  .copybtn{
+    border:0;border-radius:14px;padding:14px 20px;min-height:52px;cursor:pointer;font-family:inherit;
+    background:linear-gradient(180deg,#f6d67c,#dfae3e);color:#4a3205;font-weight:800;font-size:16px;
+    box-shadow:0 6px 16px rgba(160,110,20,.3);
+  }
+
+  .about{margin-top:16px;padding:0 6px;color:var(--muted);font-size:13.5px;line-height:1.75;}
+  .about h2{margin:0 0 4px;font-size:14px;color:var(--gold-dark);font-family:"Noto Serif SC",serif;letter-spacing:.1em;}
+  .about p{margin:0 0 6px;}
+
+  .overlay{
+    position:fixed;inset:0;z-index:50;background:rgba(80,58,20,.45);backdrop-filter:blur(4px);
+    display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  .overlay.show{display:flex;}
+  .dialog{
+    max-width:520px;width:100%;max-height:86vh;overflow:auto;border-radius:24px;padding:28px;
+    background:linear-gradient(180deg,#fffdf6,#fdf3dc);border:1px solid var(--line);
+    box-shadow:0 30px 70px rgba(90,55,12,.35);
+  }
+  .dialog h2{margin:0 0 14px;font-family:"Noto Serif SC",serif;color:var(--gold-dark);letter-spacing:.1em;font-size:24px;text-align:center;}
+  .dialog p,.dialog li{color:#5d4a2e;line-height:1.8;font-size:15.5px;}
+  .dialog ol{padding-left:22px;margin:8px 0;}
+  .dialog b{color:#a8741a;}
+  .dialog .close{width:100%;margin-top:18px;}
+  .winbadge{font-size:54px;text-align:center;line-height:1.1;color:#e0a81e;text-shadow:0 3px 10px rgba(224,168,30,.5);}
+  .wintext{text-align:center;font-size:17px !important;}
+
+  /* transparent floating pill between the title and the board, shown only
+     in a desktop narrow frame (itch / PlayMyAI portrait embed) so it is
+     the first thing seen; hidden on phones and wide screens */
+  .fsbtn{
+    position:relative;z-index:60;display:none;margin:16px auto 0;
+    border:2px solid rgba(217,43,32,.75);border-radius:999px;padding:11px 38px 10px;min-height:54px;cursor:pointer;
+    background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    color:#b02a20;font-weight:900;font-size:21px;letter-spacing:.14em;font-family:inherit;line-height:1.2;
+    box-shadow:0 10px 28px rgba(176,42,32,.28), inset 0 1px 0 rgba(255,255,255,.8);
+    animation:fsPulse 1.8s ease-in-out infinite;
+  }
+  .fsbtn small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:#8a5f0a;margin-top:2px;}
+  .fsbtn:hover{background:rgba(255,255,255,.68);}
+  .fsbtn:active{transform:scale(.97);}
+  @keyframes fsPulse{
+    0%,100%{box-shadow:0 10px 28px rgba(176,42,32,.28),0 0 0 0 rgba(224,72,60,.45),inset 0 1px 0 rgba(255,255,255,.8);}
+    50%{box-shadow:0 10px 28px rgba(176,42,32,.28),0 0 0 10px rgba(224,72,60,0),inset 0 1px 0 rgba(255,255,255,.8);}
+  }
+  @media (prefers-reduced-motion: reduce){ .fsbtn{animation:none} }
+  .particle{position:absolute;pointer-events:none;z-index:5;text-shadow:0 2px 6px rgba(160,110,20,.45);}
+
+  /* desktop fullscreen button in the header (the big pill below is only
+     for narrow desktop embeds); hidden on phones */
+  #fsHeadBtn{display:none;}
+  @media (min-width:861px){ #fsHeadBtn{display:inline-flex;} }
+
+  /* ---- desktop / short screens: size the board by viewport height too,
+     so the whole disc, dish, buttons and status fit on one screen.
+     2026-12-17: on the Muse public link the board looked much smaller
+     than on PlayMyAI — the host banner + browser chrome eat height,
+     and the old 168/196px reserves shrank the disc further. Reclaim
+     that height: subtitle sits beside the title on one header row,
+     the side panel is a fixed 300px, the dish/buttons overlap the
+     disc's empty bottom corners more, and the reserve drops to ~98px
+     so the disc fills the window like the PlayMyAI version. The
+     header 全屏 button goes truly fullscreen for the full size. ---- */
+  @media (min-width:861px), (min-width:561px) and (max-height:780px){
+    /* --bs lives on .wrap so the layout columns can size off it too.
+       2026-12-17 对比实拍:PlayMyAI 版棋盘占满左栏(盘径≈左栏宽
+       69%)、棋子盘贴左下角、按钮贴右下角;Muse 版左栏被拉满
+       全宽、棋盘居中只占一半,按钮悬在栏中间。改法:左栏宽 =
+       盘径 + 252px(两边各留约 126px 放棋子盘/按钮),整组居中,
+       棋子盘和按钮贴左栏两角;高度预留再压到 72px,盘径更大,
+       标题行和状态行仍在一屏内。 */
+    .wrap{max-width:1440px;padding:8px 12px 16px;
+      --bs:min(940px, calc(100vh - 72px), calc(100vw - 354px));
+      --bs:min(940px, calc(100dvh - 72px), calc(100vw - 354px));}
+    header{align-items:center;}
+    header>div{display:flex;align-items:center;gap:18px;flex-wrap:wrap;min-width:0;}
+    h1{font-size:34px;}
+    .seal{width:38px;height:38px;font-size:15px;}
+    .subtitle{margin:0;font-size:14px;flex:1 1 240px;min-width:0;}
+    .headctl{padding-top:0;}
+    .layout{grid-template-columns:minmax(0,calc(var(--bs) + 252px)) 300px;
+      justify-content:center;margin-top:8px;gap:14px;}
+    /* bottom padding grows with the disc: the dish/button row
+       overlaps the disc by 0.30*--bs, and on tall screens that
+       overlap outgrows the row + status height, so without this
+       the disc's bottom spills out of the card over the invite */
+    .boardcard{padding:4px 8px max(6px, calc(var(--bs) * 0.30 - 165px));}
+    .boardbox{width:min(100%, var(--bs));}
+    .boardfoot{
+      width:100%;
+      margin:calc(var(--bs) * -0.30) 0 0;
+      padding:0 8px 0 14px;
+    }
+    .dishwrap{width:clamp(94px,18%,108px);}
+    .bowl{padding:10px 9px;}
+    .tray{gap:6px;}
+    .traylabel{margin-top:6px;}
+    /* 按键缩小并下移:顶边落到棋盘圆边之外,不再压住木盘;
+       下移量随盘径走、封顶 66px,按钮底仍与棋子盘底齐平,
+       一屏高度不变 */
+    .cornerbtns{width:clamp(168px,30%,190px);gap:6px;
+      margin-top:min(66px, calc(var(--bs) * 0.11));}
+    .btn.start{min-height:27px;}
+    .btn.corner{min-height:36px;}
+    /* status floats over the disc's empty bottom edge (the bigger
+       boardfoot overlap pulled it up behind the disc) */
+    .status{position:relative;z-index:7;margin:2px auto 0;padding:5px 16px;font-size:15.5px;
+      background:rgba(255,251,240,.94);box-shadow:0 6px 16px rgba(122,84,20,.22);}
+    .panel{padding:15px;}
+    .stat{padding:8px 6px;}
+    .stat b{font-size:25px;}
+    .btns{margin-top:11px;}
+    .howto{margin-top:12px;padding-top:12px;}
+    .howto ol{line-height:1.62;font-size:14.5px;}
+    footer.invite{margin-top:14px;padding:13px 18px;}
+  }
+  /* short laptop windows: smaller title (subtitle is inline now, so it
+     no longer needs dropping) */
+  @media (min-width:561px) and (max-height:700px){
+    h1{font-size:30px;}
+    .seal{width:34px;height:34px;font-size:14px;}
+  }
+
+  /* ---- scrolling + display proportion inside game-platform frames ----
+     Game Jolt (and similar hosts) embed the game in a fixed-size frame
+     with the frame's own scrolling switched off, so the document
+     viewport can never scroll and everything below the fold is
+     unreachable. The same fix that worked for the other two games:
+     html fixed-height with hidden overflow, body its own scroll
+     container — the frame still cannot scroll, but the page inside
+     it can, wheel and touch included.
+     Proportion: the board is square, so in a portrait frame sizing it
+     by width alone makes it taller than the frame and pushes the
+     dish, buttons and status below the fold. Cap the board by frame
+     height as well (reserving room for title, fullscreen pill, dish /
+     button row and status) so the whole game fits one frame height;
+     on tall phones the width cap still wins and nothing shrinks. */
+  html{height:100%;overflow:hidden;}
+  body{
+    height:100%;overflow-y:auto;overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
+    background-attachment:local;
+  }
+  html:fullscreen{overflow:hidden;}
+  @media print{ html,body{height:auto;overflow:visible;} }
+  /* the fullscreen pill's backdrop blur repaints everything under it on
+     every scroll frame inside an embed — near-opaque instead, same look */
+  .fsbtn{background:rgba(255,251,240,.94);-webkit-backdrop-filter:none;backdrop-filter:none;}
+  .fsbtn:hover{background:#fffbf0;}
+  @media (max-width:860px) and (max-aspect-ratio:1/1){
+    .boardbox{width:min(100%,780px,max(240px,calc(100dvh - 348px)));}
+  }
+  /* short landscape frames: keep board and side panel side by side and
+     size the disc by frame height, so neither is stretched or cut off */
+  @media (min-width:640px) and (max-height:760px) and (min-aspect-ratio:6/5){
+    /* same PlayMyAI proportions as the desktop block above: board
+       column = disc + 252px, dish/buttons in the column corners.
+       The old 100dvh - 104px reserve (and the full-width column)
+       is what made the disc look small in a short laptop window
+       on the Muse public link. */
+    .wrap{--bs:min(940px,calc(100dvh - 72px),calc(100vw - 354px));}
+    .layout{grid-template-columns:minmax(0,calc(var(--bs) + 252px)) 288px;
+      justify-content:center;}
+    .boardfoot{margin-top:calc(var(--bs) * -0.30);}
+  }
+
+  /* ---- 手机版不能用：嵌入框比手机屏幕还宽 ----
+     Game Jolt 等平台在手机上把游戏装进固定宽度的嵌入框
+     （如 480px 宽）并居中显示，框比手机屏幕（约 360–430px）
+     还宽，棋盘、棋子盘和按钮两边就被切掉，字显得特别大。
+     框内量到的宽度是框宽、不是屏宽，媒体查询治不了。
+     与易经同一套修法：JS 发现「触摸设备 + 实际屏幕比页面
+     宽度窄」时给 html 加 fit-screen 并把屏宽写进 --fit-w，
+     内容改按实际屏宽排版。嵌入框在手机上是居中的，内容在
+     框内居中，两边切掉的正好是留白；若平台是顶层打开、
+     左边对齐显示，则内容靠左排（fit-left），同样完整落在
+     屏幕内。电脑、直接打开链接时屏幕不比页面窄，不触发。
+     规则/胜利弹窗是 fixed 定位，同样收进屏宽。 */
+  html.fit-screen .wrap{
+    width:var(--fit-w);max-width:var(--fit-w);margin:0 auto;
+  }
+  html.fit-screen .overlay{
+    left:50%;right:auto;width:var(--fit-w);transform:translateX(-50%);
+  }
+  /* 按屏宽排版时顶部也要用手机版排法：标题+印章左、
+     中文/EN 右、副标题整行在下，免得框宽触发桌面排法
+     把按键挤到标题下面或切掉 */
+  html.fit-screen header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;}
+  html.fit-screen header>div{display:contents;}
+  html.fit-screen .titlebox{grid-column:1;grid-row:1;min-width:0;gap:8px;}
+  html.fit-screen h1{font-size:30px;letter-spacing:.06em;min-width:0;white-space:nowrap;flex:none;}
+  html.fit-screen .headctl{grid-column:2;grid-row:1;padding-top:0;gap:6px;}
+  html.fit-screen .subtitle{grid-column:1/-1;grid-row:2;margin-top:8px;font-size:14px;}
+  html.fit-screen .seg button{padding:7px 9px;font-size:13px;min-height:36px;}
+  html.fit-screen .iconbtn{min-width:34px;min-height:36px;padding:7px;}
+  html.fit-screen .seal{width:34px;height:34px;font-size:14px;flex:none;}
+  html.fit-screen.fit-left .wrap{margin-left:0;margin-right:0;}
+  html.fit-screen.fit-left .overlay{left:0;transform:none;}
+
+  /* ---- 上面中文/英文按键挡住了：嵌入框比手机屏幕还高 ----
+     Game Jolt 等平台在手机上把游戏装进固定高度的嵌入框并
+     居中显示，框比手机可视高度还高，框顶一截落在屏幕外，
+     标题和顶部的中文/EN 按键就被切掉一半、点不到，往上
+     滑也滑不回来（那一截根本不在屏幕里）。与上面 fit-screen
+     同一思路：JS 发现页面在嵌入框里时给 html 加 embedded，
+     手机上给内容顶部留出补偿空白，把标题和语言按键整体
+     推到屏幕可见区内；棋盘高度上限同步多扣一点，免得
+     状态行被挤出第一屏。电脑、直接打开链接不加这段空白。 */
+  /* 2026-12-17 手机实测：固定补偿行不通——Game Jolt 框顶
+     被切掉的比 136px 还多，标题整排仍在屏幕外；itch 框顶
+     本来就看得见，136px 全成了标题上面的空。改为实测：
+     页面顶上放一条看不见的探针（#topProbe），用
+     IntersectionObserver 量它被屏幕切掉多少（跨站嵌入框
+     也量得到），JS 把「切掉的量 + 10px」写进 --top-comp，
+     只补刚好的量：切得多补得多，没切就只留 10px。
+     探针同时量左右实际看得见的宽度，写进 --fit-w，
+     棋盘两边不再被切。棋盘高度上限同步扣掉补偿量，
+     保证棋子盘/按钮/状态行仍在一屏内。 */
+  body{position:relative;}
+  #topProbe{position:absolute;top:0;left:0;width:100%;height:1px;
+    pointer-events:none;opacity:0;z-index:0;}
+  @media (pointer:coarse){
+    #topProbe{height:1600px;}
+    html.embedded .wrap, html.top-cropped .wrap{
+      padding-top:calc(var(--top-comp,48px) + env(safe-area-inset-top,0px));
+    }
+  }
+  @media (pointer:coarse) and (max-aspect-ratio:5/4){
+    html.embedded .layout{grid-template-columns:minmax(0,1fr);}
+    html.embedded .boardbox{width:min(100%,780px,max(240px,calc(100dvh - 320px - var(--top-comp,48px))));}
+  }
+  /* phones in landscape are much shorter than a laptop window: keep a
+     bigger reserve there so dish/buttons/status stay on the first
+     screen (the ~98px desktop reserve would push them below it) */
+  @media (pointer:coarse) and (max-height:520px) and (min-aspect-ratio:6/5){
+    .wrap{--bs:min(760px,calc(100dvh - 168px));}
+  }
+</style>
+<script>
+/* 嵌入框比手机屏幕宽时，按实际屏宽排版（见样式末尾说明）。
+   放在 head 里、页面渲染前先定好，免得先闪一帧被切掉的版面；
+   旋转屏幕、框尺寸变化时重新量。 */
+(function(){
+  function fitToScreen(){
+    var embedded = true;
+    try{ embedded = window.self !== window.top; }catch(e){ embedded = true; }
+    var sw = window.screen && window.screen.width;
+    var coarse = !!(window.matchMedia && window.matchMedia("(pointer:coarse)").matches);
+    var orient = window.screen && window.screen.orientation && window.screen.orientation.type;
+    var landscape = orient ? orient.indexOf("landscape") === 0 : false;
+    var root = document.documentElement;
+    /* in a platform embed frame the frame top can sit off-screen on
+       phones, cropping the title and 中文/EN buttons — the embedded
+       class adds top compensation padding (see styles) */
+    root.classList.toggle("embedded", embedded);
+    /* 框宽可能超过 700、也可能顶层打开（Game Jolt 实测
+       棋盘左右仍被切），只要是触摸设备且屏幕比页面窄，
+       就按屏宽排，不再卡框宽上限；探针量到的实际可见
+       宽度若更窄，以探针为准（见 body 开头的脚本） */
+    if(coarse && !landscape && sw && sw >= 300 && sw <= 1200 &&
+       sw < window.innerWidth - 4){
+      root.style.setProperty("--fit-w", sw + "px");
+      root.classList.add("fit-screen");
+      root.classList.toggle("fit-left", !embedded);
+    }else{
+      root.classList.remove("fit-screen");
+      root.classList.remove("fit-left");
+      root.style.removeProperty("--fit-w");
+    }
+  }
+  window.addEventListener("resize", fitToScreen);
+  window.addEventListener("orientationchange", fitToScreen);
+  fitToScreen();
+})();
+</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div id="topProbe" aria-hidden="true"></div>
+<script>
+/* 实测嵌入框被屏幕切掉多少，只补刚好的量（见样式末尾说明）。
+   探针贴在文档最顶上、宽满整框：IntersectionObserver 给出
+   它实际看得见的那一块（跨站嵌入框也量得到），与探针本身
+   的位置一比，就知道框顶和左右各被切掉多少。切掉的顶部
+   写进 --top-comp 把标题推回可见区；实际可见宽度写进
+   --fit-w 让棋盘两边不被切。页面自己滚动时不量（那时
+   探针位置变了，量出来的是滚动量不是切掉量），滚回顶上
+   自动重新量；平台页面滚动、工具栏收起时也会跟着调整。 */
+(function(){
+  var probe=document.getElementById("topProbe");
+  if(!probe || !("IntersectionObserver" in window)) return;
+  if(!(window.matchMedia && window.matchMedia("(pointer:coarse)").matches)) return;
+  var root=document.documentElement, lastTop=-1, lastW=-1;
+  var thresholds=[];
+  for(var i=0;i<=50;i++) thresholds.push(i/50);
+  var io=new IntersectionObserver(function(entries){
+    var e=entries[entries.length-1];
+    if(!e || !e.isIntersecting) return;
+    if(document.body.scrollTop>2 || root.scrollTop>2) return;
+    var vis=e.intersectionRect, box=e.boundingClientRect;
+    if(vis.height<=0 || vis.width<=0) return;
+    /* 顶部：被切掉的量 + 10px 呼吸位；没被切就只留 10px */
+    var cropTop=Math.max(0, vis.top-box.top);
+    var comp=Math.min(340, Math.round(cropTop)+10);
+    if(Math.abs(comp-lastTop)>=2){
+      lastTop=comp;
+      root.style.setProperty("--top-comp", comp+"px");
+      root.classList.toggle("top-cropped", cropTop>4);
+    }
+    /* 左右：实际看得见的宽度比页面窄时，内容按可见宽度排 */
+    var orient=window.screen && window.screen.orientation && window.screen.orientation.type;
+    var landscape=orient ? orient.indexOf("landscape")===0 : false;
+    var sw=(window.screen && window.screen.width) || 0;
+    var fitW=Math.floor(Math.min(vis.width, sw||vis.width));
+    if(!landscape && fitW>=280 && fitW<window.innerWidth-4){
+      if(Math.abs(fitW-lastW)>=2){
+        lastW=fitW;
+        root.style.setProperty("--fit-w", fitW+"px");
+        root.classList.add("fit-screen");
+        /* 左边被切说明框是居中的，内容也居中；左边没切、
+           只切右边说明框靠左，内容靠左排 */
+        root.classList.toggle("fit-left", (vis.left-box.left)<=4);
+      }
+    }
+  },{threshold:thresholds});
+  io.observe(probe);
+})();
+</script>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="titlebox">
+        <h1 id="title">九子棋</h1>
+        <div class="seal" aria-hidden="true">游戏</div>
+      </div>
+      <p class="subtitle" id="subtitle"></p>
+    </div>
+    <div class="headctl">
+      <div class="seg" role="group" aria-label="Language">
+        <button id="langZh" class="on" type="button">中文</button>
+        <button id="langEn" type="button">EN</button>
+      </div>
+      <button class="iconbtn" id="soundBtn" type="button" aria-pressed="true" aria-label="Sound">♪</button>
+      <button class="iconbtn" id="fsHeadBtn" type="button" aria-label="Fullscreen">⛶ 全屏</button>
+    </div>
+  </header>
+
+  <button class="fsbtn" id="fsBtn" type="button"></button>
+
+  <div class="layout">
+    <section class="boardcard">
+      <div class="boardbox" id="boardbox">
+        <svg class="board" id="board" viewBox="0 0 600 600" role="group" aria-label="九子棋棋盘"></svg>
+      </div>
+      <div class="boardfoot">
+        <div class="dishwrap">
+          <div class="bowl"><div class="tray" id="tray" aria-hidden="true"></div></div>
+          <p class="traylabel" id="trayLbl"></p>
+        </div>
+        <div class="cornerbtns">
+          <button class="btn start idle" id="startBtn" type="button"></button>
+          <div class="corner-row">
+            <button class="btn corner demo" id="demoBtn" type="button"></button>
+            <button class="btn corner" id="undoBtn" type="button"></button>
+            <button class="btn corner primary" id="restartBtn" type="button"></button>
+          </div>
+        </div>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </section>
+
+    <div class="side">
+      <aside class="panel">
+        <div class="stats">
+          <div class="stat"><b id="placedNum">0</b><span id="placedLbl"></span></div>
+          <div class="stat"><b id="leftNum">9</b><span id="leftLbl"></span></div>
+          <div class="stat"><b id="emptyNum">10</b><span id="emptyLbl"></span></div>
+        </div>
+        <div class="btns">
+          <button class="btn" id="hintBtn" type="button"></button>
+          <button class="btn" id="rulesBtn" type="button"></button>
+        </div>
+        <div class="howto">
+          <h2 id="howtoTitle"></h2>
+          <ol id="howtoList"></ol>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="invite">
+    <p id="inviteText"></p>
+    <div class="codebox">
+      <div class="code" id="inviteCode">A6WCEK</div>
+      <button class="copybtn" id="copyBtn" type="button"></button>
+    </div>
+  </footer>
+
+  <section class="about" aria-label="关于九子棋 About Nine Stones">
+    <h2>关于九子棋 · About Nine Stones</h2>
+    <p>九子棋是一款免费在线玩的五角星棋盘益智游戏：棋盘共十个点，九个彩色棋子待在盘中。每次选一个空点为起点，沿五角星的直线跨过中间点落子，顺序拿捏得当，才能把九子全部放完、只剩一个空点。规则简单，却很考验单人脑力与耐心，手机和电脑都能直接玩。</p>
+    <p>Nine Stones is a free online pentagram puzzle game. The star board has ten points and nine coloured stones: pick an empty start, hop over the middle point along a pentagram line, and place each stone in the right order to fill the board with just one point to spare. A quick brain teaser and logic puzzle for phone or computer.</p>
+  </section>
+</div>
+
+<div class="overlay" id="rulesOverlay" role="dialog" aria-modal="true">
+  <div class="dialog">
+    <h2 id="rulesTitle"></h2>
+    <div id="rulesBody"></div>
+    <button class="btn primary close" id="rulesClose" type="button"></button>
+  </div>
+</div>
+
+<div class="overlay" id="winOverlay" role="dialog" aria-modal="true">
+  <div class="dialog">
+    <div class="winbadge" aria-hidden="true">★</div>
+    <h2 id="winTitle"></h2>
+    <p class="wintext" id="winText"></p>
+    <button class="btn primary close" id="winAgain" type="button"></button>
+    <button class="btn close" id="winClose" type="button" style="margin-top:10px"></button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* ---------- board geometry ----------
+     5 outer tips (0-4) + 5 inner intersections (5-9), pentagram lines.
+     Each line holds 4 points; a move jumps over the middle point of a
+     3-point stretch: start -> (skip middle) -> land. */
+  var CX=300, CY=300, R=232, RI=R*0.381966;
+  var pts=[];
+  var i,a;
+  for(i=0;i<5;i++){ a=(-90+72*i)*Math.PI/180; pts.push({x:CX+R*Math.cos(a), y:CY+R*Math.sin(a)}); }
+  var innerAngles=[18,-54,90,162,-126];
+  for(i=0;i<5;i++){ a=innerAngles[i]*Math.PI/180; pts.push({x:CX+RI*Math.cos(a), y:CY+RI*Math.sin(a)}); }
+  var LINES=[[0,6,5,2],[1,5,7,3],[2,7,8,4],[3,8,9,0],[4,9,6,1]];
+  var MOVES=[];
+  LINES.forEach(function(L){
+    MOVES.push({a:L[0],mid:L[1],b:L[2]});
+    MOVES.push({a:L[1],mid:L[2],b:L[3]});
+  });
+  function targetsFrom(s){
+    var out=[];
+    MOVES.forEach(function(m){
+      if(m.a===s) out.push({land:m.b,mid:m.mid});
+      if(m.b===s) out.push({land:m.a,mid:m.mid});
+    });
+    return out;
+  }
+  function midOf(start,land){
+    var found=null;
+    MOVES.forEach(function(m){
+      if((m.a===start&&m.b===land)||(m.b===start&&m.a===land)) found=m.mid;
+    });
+    return found;
+  }
+
+  /* ---------- the nine vivid stones ---------- */
+  var STONES=[
+    {hi:"#ffb3ab", mid:"#f43f2e", dark:"#8f130b"},  /* red    */
+    {hi:"#ffd9a0", mid:"#fb8500", dark:"#8a4200"},  /* orange */
+    {hi:"#fff3a6", mid:"#ffc300", dark:"#8a6400"},  /* amber  */
+    {hi:"#d9f99d", mid:"#65c614", dark:"#2f5c05"},  /* lime   */
+    {hi:"#a7f3c9", mid:"#10b45c", dark:"#065f35"},  /* green  */
+    {hi:"#a5f3fc", mid:"#06a8c9", dark:"#075e73"},  /* cyan   */
+    {hi:"#bfdbfe", mid:"#2563eb", dark:"#173a8a"},  /* blue   */
+    {hi:"#e9d5ff", mid:"#9333ea", dark:"#4c1282"},  /* violet */
+    {hi:"#fbcfe8", mid:"#ec4899", dark:"#831843"}   /* pink   */
+  ];
+
+  /* ---------- i18n ---------- */
+  var T={
+    zh:{
+      title:"九子棋", subtitle:"五角星棋盘益智游戏 · 九子归位 — 跨过中间点，把九个棋子全部放完",
+      docTitle:"九子棋游戏｜五角星棋盘益智游戏 · 免费在线玩 · Pentagram Puzzle — Nine Stones",
+      placed:"已放棋子", left:"还剩棋子", empty:"空点",
+      tray:"棋子盘",
+      undo:"撤销", undoSub:"UNDO", hint:"提示一步", hintSub:"HINT",
+      restart:"重开", restartSub:"RESTART", rules:"规则说明", rulesSub:"RULES",
+      start:"▶ 开始游戏", startSub:"START", playing:"● 游戏中", playingSub:"PLAYING",
+      pressStart:"点右下角「开始游戏」开局，或先点「示范」看一遍",
+      demo:"▶ 示范", demoSub:"DEMO", demoStop:"■ 停止", demoStopSub:"STOP",
+      demoStep:function(n,over){return over
+        ? "示范第 "+n+" 步：中间点 2 上已经有子，照样能从它上面跳过去，落到 3 放子"
+        : "示范第 "+n+" 步：1 是空起点，跨过中间点 2，落到 3 放子";},
+      demoDone:"示范结束！看清了吗？", demoYourTurn:"示范看完了，点「开始游戏」照样子自己试试",
+      howtoTitle:"怎么玩",
+      howto:["点一个<b>空点</b>作为起点","沿五角星直线<b>跨过中间一个点</b>（中间有子无子都可以）","点亮起的<b>落点</b>放子；起点和落点都必须为空","九个子全部放完、只剩一个空点，就算赢！"],
+      pickStart:"点一个空点作为起点",
+      pickLand:"再点一个亮起的落点放子（点起点可取消）",
+      placedMsg:"放好一个子！继续选下一个空起点",
+      occupied:"这个点已经有子了，不能作起点或落点",
+      stuck:"无路可走，卡死了！撤销一步或重新开始试试",
+      win:"九子全部归位，你赢了！★",
+      hintMsg:"提示：绿圈「起」是起点，红圈「落」是落点，点红圈放子",
+      hintDead:"这条路走不通了，撤销一步再试",
+      hintWin:"已经全部放完了！",
+      badgeStart:"起", badgeLand:"落",
+      rulesTitle:"规则说明",
+      rulesBody:"<p>棋盘是一个五角星，共十个点（五个尖角 + 五个交点），九个彩色棋子放在棋盘左下角的盘子里。</p><ol>"+
+        "<li>每次选一个<b>空点作起点</b>；</li>"+
+        "<li>沿五角星的直线<b>跨过中间一个点</b>——中间点有子、无子都可以；</li>"+
+        "<li>落到该线上的下一个点<b>放一个子</b>，落点也必须为空；</li>"+
+        "<li>已经放了子的点，不能再作起点，也不能作落点。</li></ol>"+
+        "<p><b>九个子全部放完</b>（棋盘只剩一个空点）就算赢。顺序选错会卡死——可以用撤销、提示，或重新开始。</p>",
+      close:"知道了",
+      winTitle:"大功告成！",
+      winText:"九个彩色棋子全部放进五角星，只剩一个空点。顺序拿捏得刚刚好！",
+      again:"再来一局", admire:"欣赏棋盘",
+      invite:"<b>喜欢这个小游戏？</b>下载 Muse，加入后 <b>48 小时内</b>在 Settings（设置）里兑换邀请码，你和我<b>各得 10 亿 tokens</b>，免费做自己的游戏。",
+      copy:"复制邀请码", copied:"已复制 ✓",
+      fs:"⛶ 全屏宽屏", fsSub:"电脑上点这里，展开成宽屏版", fsShort:"⛶ 全屏",
+      point:"棋盘点"
+    },
+    en:{
+      title:"Nine Stones", subtitle:"A free pentagram puzzle game — hop over the middle point and place all nine stones",
+      docTitle:"Nine Stones — Free Pentagram Puzzle Game · 九子棋游戏",
+      placed:"PLACED", left:"STONES LEFT", empty:"EMPTY",
+      tray:"Stone dish",
+      undo:"Undo", undoSub:"撤销", hint:"Hint", hintSub:"提示",
+      restart:"Restart", restartSub:"重开", rules:"Rules", rulesSub:"规则",
+      start:"▶ Start game", startSub:"开始游戏", playing:"● Playing", playingSub:"游戏中",
+      pressStart:"Tap “Start game” at the bottom-right to play, or watch the demo first",
+      demo:"▶ Demo", demoSub:"示范", demoStop:"■ Stop", demoStopSub:"停止",
+      demoStep:function(n,over){return over
+        ? "Demo step "+n+": the middle point 2 already has a stone — hop right over it and land on 3"
+        : "Demo step "+n+": 1 is the empty start — hop over the middle point 2, land on 3";},
+      demoDone:"Demo finished! Got it?", demoYourTurn:"Demo over — tap “Start game” and try it yourself",
+      howtoTitle:"How to play",
+      howto:["Tap an <b>empty point</b> as your start","Follow a pentagram line and <b>hop over the middle point</b> (occupied or not — both fine)","Tap a glowing <b>landing point</b> to place a stone; start and landing must both be empty","Place all nine stones, leaving just one empty point, to win!"],
+      pickStart:"Tap an empty point to start",
+      pickLand:"Now tap a glowing landing point (tap the start again to cancel)",
+      placedMsg:"Stone placed! Pick the next empty start",
+      occupied:"That point already has a stone — it can't be a start or landing",
+      stuck:"No moves left — you're stuck! Undo a move or restart",
+      win:"All nine stones placed — you win! ★",
+      hintMsg:"Hint: green “Go” is the start, red “Land” is where to place",
+      hintDead:"This path can't finish — undo a move and try again",
+      hintWin:"All stones are already placed!",
+      badgeStart:"Go", badgeLand:"Land",
+      rulesTitle:"Rules",
+      rulesBody:"<p>The board is a pentagram with ten points (five tips + five crossings), and the nine coloured stones wait in the dish at the bottom-left of the board.</p><ol>"+
+        "<li>Each turn, choose an <b>empty point as your start</b>;</li>"+
+        "<li>Follow a pentagram line and <b>hop over the middle point</b> — it may be occupied or empty;</li>"+
+        "<li><b>Place a stone</b> on the next point along that line; the landing point must also be empty;</li>"+
+        "<li>A point with a stone can never be a start or a landing again.</li></ol>"+
+        "<p>Place <b>all nine stones</b> (leaving exactly one empty point) to win. The wrong order can trap you — undo, ask for a hint, or restart.</p>",
+      close:"Got it",
+      winTitle:"Brilliantly done!",
+      winText:"All nine coloured stones are on the pentagram with exactly one point to spare. Perfect sequencing!",
+      again:"Play again", admire:"Admire the board",
+      invite:"<b>Enjoying this game?</b> Get Muse and redeem this invite code in <b>Settings within 48 hours</b> of joining — we <b>each receive 1 billion tokens</b> to build games of our own, free.",
+      copy:"Copy code", copied:"Copied ✓",
+      fs:"⛶ Fullscreen wide", fsSub:"On a computer, tap here for the wide view", fsShort:"⛶ Full screen",
+      point:"Board point"
+    }
+  };
+  var lang="zh";
+  function t(){ return T[lang]; }
+
+  /* ---------- state ---------- */
+  var occupied={};        /* pointIdx -> stone order (1..9), picks the colour */
+  var history=[];         /* {start, land} */
+  var selected=null;
+  var hintMove=null;
+  var animating=false;
+  var soundOn=true;
+  var started=false;      /* board stays locked until 开始游戏 is tapped */
+  var runId=0;            /* bumped on restart so in-flight animations abort */
+  var demoActive=false, demoStep=0, demoPhase="", demoTimers=[], demoOver=false;
+
+  var $=function(id){return document.getElementById(id);};
+  var svg=$("board"), statusEl=$("status");
+
+  /* ---------- build svg ---------- */
+  var NS="http://www.w3.org/2000/svg";
+  function el(name,attrs,parent){
+    var e=document.createElementNS(NS,name);
+    for(var k in attrs) e.setAttribute(k,attrs[k]);
+    if(parent) parent.appendChild(e);
+    return e;
+  }
+  var defs=el("defs",{},svg);
+  var defsHtml=
+    '<radialGradient id="boardGrad" cx="50%" cy="38%" r="74%">'+
+      '<stop offset="0%" stop-color="#e2b06e"/><stop offset="45%" stop-color="#c99555"/>'+
+      '<stop offset="78%" stop-color="#a5763a"/><stop offset="100%" stop-color="#7d5525"/></radialGradient>'+
+    '<linearGradient id="goldLine" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="540" y2="540">'+
+      '<stop offset="0%" stop-color="#fff3b0"/><stop offset="38%" stop-color="#f2c94c"/>'+
+      '<stop offset="72%" stop-color="#e6ac1c"/><stop offset="100%" stop-color="#c07f0e"/></linearGradient>'+
+    '<radialGradient id="socketGrad" cx="50%" cy="36%" r="74%">'+
+      '<stop offset="0%" stop-color="#1c1003"/><stop offset="62%" stop-color="#38220d"/>'+
+      '<stop offset="100%" stop-color="#5d3c18"/></radialGradient>'+
+    '<clipPath id="boardClip"><circle cx="300" cy="300" r="281"/></clipPath>'+
+    /* soft shadow a stone casts on the board, light from the top-left */
+    '<radialGradient id="contactShadow" cx="50%" cy="50%" r="50%">'+
+      '<stop offset="0%" stop-color="#1e0f02" stop-opacity="0.55"/>'+
+      '<stop offset="55%" stop-color="#1e0f02" stop-opacity="0.32"/>'+
+      '<stop offset="100%" stop-color="#1e0f02" stop-opacity="0"/></radialGradient>'+
+    /* shading down the stone's side wall, so it reads as a thick disc */
+    '<linearGradient id="sideShade" x1="0" y1="0" x2="0" y2="1">'+
+      '<stop offset="0%" stop-color="#000000" stop-opacity="0"/>'+
+      '<stop offset="55%" stop-color="#000000" stop-opacity="0.18"/>'+
+      '<stop offset="100%" stop-color="#000000" stop-opacity="0.62"/></linearGradient>'+
+    /* the shallow pit a placed stone sits in: dark hollow, wooden rim */
+    '<radialGradient id="domeShade" cx="38%" cy="30%" r="78%">'+
+      '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.38"/>'+
+      '<stop offset="42%" stop-color="#ffffff" stop-opacity="0"/>'+
+      '<stop offset="86%" stop-color="#000000" stop-opacity="0.20"/>'+
+      '<stop offset="100%" stop-color="#000000" stop-opacity="0.40"/></radialGradient>'+
+    '<radialGradient id="seatGrad" cx="50%" cy="42%" r="66%">'+
+      '<stop offset="0%" stop-color="#241203"/><stop offset="76%" stop-color="#3a220c"/>'+
+      '<stop offset="92%" stop-color="#6d471c"/><stop offset="100%" stop-color="#8a5f24"/></radialGradient>';
+  STONES.forEach(function(s,k){
+    defsHtml+='<radialGradient id="stone'+k+'" cx="34%" cy="28%" r="82%">'+
+      '<stop offset="0%" stop-color="#ffffff"/><stop offset="16%" stop-color="'+s.hi+'"/>'+
+      '<stop offset="50%" stop-color="'+s.mid+'"/><stop offset="82%" stop-color="'+s.mid+'"/>'+
+      '<stop offset="100%" stop-color="'+s.dark+'"/></radialGradient>';
+  });
+  defs.innerHTML=defsHtml;
+
+  /* wooden board disc with gold rings */
+  el("circle",{cx:CX,cy:CY+11,r:284,fill:"#5f3d1a",stroke:"#3d2610","stroke-width":3},svg);
+  el("circle",{cx:CX,cy:CY,r:284,fill:"url(#boardGrad)",stroke:"#4a3014","stroke-width":4},svg);
+  var grain=el("g",{"clip-path":"url(#boardClip)","pointer-events":"none"},svg);
+  for(var gy=0;gy<26;gy++){
+    var y0=26+gy*22, gd="M8 "+y0;
+    for(var gx=1;gx<=12;gx++){ gd+=" L"+(8+gx*49)+" "+(y0+Math.sin(gy*2.7+gx*1.3)*5).toFixed(1); }
+    el("path",{d:gd,fill:"none",stroke:gy%2?"rgba(58,34,10,.30)":"rgba(255,214,150,.16)","stroke-width":gy%3?2.2:4.5},grain);
+  }
+  [238,196,150,104].forEach(function(rr,k){
+    el("circle",{cx:CX,cy:CY,r:rr,fill:"none",stroke:k%2?"rgba(255,214,150,.14)":"rgba(58,34,10,.22)","stroke-width":7},grain);
+  });
+  el("circle",{cx:CX,cy:CY,r:272,fill:"none",stroke:"rgba(233,199,102,.85)","stroke-width":2},svg);
+  el("circle",{cx:CX,cy:CY,r:262,fill:"none",stroke:"rgba(255,220,150,.45)","stroke-width":1,"stroke-dasharray":"2 7"},svg);
+
+  /* inner pentagon tint */
+  var pent=[6,5,7,8,9].map(function(idx){return pts[idx].x+","+pts[idx].y;}).join(" ");
+  el("polygon",{points:pent,fill:"rgba(255,214,120,.15)",stroke:"none"},svg);
+
+  /* pentagram: soft shadow, thick gold inlay, bright top edge */
+  LINES.forEach(function(L){
+    var p1=pts[L[0]], p2=pts[L[3]];
+    el("line",{x1:p1.x,y1:p1.y,x2:p2.x,y2:p2.y,stroke:"rgba(35,18,4,.65)","stroke-width":12.5,"stroke-linecap":"round"},svg);
+  });
+  LINES.forEach(function(L){
+    var p1=pts[L[0]], p2=pts[L[3]];
+    el("line",{x1:p1.x,y1:p1.y,x2:p2.x,y2:p2.y,stroke:"url(#goldLine)","stroke-width":7.5,"stroke-linecap":"round"},svg);
+    el("line",{x1:p1.x,y1:p1.y-1.6,x2:p2.x,y2:p2.y-1.6,stroke:"rgba(255,248,214,.85)","stroke-width":2,"stroke-linecap":"round"},svg);
+  });
+
+  var arcLayer=el("g",{},svg);
+  var pointLayer=el("g",{},svg);
+  var flyLayer=el("g",{},svg);
+
+  /* One solid stone at (x,y), colour index k: a thick domed disc with a
+     side wall, a contact shadow on the board, and a specular highlight.
+     shadow=false while it is in the air (its ground shadow is drawn apart). */
+  function drawStone(parent,x,y,r,k,shadow){
+    var g=el("g",{"pointer-events":"none"},parent);
+    if(shadow!==false){
+      el("ellipse",{cx:x+r*0.16,cy:y+r*1.04,rx:r*1.18,ry:r*0.42,fill:"url(#contactShadow)"},g);
+    }
+    /* side wall: stacked discs dropped below the top face, darkened
+       downward — only the lower crescent shows, a thick solid edge */
+    [0.30,0.21,0.12].forEach(function(off){
+      el("circle",{cx:x,cy:y+r*off,r:r,fill:STONES[k].dark},g);
+    });
+    el("circle",{cx:x,cy:y+r*0.30,r:r,fill:"url(#sideShade)",
+      stroke:"rgba(255,255,255,.22)","stroke-width":1.4},g);
+    /* light catching the lower edge of the side wall */
+    el("path",{d:"M"+(x-r*0.78)+" "+(y+r*0.78)+" A"+r+" "+r+" 0 0 0 "+(x+r*0.78)+" "+(y+r*0.78),
+      fill:"none",stroke:"rgba(255,255,255,.28)","stroke-width":2,"stroke-linecap":"round"},g);
+    /* domed top face */
+    el("circle",{cx:x,cy:y,r:r,fill:"url(#stone"+k+")",stroke:STONES[k].dark,"stroke-width":1.8},g);
+    el("circle",{cx:x,cy:y,r:r,fill:"url(#domeShade)"},g);
+    /* rim light along the top-left edge, where the light comes from */
+    el("path",{d:"M"+(x-r*0.74)+" "+(y-r*0.66)+" A"+(r*0.99)+" "+(r*0.99)+" 0 0 1 "+(x+r*0.66)+" "+(y-r*0.74),
+      fill:"none",stroke:"rgba(255,255,255,.6)","stroke-width":2.4,"stroke-linecap":"round"},g);
+    /* fine mineral speckle in the resin */
+    [[-.5,.18,1.7,.16],[.42,.34,1.4,.14],[.14,-.58,1.2,.18],[-.18,.55,1.5,.12],[.58,-.2,1.1,.15]].forEach(function(sp){
+      el("circle",{cx:x+sp[0]*r,cy:y+sp[1]*r,r:sp[2]*r/29,fill:"#ffffff",opacity:sp[3]},g);
+    });
+    /* bevel groove near the rim, lit on its lower edge */
+    el("circle",{cx:x,cy:y,r:r*0.85,fill:"none",stroke:"rgba(0,0,0,.20)","stroke-width":2.2},g);
+    el("circle",{cx:x,cy:y+1.6,r:r*0.85,fill:"none",stroke:"rgba(255,255,255,.38)","stroke-width":1.2},g);
+    /* inset medallion ring */
+    el("circle",{cx:x,cy:y,r:r*0.64,fill:"rgba(255,255,255,.10)",
+      stroke:"rgba(255,255,255,.55)","stroke-width":2},g);
+    /* light bouncing up off the board onto the stone's lower rim */
+    el("path",{d:"M"+(x+r*0.64)+" "+(y+r*0.45)+" A"+(r*0.78)+" "+(r*0.78)+" 0 0 1 "+(x-r*0.64)+" "+(y+r*0.45),
+      fill:"none",stroke:"rgba(255,255,255,.35)","stroke-width":3,"stroke-linecap":"round"},g);
+    /* specular highlight, top-left where the light comes from */
+    el("ellipse",{cx:x-r*0.36,cy:y-r*0.42,rx:r*0.34,ry:r*0.2,fill:"rgba(255,255,255,.9)",
+      transform:"rotate(-24 "+(x-r*0.36)+" "+(y-r*0.42)+")"},g);
+    el("circle",{cx:x-r*0.44,cy:y-r*0.52,r:r*0.09,fill:"rgba(255,255,255,.95)"},g);
+    return g;
+  }
+
+  var pointEls=[];
+  pts.forEach(function(p,idx){
+    var g=el("g",{tabindex:"0",role:"button","aria-label":"棋盘点"},pointLayer);
+    g.style.cursor="pointer"; g.style.outline="none";
+    var halo=el("circle",{cx:p.x,cy:p.y,r:34,fill:"none",stroke:"transparent","stroke-width":4,"stroke-linecap":"round"},g);
+    /* seat: the shallow pit rim that shows around a placed stone's base,
+       so the stone looks settled into the board rather than pasted on it */
+    var seat=el("g",{style:"display:none","pointer-events":"none"},g);
+    el("ellipse",{cx:p.x+2,cy:p.y+10,rx:37,ry:15,fill:"url(#contactShadow)"},seat);
+    el("circle",{cx:p.x,cy:p.y+3,r:34,fill:"url(#seatGrad)",stroke:"rgba(233,199,102,.9)","stroke-width":2},seat);
+    el("circle",{cx:p.x,cy:p.y+3,r:31,fill:"none",stroke:"rgba(0,0,0,.45)","stroke-width":3},seat);
+    /* empty socket: a hollow pit in the board, nothing in the middle */
+    var socket=el("g",{"pointer-events":"none"},g);
+    el("circle",{cx:p.x,cy:p.y+2,r:16,fill:"rgba(20,10,2,.55)"},socket);
+    var socketFace=el("circle",{cx:p.x,cy:p.y,r:16,fill:"url(#socketGrad)",stroke:"#e9c766","stroke-width":2.6},socket);
+    el("ellipse",{cx:p.x,cy:p.y-6,rx:10,ry:5.5,fill:"rgba(0,0,0,.5)"},socket);
+    el("path",{d:"M"+(p.x-11)+" "+(p.y+9)+" A14.5 14.5 0 0 0 "+(p.x+11)+" "+(p.y+9),
+      fill:"none",stroke:"rgba(255,220,150,.55)","stroke-width":2,"stroke-linecap":"round"},socket);
+    var stone=el("g",{style:"display:none"},g);
+    var badge=el("g",{style:"display:none","pointer-events":"none"},g);
+    var badgeBg=el("circle",{cx:p.x+27,cy:p.y-27,r:15,fill:"#10b45c",stroke:"#ffffff","stroke-width":2.6},badge);
+    var badgeTxt=el("text",{x:p.x+27,y:p.y-22,"text-anchor":"middle","font-size":13,"font-weight":"800",fill:"#ffffff",
+      "font-family":"PingFang SC,Microsoft YaHei,sans-serif"},badge);
+    el("circle",{cx:p.x,cy:p.y,r:38,fill:"transparent"},g); /* hit area */
+    pointEls.push({g:g,halo:halo,seat:seat,socket:socket,socketFace:socketFace,stone:stone,badge:badge,badgeBg:badgeBg,badgeTxt:badgeTxt,stoneColour:-1});
+    g.addEventListener("click",function(){ onPoint(idx); });
+    g.addEventListener("keydown",function(e){
+      if(e.key==="Enter"||e.key===" "){ e.preventDefault(); onPoint(idx); }
+    });
+  });
+
+  /* the nine stones in the dish at the board bottom-left */
+  var tray=$("tray"), trayDots=[];
+  STONES.forEach(function(s){
+    var d=document.createElement("i");
+    d.style.setProperty("--dark",s.dark);
+    d.style.background="radial-gradient(circle at 34% 26%, #ffffff 0 9%, rgba(255,255,255,0) 34%),"+
+      "radial-gradient(circle at 50% 90%, rgba(0,0,0,.38), rgba(0,0,0,0) 58%),"+
+      "radial-gradient(circle at 36% 30%, "+s.hi+" 0%, "+s.mid+" 56%, "+s.dark+" 100%)";
+    tray.appendChild(d); trayDots.push(d);
+  });
+
+  /* ---------- sound ----------
+     2026-12-18 手机实测 itch.io / PlayMyAI 入口仍没声音：上一版
+     全靠 WebAudio（AudioContext 在嵌入框里容易一直停在 suspended，
+     resume 的 Promise 不回来，排好的短音效就永远不出声；落子声
+     又是动画结束 460ms 后才触发，不在点击手势里，更容易被拦）。
+     改法：双通道。主通道把选点/落子木敲/开始/胜利等音效在页面
+     里用纯数学合成成 WAV（峰值拉满、中高频为主，手机小扬声器
+     听得清），用普通 <audio> 元素播放——这是手机浏览器和各种
+     嵌入框里最可靠的出声方式；第一次触摸时在手势里把每个
+     音频元素静音播一遍解锁，之后动画结束时程序触发播放也
+     放行。WAV 播放被拒时，兜底走 WebAudio 现场合成（直连
+     destination、不用压缩器压音量）。落子再加一下轻震动，
+     环境吵时手上也能确认。 */
+  var audioCtx=null, masterGain=null;
+  function ensureAudio(){
+    try{
+      if(!audioCtx){
+        var AC=window.AudioContext||window.webkitAudioContext;
+        if(!AC) return null;
+        var ctx=new AC(), g=ctx.createGain();
+        g.gain.value=1; g.connect(ctx.destination);
+        /* iOS: 声明为播放类音频，静音开关拨到静音时游戏声也出得来 */
+        if(navigator.audioSession){ try{ navigator.audioSession.type="playback"; }catch(e){} }
+        audioCtx=ctx; masterGain=g;
+      }
+      if(audioCtx.state!=="running"){
+        var p=audioCtx.resume(); if(p&&p.catch) p.catch(function(){});
+      }
+      return audioCtx;
+    }catch(e){ return null; }
+  }
+
+  /* ---- 主通道：合成 WAV + <audio> 元素池 ---- */
+  var RATE=44100;
+  function renderWav(dur,fn){
+    var n=Math.floor(RATE*dur), data=new Float32Array(n), peak=0, i, v, av;
+    for(i=0;i<n;i++){ v=fn(i/RATE); data[i]=v; av=v<0?-v:v; if(av>peak)peak=av; }
+    var scale=peak>0?0.97/peak:1;
+    var bytes=44+n*2, buf=new ArrayBuffer(bytes), dv=new DataView(buf);
+    function wstr(off,s){ for(var k=0;k<s.length;k++) dv.setUint8(off+k,s.charCodeAt(k)); }
+    wstr(0,"RIFF"); dv.setUint32(4,bytes-8,true); wstr(8,"WAVEfmt ");
+    dv.setUint32(16,16,true); dv.setUint16(20,1,true); dv.setUint16(22,1,true);
+    dv.setUint32(24,RATE,true); dv.setUint32(28,RATE*2,true);
+    dv.setUint16(32,2,true); dv.setUint16(34,16,true);
+    wstr(36,"data"); dv.setUint32(40,n*2,true);
+    for(i=0;i<n;i++){
+      var s=data[i]*scale; if(s>1)s=1; if(s<-1)s=-1;
+      dv.setInt16(44+i*2, s<0?s*32768:s*32767, true);
+    }
+    var bin="", u8=new Uint8Array(buf);
+    for(i=0;i<u8.length;i+=8192) bin+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));
+    return "data:audio/wav;base64,"+btoa(bin);
+  }
+  function blip(t,freq,at,tau,vol){
+    if(t<at) return 0;
+    var x=t-at, a=x<0.006?x/0.006:1;
+    return Math.sin(2*Math.PI*freq*x)*a*Math.exp(-x/tau)*vol;
+  }
+  function knockWav(){
+    var seed=987654321, lp=0, phase=0;
+    return renderWav(0.38,function(t){
+      seed=(seed*1103515245+12345)&0x7fffffff;
+      var nz=seed/0x40000000-1;
+      lp+=0.32*(nz-lp);
+      var click=(nz-lp)*1.5*Math.exp(-t/0.016);          /* 亮木敲，手机听得最清 */
+      var f=115+200*Math.exp(-t/0.045);                  /* 敲击体腔：音高下滑 */
+      phase+=2*Math.PI*f/RATE;
+      var body=Math.sin(phase)*0.95*Math.exp(-t/0.085);
+      var ring=blip(t,659,0.03,0.07,0.34)+blip(t,988,0.07,0.08,0.22);
+      return click+body+ring;
+    });
+  }
+  var wavPool={}, wavIdx={}, wavBuilt=false;
+  function buildWavs(){
+    if(wavBuilt) return; wavBuilt=true;
+    try{
+      var srcs={
+        select:renderWav(0.22,function(t){ return blip(t,740,0,0.055,0.85)+blip(t,1180,0.045,0.05,0.55); }),
+        place:knockWav(),
+        bad:renderWav(0.28,function(t){ return blip(t,208,0,0.09,0.8)+blip(t,416,0,0.05,0.35)+blip(t,156,0.07,0.1,0.8); }),
+        start:renderWav(0.55,function(t){ return blip(t,523,0,0.1,0.7)+blip(t,784,0.09,0.1,0.7)+blip(t,1047,0.18,0.16,0.65); }),
+        undo:renderWav(0.22,function(t){ return blip(t,520,0,0.055,0.8)+blip(t,392,0.06,0.06,0.7); }),
+        win:renderWav(1.05,function(t){
+          var s=0, notes=[523,659,784,1047,1319];
+          for(var k=0;k<notes.length;k++) s+=blip(t,notes[k],k*0.13,0.17,0.75);
+          return s;
+        })
+      };
+      var counts={select:3,place:3,bad:2,start:1,undo:2,win:1};
+      for(var name in srcs){
+        wavPool[name]=[]; wavIdx[name]=0;
+        for(var k=0;k<counts[name];k++){
+          var a=new Audio(srcs[name]);
+          a.preload="auto"; a.volume=1;
+          wavPool[name].push(a);
+        }
+      }
+    }catch(e){ wavPool={}; }
+  }
+  /* 第一次触摸/点击时在手势里解锁每个音频元素（静音播一遍再停），
+     之后落子动画结束时程序触发的播放才不会被浏览器拦下 */
+  var audioUnlocked=false;
+  function unlockAudio(){
+    if(!soundOn) return;
+    ensureAudio(); buildWavs();
+    if(audioUnlocked) return;
+    audioUnlocked=true;
+    for(var name in wavPool){
+      wavPool[name].forEach(function(a){
+        try{
+          a._unlocking=true; a.volume=0; a.muted=true; /* iOS 忽略 volume，必须 muted 才真静音 */
+          var p=a.play();
+          var done=function(ok){
+            try{ a.pause(); a.currentTime=0; }catch(e){}
+            a.volume=1; a.muted=false; a._unlocking=false;
+            if(!ok) audioUnlocked=false; /* 没在手势里解锁成，下次触摸再试 */
+          };
+          if(p&&p.then) p.then(function(){ done(true); }).catch(function(){ done(false); });
+          else done(true);
+        }catch(e){ a.volume=1; a.muted=false; a._unlocking=false; audioUnlocked=false; }
+      });
+    }
+  }
+  ["pointerdown","touchstart","touchend","click","keydown"].forEach(function(ev){
+    document.addEventListener(ev,unlockAudio,{capture:true,passive:true});
+  });
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden&&soundOn) ensureAudio();
+  });
+  function playWav(name){
+    if(!soundOn) return false;
+    buildWavs();
+    var pool=wavPool[name];
+    if(!pool||!pool.length) return false;
+    var a=null;
+    for(var k=0;k<pool.length;k++){
+      var cand=pool[(wavIdx[name]+k)%pool.length];
+      if(!cand._unlocking){ a=cand; wavIdx[name]=(wavIdx[name]+k+1)%pool.length; break; }
+    }
+    if(!a) return false; /* 还在解锁中，走 WebAudio 兜底 */
+    try{
+      a.pause(); a.currentTime=0; a.volume=1; a.muted=false;
+      var p=a.play();
+      if(p&&p.catch) p.catch(function(){ waFallback(name); });
+      return true;
+    }catch(e){ return false; }
+  }
+
+  /* ---- 兜底通道：WebAudio 现场合成 ---- */
+  function tone(freq,dur,delay,type,vol){
+    if(!soundOn) return;
+    var ctx=ensureAudio(); if(!ctx) return;
+    try{
+      var o=ctx.createOscillator(), g=ctx.createGain();
+      var start=ctx.currentTime+(delay||0)+0.01;
+      o.type=type||"sine"; o.frequency.value=freq;
+      g.gain.setValueAtTime(0.0001,start);
+      g.gain.exponentialRampToValueAtTime(vol||0.3,start+0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001,start+dur);
+      o.connect(g); g.connect(masterGain);
+      o.start(start); o.stop(start+dur+0.05);
+    }catch(e){}
+  }
+  function knockWa(vol){
+    if(!soundOn) return;
+    var ctx=ensureAudio(); if(!ctx) return;
+    try{
+      var len=Math.floor(ctx.sampleRate*0.08);
+      var buf=ctx.createBuffer(1,len,ctx.sampleRate);
+      var d=buf.getChannelData(0), lp=0;
+      for(var i=0;i<len;i++){
+        var nz=Math.random()*2-1; lp+=0.32*(nz-lp);
+        d[i]=(nz-lp)*(1-i/len);
+      }
+      var src=ctx.createBufferSource(); src.buffer=buf;
+      var g=ctx.createGain(), start=ctx.currentTime+0.01;
+      g.gain.setValueAtTime(vol||0.9,start);
+      g.gain.exponentialRampToValueAtTime(0.0001,start+0.08);
+      src.connect(g); g.connect(masterGain);
+      src.start(start);
+    }catch(e){}
+  }
+  function waFallback(name){
+    if(name==="place"){ knockWa(0.95); tone(180,.2,0,"sine",.6); tone(659,.22,.04,"triangle",.35); tone(988,.26,.1,"triangle",.25); }
+    else if(name==="select"){ tone(740,.16,0,"sine",.45); tone(1180,.14,.045,"sine",.3); }
+    else if(name==="bad"){ tone(208,.24,0,"sawtooth",.3); tone(156,.26,.07,"sawtooth",.3); }
+    else if(name==="start"){ tone(523,.2,0,"triangle",.45); tone(784,.22,.09,"triangle",.45); tone(1047,.3,.18,"triangle",.4); }
+    else if(name==="undo"){ tone(520,.15,0,"sine",.4); tone(392,.16,.06,"sine",.35); }
+    else if(name==="win"){ [523,659,784,1047,1319].forEach(function(f,k){ tone(f,.5,k*.13,"triangle",.45); }); }
+  }
+  function sndSelect(){ if(!playWav("select")) waFallback("select"); }
+  function sndPlace(){
+    if(!playWav("place")) waFallback("place");
+    if(navigator.vibrate){ try{ navigator.vibrate(16); }catch(e){} }
+  }
+  function sndBad(){ if(!playWav("bad")) waFallback("bad"); }
+  function sndStart(){ if(!playWav("start")) waFallback("start"); }
+  function sndUndo(){ if(!playWav("undo")) waFallback("undo"); }
+  function sndWin(){ if(!playWav("win")) waFallback("win"); }
+  /* 声音开关做成明确状态：喇叭图标 +「声音」二字，开/关一眼分清，
+     免得以为点 ♪ 是开音乐、其实把声音关了 */
+  function setSoundBtn(){
+    var btn=$("soundBtn");
+    var waves='<path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'+
+      '<path d="M18.2 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+    var cross='<path d="M16 9.5l5.5 5M21.5 9.5L16 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+    btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.2v5.6h3.8L12.5 19V5L7.3 9.2H3.5z" fill="currentColor"/>'+
+      (soundOn?waves:cross)+'</svg><span>'+(lang==="zh"?"声音":"Sound")+'</span>';
+    btn.classList.toggle("off",!soundOn);
+    btn.setAttribute("aria-pressed",String(soundOn));
+    btn.setAttribute("aria-label",lang==="zh"?(soundOn?"声音已开，点按关闭":"声音已关，点按打开"):(soundOn?"Sound on, tap to mute":"Sound off, tap to unmute"));
+  }
+
+  /* ---------- solver (for hint) ---------- */
+  function solve(occ){
+    var seq=[];
+    var state={}; for(var k0 in occ) state[k0]=true;
+    function dfs(count){
+      if(count===9) return true;
+      for(var k=0;k<MOVES.length;k++){
+        var m=MOVES[k];
+        var dirs=[[m.a,m.b],[m.b,m.a]];
+        for(var j=0;j<2;j++){
+          var s=dirs[j][0], l=dirs[j][1];
+          if(!state[s] && !state[l]){
+            state[l]=true; seq.push({start:s,land:l});
+            if(dfs(count+1)) return true;
+            seq.pop(); delete state[l];
+          }
+        }
+      }
+      return false;
+    }
+    return dfs(Object.keys(state).length) ? seq : null;
+  }
+  function anyMove(){
+    return MOVES.some(function(m){ return !occupied[m.a] && !occupied[m.b]; });
+  }
+
+  /* ---------- rendering ---------- */
+  function setStatus(msg,kind){
+    statusEl.textContent=msg;
+    statusEl.className="status"+(kind?" "+kind:"");
+  }
+  function render(){
+    var placed=history.length;
+    $("placedNum").textContent=placed;
+    $("leftNum").textContent=9-placed;
+    $("emptyNum").textContent=10-placed;
+    trayDots.forEach(function(d,k){
+      d.className=k<placed?"used":(k===placed?"next":"");
+    });
+    $("undoBtn").disabled=placed===0||animating||demoActive;
+    $("hintBtn").disabled=demoActive||!started;
+    $("restartBtn").disabled=false; /* restart always returns to the initial state */
+    setStartBtn();
+
+    var targets=selected===null?[]:targetsFrom(selected).filter(function(x){return !occupied[x.land];});
+    /* in the demo only the one demonstrated hop is drawn, so 1 -> 2 -> 3 reads clearly */
+    if(hintMove&&hintMove.demo) targets=targets.filter(function(x){return x.land===hintMove.land;});
+
+    arcLayer.innerHTML="";
+    if(selected!==null){
+      targets.forEach(function(x){
+        var p1=pts[selected], p2=pts[x.land];
+        var mx=(p1.x+p2.x)/2, my=(p1.y+p2.y)/2;
+        var dx=mx-CX, dy=my-CY, len=Math.sqrt(dx*dx+dy*dy)||1;
+        var cxp=mx+dx/len*52, cyp=my+dy/len*52;
+        el("path",{d:"M"+p1.x+" "+p1.y+" Q"+cxp+" "+cyp+" "+p2.x+" "+p2.y,
+          fill:"none",stroke:"rgba(74,222,128,.95)","stroke-width":3.2,
+          "stroke-dasharray":"7 7","stroke-linecap":"round"},arcLayer);
+      });
+    }
+
+    pointEls.forEach(function(pe,idx){
+      var isOcc=!!occupied[idx];
+      pe.socket.style.display=isOcc?"none":"";
+      pe.seat.style.display=isOcc?"":"none";
+      pe.stone.style.display=isOcc?"":"none";
+      if(isOcc){
+        var colour=occupied[idx]-1;
+        if(pe.stoneColour!==colour){
+          pe.stone.innerHTML="";
+          drawStone(pe.stone,pts[idx].x,pts[idx].y,29,colour);
+          pe.stoneColour=colour;
+        }
+      }else{
+        pe.stoneColour=-1;
+      }
+      pe.badge.style.display="none";
+      pe.halo.setAttribute("stroke","transparent");
+      pe.socketFace.setAttribute("fill","url(#socketGrad)");
+      if(idx===selected){
+        pe.halo.setAttribute("stroke","#4ade80");
+        pe.halo.setAttribute("r","30");
+        pe.socketFace.setAttribute("fill","#14532d");
+      }
+      var isTarget=targets.some(function(x){return x.land===idx;});
+      if(isTarget){
+        pe.halo.setAttribute("stroke","rgba(74,222,128,.95)");
+        pe.halo.setAttribute("r","26");
+        pe.socketFace.setAttribute("fill","#1d6b45");
+      }
+      if(hintMove&&hintMove.demo){
+        /* demo numbering: 1 = start, 2 = middle point hopped over, 3 = landing */
+        var demoBadge=null;
+        if(idx===hintMove.start) demoBadge={n:"1",fill:"#10b45c",halo:"#4ade80"};
+        else if(idx===hintMove.mid) demoBadge={n:"2",fill:"#d97706",halo:"#fbbf24"};
+        else if(idx===hintMove.land) demoBadge={n:"3",fill:"#e8321e",halo:"#ff5a47"};
+        if(demoBadge){
+          pe.badge.style.display="";
+          pe.badgeBg.setAttribute("fill",demoBadge.fill);
+          pe.badgeBg.setAttribute("r","16");
+          pe.badgeTxt.setAttribute("font-size","16");
+          pe.badgeTxt.setAttribute("y",pts[idx].y-21.5);
+          pe.badgeTxt.textContent=demoBadge.n;
+          pe.halo.setAttribute("stroke",demoBadge.halo);
+          pe.halo.setAttribute("r","28");
+        }
+      }else if(hintMove){
+        if(idx===hintMove.start){
+          pe.badge.style.display="";
+          pe.badgeBg.setAttribute("fill","#10b45c");
+          pe.badgeBg.setAttribute("r","15");
+          pe.badgeTxt.setAttribute("font-size","13");
+          pe.badgeTxt.setAttribute("y",pts[idx].y-22);
+          pe.badgeTxt.textContent=t().badgeStart;
+        }
+        if(idx===hintMove.land){
+          pe.badge.style.display="";
+          pe.badgeBg.setAttribute("fill","#e8321e");
+          pe.badgeBg.setAttribute("r",lang==="zh"?"15":"19");
+          pe.badgeTxt.setAttribute("font-size",lang==="zh"?"13":"11");
+          pe.badgeTxt.setAttribute("y",pts[idx].y-22);
+          pe.badgeTxt.textContent=t().badgeLand;
+          pe.halo.setAttribute("stroke","#ff5a47");
+          pe.halo.setAttribute("r","28");
+        }
+      }
+    });
+  }
+
+  var pulseT=0;
+  setInterval(function(){
+    pulseT+=0.09;
+    var o=0.55+0.45*Math.sin(pulseT);
+    pointEls.forEach(function(pe){
+      if(pe.halo.getAttribute("stroke")!=="transparent") pe.halo.style.opacity=o;
+    });
+  },50);
+
+  /* ---------- gameplay ---------- */
+  function onPoint(idx){
+    if(animating||demoActive) return;
+    if(!started){
+      setStatus(t().pressStart); sndBad();
+      $("startBtn").animate(
+        [{transform:"scale(1)"},{transform:"scale(1.06)"},{transform:"scale(1)"}],
+        {duration:300,iterations:2}
+      );
+      return;
+    }
+    if(history.length>=9) return;
+    if(occupied[idx]){ setStatus(t().occupied,"bad"); sndBad(); shake(idx); return; }
+    if(selected===null){
+      selected=idx; hintMove=null; sndSelect();
+      setStatus(t().pickLand); render(); return;
+    }
+    if(idx===selected){
+      selected=null; hintMove=null; setStatus(t().pickStart); render(); return;
+    }
+    var tgt=targetsFrom(selected).filter(function(x){return x.land===idx;})[0];
+    if(tgt){ placeStone(selected,idx); return; }
+    selected=idx; hintMove=null; sndSelect();
+    setStatus(t().pickLand); render();
+  }
+  function shake(idx){
+    pointEls[idx].g.animate(
+      [{transform:"translateX(0)"},{transform:"translateX(-4px)"},{transform:"translateX(4px)"},{transform:"translateX(0)"}],
+      {duration:220,iterations:1}
+    );
+  }
+  function placeStone(start,land,onDone){
+    animating=true;
+    /* demo numbering 1-2-3 stays up while the stone flies, cleared on landing */
+    if(!(hintMove&&hintMove.demo)) hintMove=null;
+    var colour=history.length; /* next stone out of the bowl */
+    /* hopping over a stone already on the middle point: fly higher and
+       bigger so the stone visibly clears the one underneath */
+    var midPt=midOf(start,land);
+    var overStone=midPt!==null&&!!occupied[midPt];
+    var p1=pts[start], p2=pts[land];
+    var mx=(p1.x+p2.x)/2, my=(p1.y+p2.y)/2;
+    var dx=mx-CX, dy=my-CY, len=Math.sqrt(dx*dx+dy*dy)||1;
+    var cxp=mx+dx/len*66, cyp=my+dy/len*66;
+    /* in the air the stone carries no shadow of its own: a separate shadow
+       slides along the board beneath it, shrinking as the stone rises */
+    var groundShadow=el("ellipse",{cx:p1.x,cy:p1.y+27,rx:33,ry:12,fill:"url(#contactShadow)"},flyLayer);
+    var fly=el("g",{},flyLayer);
+    drawStone(fly,0,0,29,colour,false);
+    selected=null; render();
+    var myRun=runId;
+    var t0=performance.now(), dur=460;
+    function frame(now){
+      if(myRun!==runId){ /* restarted mid-flight: drop the stone, place nothing */
+        if(fly.parentNode) flyLayer.removeChild(fly);
+        if(groundShadow.parentNode) flyLayer.removeChild(groundShadow);
+        return;
+      }
+      var k=Math.min(1,(now-t0)/dur);
+      var e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+      var lift=Math.sin(e*Math.PI);
+      var x=(1-e)*(1-e)*p1.x+2*(1-e)*e*cxp+e*e*p2.x;
+      var y=(1-e)*(1-e)*p1.y+2*(1-e)*e*cyp+e*e*p2.y-(overStone?48:22)*lift;
+      var sc=1+(overStone?0.4:0.3)*lift;
+      fly.setAttribute("transform","translate("+x+" "+y+") scale("+sc+")");
+      groundShadow.setAttribute("cx",p1.x+(p2.x-p1.x)*e+4);
+      groundShadow.setAttribute("cy",p1.y+(p2.y-p1.y)*e+27);
+      groundShadow.setAttribute("rx",33*(1-0.38*lift));
+      groundShadow.setAttribute("ry",12*(1-0.38*lift));
+      groundShadow.setAttribute("opacity",String(1-0.55*lift));
+      if(k<1){ requestAnimationFrame(frame); return; }
+      flyLayer.removeChild(fly);
+      flyLayer.removeChild(groundShadow);
+      history.push({start:start,land:land});
+      occupied[land]=history.length;
+      animating=false; hintMove=null;
+      sndPlace();
+      ripple(land);
+      render();
+      settleStone(land);
+      if(onDone){ onDone(); }
+      else if(history.length===9){
+        started=false; render();
+        setStatus(t().win,"win"); sndWin(); celebrate();
+        var winRun=runId;
+        setTimeout(function(){ if(winRun===runId) $("winOverlay").classList.add("show"); },650);
+      }else if(!anyMove()){
+        setStatus(t().stuck,"bad"); sndBad();
+      }else{
+        setStatus(t().placedMsg);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  function ripple(idx){
+    var p=pts[idx];
+    var c=el("circle",{cx:p.x,cy:p.y,r:28,fill:"none",stroke:"rgba(201,151,28,.9)","stroke-width":3},flyLayer);
+    var t0=performance.now();
+    (function step(now){
+      var k=Math.min(1,(now-t0)/520);
+      c.setAttribute("r",28+30*k);
+      c.setAttribute("opacity",String(1-k));
+      if(k<1) requestAnimationFrame(step); else if(c.parentNode) flyLayer.removeChild(c);
+    })(t0);
+  }
+  /* Landing weight: the stone presses into its seat — squashing around its
+     base so it stays planted — then rebounds and settles still. The seat
+     rim tightens around it at the same moment. */
+  function settleStone(idx){
+    var pe=pointEls[idx], p=pts[idx];
+    var base=p.x+"px "+(p.y+29)+"px";
+    pe.stone.animate(
+      [{transform:"scale(1,1)",transformOrigin:base},
+       {transform:"scale(1.09,.82)",transformOrigin:base,offset:.3},
+       {transform:"scale(.98,1.04)",transformOrigin:base,offset:.55},
+       {transform:"scale(1.02,.98)",transformOrigin:base,offset:.78},
+       {transform:"scale(1,1)",transformOrigin:base}],
+      {duration:420,easing:"ease-out"}
+    );
+    pe.seat.animate(
+      [{transform:"scale(1.16)",opacity:.35,transformOrigin:p.x+"px "+(p.y+3)+"px"},
+       {transform:"scale(1)",opacity:1,transformOrigin:p.x+"px "+(p.y+3)+"px"}],
+      {duration:320,easing:"ease-out"}
+    );
+  }
+  function celebrate(){
+    var box=$("boardbox");
+    var colours=STONES.map(function(s){return s.mid;});
+    for(var k=0;k<70;k++){
+      var s=document.createElement("span");
+      s.className="particle"; s.textContent="★";
+      s.style.left=(15+Math.random()*70)+"%";
+      s.style.top=(5+Math.random()*25)+"%";
+      s.style.fontSize=(10+Math.random()*18)+"px";
+      s.style.color=colours[k%colours.length];
+      box.appendChild(s);
+      (function(node){
+        node.animate([
+          {transform:"translate(0,0) rotate(0deg)",opacity:1},
+          {transform:"translate("+((Math.random()-0.5)*260)+"px,"+(240+Math.random()*260)+"px) rotate("+(Math.random()*540-270)+"deg)",opacity:0}
+        ],{duration:1500+Math.random()*1100,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish=function(){ node.remove(); };
+      })(s);
+    }
+  }
+
+  /* ---------- demo: five guided moves; the fifth hops over a stone
+     already sitting on the middle point, so that rule is shown, not just told ---------- */
+  function setDemoBtn(){
+    $("demoBtn").innerHTML=demoActive
+      ? t().demoStop+"<small>"+t().demoStopSub+"</small>"
+      : t().demo+"<small>"+t().demoSub+"</small>";
+  }
+  function setStartBtn(){
+    var btn=$("startBtn");
+    var state=demoActive?"demo":(started?"playing":"idle");
+    if(btn.dataset.state===state&&btn.dataset.lang===lang) return;
+    btn.dataset.state=state; btn.dataset.lang=lang;
+    btn.innerHTML=state==="playing"
+      ? t().playing+"<small>"+t().playingSub+"</small>"
+      : t().start+"<small>"+t().startSub+"</small>";
+    btn.disabled=state!=="idle";
+    btn.classList.toggle("idle",state==="idle");
+  }
+  function resetBoard(){
+    history=[]; occupied={}; selected=null; hintMove=null; render();
+  }
+  function demoLater(fn,ms){ demoTimers.push(setTimeout(fn,ms)); }
+  function stopDemo(finished){
+    demoTimers.forEach(clearTimeout); demoTimers=[];
+    demoActive=false; demoPhase=""; demoOver=false; started=false;
+    setDemoBtn(); resetBoard();
+    setStatus(finished?t().demoYourTurn:t().pressStart);
+  }
+  function runDemoStep(sol,k){
+    if(!demoActive) return;
+    if(k>=5){
+      demoPhase="done"; demoOver=false; selected=null; hintMove=null; render();
+      setStatus(t().demoDone,"win"); sndWin();
+      demoLater(function(){ stopDemo(true); },2400);
+      return;
+    }
+    demoStep=k+1; demoPhase="show";
+    var mv=sol[k];
+    var mid=midOf(mv.start,mv.land);
+    demoOver=!!occupied[mid]; /* step 5: the middle point already holds a stone */
+    selected=mv.start;
+    hintMove={start:mv.start,mid:mid,land:mv.land,demo:true};
+    render();
+    setStatus(t().demoStep(k+1,demoOver)); sndSelect();
+    demoLater(function(){
+      if(!demoActive) return;
+      demoPhase="fly";
+      placeStone(mv.start,mv.land,function(){
+        if(!demoActive){ started=false; resetBoard(); setStatus(t().pressStart); return; }
+        demoLater(function(){ runDemoStep(sol,k+1); },700);
+      });
+    },demoOver?1900:1300); /* linger on the hop-over-a-stone step so it reads */
+  }
+  $("demoBtn").addEventListener("click",function(){
+    if(demoActive){
+      if(animating){
+        demoTimers.forEach(clearTimeout); demoTimers=[];
+        demoActive=false; demoPhase=""; started=false; setDemoBtn(); render();
+      }else stopDemo(false);
+      return;
+    }
+    if(animating) return;
+    var sol=solve({});
+    if(!sol) return;
+    $("winOverlay").classList.remove("show");
+    resetBoard();
+    demoActive=true; demoStep=0; demoPhase=""; started=false;
+    setDemoBtn(); render();
+    runDemoStep(sol,0);
+  });
+
+  /* ---------- controls ---------- */
+  $("startBtn").addEventListener("click",function(){
+    if(animating||demoActive||started) return;
+    $("winOverlay").classList.remove("show");
+    resetBoard();
+    started=true;
+    sndStart();
+    setStatus(t().pickStart); render();
+  });
+  $("undoBtn").addEventListener("click",function(){
+    if(animating||demoActive||!history.length) return;
+    var last=history.pop();
+    delete occupied[last.land];
+    selected=null; hintMove=null; started=true;
+    sndUndo();
+    setStatus(t().pickStart); render();
+  });
+  /* 重开 restores the exact initial state: empty board, nine stones back in
+     the dish, demo/animation cancelled, red 开始游戏 button idle again.
+     再来一局 (initial=false) resets the same way but starts playing at once. */
+  function restart(initial){
+    runId++;
+    demoTimers.forEach(clearTimeout); demoTimers=[];
+    demoActive=false; demoPhase=""; demoStep=0; setDemoBtn();
+    history=[]; occupied={}; selected=null; hintMove=null; animating=false;
+    started=!initial;
+    flyLayer.innerHTML=""; arcLayer.innerHTML="";
+    var particles=$("boardbox").querySelectorAll(".particle");
+    for(var pi=0;pi<particles.length;pi++) particles[pi].remove();
+    pointEls.forEach(function(pe){
+      [pe.g,pe.stone,pe.seat].forEach(function(node){
+        if(node.getAnimations) node.getAnimations().forEach(function(an){ an.cancel(); });
+      });
+    });
+    $("winOverlay").classList.remove("show");
+    setStatus(initial?t().pressStart:t().pickStart); render();
+  }
+  $("restartBtn").addEventListener("click",function(){ restart(true); });
+  $("hintBtn").addEventListener("click",function(){
+    if(animating||demoActive) return;
+    if(history.length>=9){ setStatus(t().hintWin,"win"); return; }
+    var sol=solve(occupied);
+    if(!sol){ hintMove=null; selected=null; setStatus(t().hintDead,"bad"); sndBad(); render(); return; }
+    hintMove=sol[0]; selected=sol[0].start;
+    sndSelect();
+    setStatus(t().hintMsg);
+    render();
+  });
+  $("rulesBtn").addEventListener("click",function(){ $("rulesOverlay").classList.add("show"); });
+  $("rulesClose").addEventListener("click",function(){ $("rulesOverlay").classList.remove("show"); });
+  $("rulesOverlay").addEventListener("click",function(e){ if(e.target===this) this.classList.remove("show"); });
+  $("winAgain").addEventListener("click",function(){ restart(false); });
+  $("winClose").addEventListener("click",function(){ $("winOverlay").classList.remove("show"); });
+  $("soundBtn").addEventListener("click",function(){
+    soundOn=!soundOn;
+    setSoundBtn();
+    if(soundOn){ unlockAudio(); sndPlace(); } /* 打开时立刻敲一下，听得到才算开 */
+  });
+  $("copyBtn").addEventListener("click",function(){
+    var btn=this, code="A6WCEK";
+    function done(){ btn.textContent=t().copied; setTimeout(function(){ btn.textContent=t().copy; },1800); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(done).catch(function(){ fallback(); });
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=code; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      ta.remove(); done();
+    }
+  });
+
+  var fsBtn=$("fsBtn");
+  function fsCheck(){
+    var show=window.innerWidth<=680 && (window.screen&&screen.width>=900) && !document.fullscreenElement;
+    fsBtn.style.display=show?"block":"none";
+  }
+  fsBtn.addEventListener("click",function(){
+    var root=document.documentElement;
+    if(root.requestFullscreen) root.requestFullscreen().catch(function(){});
+  });
+  /* header fullscreen button (desktop): same full-size view as the
+     PlayMyAI version; toggles back out when already fullscreen */
+  var fsHeadBtn=$("fsHeadBtn");
+  if(fsHeadBtn) fsHeadBtn.addEventListener("click",function(){
+    if(document.fullscreenElement){
+      if(document.exitFullscreen) document.exitFullscreen().catch(function(){});
+    }else{
+      var root=document.documentElement;
+      if(root.requestFullscreen) root.requestFullscreen().catch(function(){});
+    }
+  });
+  window.addEventListener("resize",fsCheck);
+  document.addEventListener("fullscreenchange",fsCheck);
+
+  /* ---------- language ---------- */
+  function applyLang(){
+    var x=t();
+    document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+    document.title=x.docTitle;
+    $("title").innerHTML=lang==="zh"?"九子棋":'Nine <span class="en">Stones</span>';
+    $("subtitle").textContent=x.subtitle;
+    $("placedLbl").textContent=x.placed;
+    $("leftLbl").textContent=x.left;
+    $("emptyLbl").textContent=x.empty;
+    $("trayLbl").textContent=x.tray;
+    $("undoBtn").innerHTML=x.undo+"<small>"+x.undoSub+"</small>";
+    $("hintBtn").innerHTML=x.hint+"<small>"+x.hintSub+"</small>";
+    $("restartBtn").innerHTML=x.restart+"<small>"+x.restartSub+"</small>";
+    $("rulesBtn").innerHTML=x.rules+"<small>"+x.rulesSub+"</small>";
+    setDemoBtn();
+    $("howtoTitle").textContent=x.howtoTitle;
+    $("howtoList").innerHTML=x.howto.map(function(s){return "<li>"+s+"</li>";}).join("");
+    $("rulesTitle").textContent=x.rulesTitle;
+    $("rulesBody").innerHTML=x.rulesBody;
+    $("rulesClose").textContent=x.close;
+    $("winTitle").textContent=x.winTitle;
+    $("winText").textContent=x.winText;
+    $("winAgain").textContent=x.again;
+    $("winClose").textContent=x.admire;
+    $("inviteText").innerHTML=x.invite;
+    $("copyBtn").textContent=x.copy;
+    fsBtn.innerHTML=x.fs+"<small>"+x.fsSub+"</small>";
+    if(fsHeadBtn) fsHeadBtn.textContent=x.fsShort;
+    $("langZh").classList.toggle("on",lang==="zh");
+    $("langEn").classList.toggle("on",lang==="en");
+    setSoundBtn();
+    pointEls.forEach(function(pe){ pe.g.setAttribute("aria-label",x.point); });
+    if(demoActive) setStatus(demoPhase==="done"?x.demoDone:x.demoStep(demoStep,demoOver),demoPhase==="done"?"win":"");
+    else if(history.length>=9) setStatus(x.win,"win");
+    else if(!anyMove()&&history.length>0) setStatus(x.stuck,"bad");
+    else if(!started) setStatus(x.pressStart);
+    else if(selected!==null) setStatus(hintMove?x.hintMsg:x.pickLand);
+    else setStatus(x.pickStart);
+    render();
+  }
+  $("langZh").addEventListener("click",function(){ lang="zh"; applyLang(); });
+  $("langEn").addEventListener("click",function(){ lang="en"; applyLang(); });
+
+  /* start at the very top so the title and 中文/EN buttons are in view,
+     even if the embed frame restored a scrolled position */
+  if(document.body) document.body.scrollTop=0;
+  window.scrollTo(0,0);
+  applyLang();
+  fsCheck();
+})();
+</script>
+</body>
+</html>
