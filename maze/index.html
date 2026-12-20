@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+SC:wght@400;500;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%;width:100%;max-width:100%;overflow-x:hidden}
+  html,body{height:100%;width:100%;max-width:100%;overflow:hidden;background:#eaf6ff}
   body{
     margin:0;color:#3d4a6b;
     font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
@@ -23,11 +23,15 @@
     overflow:hidden;
   }
   button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;min-height:36px}
-  /* Merged chrome: header / stats+chapter / progress+rule / board /
-     message+invite / keys. Every row saved goes to the board, which
-     fills the remaining height on phones and desktops alike. */
+  /* One screen in every container (phone, desktop, narrow portrait
+     embeds like Game Jolt's 480x800): the app is pinned to the
+     visible viewport, the top info and bottom keys keep their rows,
+     and only the board row flexes. The board itself is centred in
+     that row with its proportions clamped (see .board), so it is
+     never stretched tall or wide and the chrome is never cut off. */
   .app{
-    height:100dvh;width:100%;margin:0 auto;display:grid;
+    position:fixed;inset:0;height:100%;height:100dvh;max-height:100dvh;
+    width:100%;margin:0 auto;display:grid;overflow:hidden;
     grid-template-columns:repeat(12,minmax(0,1fr));
     grid-template-rows:auto auto auto minmax(0,1fr) auto auto;
     column-gap:4px;row-gap:2px;align-items:center;
@@ -42,6 +46,7 @@
   .msg{grid-column:1/9;grid-row:5}
   footer{grid-column:9/-1;grid-row:5}
   .controls{grid-column:1/-1;grid-row:6}
+  header,.stats,.levelrow,.progress,.rule,.msg,footer,.controls{min-width:0;min-height:0}
   /* ---------- glass ---------- */
   .glass{
     background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.62));
@@ -73,6 +78,18 @@
   .langseg button{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;color:#7c88ad;min-height:20px;line-height:1}
   .langseg button.on{background:linear-gradient(135deg,rgba(255,179,92,.9),rgba(255,138,92,.85));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 6px rgba(255,138,92,.45)}
   .soundbtn{font-size:12.5px;width:27px;height:21px;min-height:21px;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.62));border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 10px rgba(90,110,170,.12);line-height:1}
+  .fsbtn{
+    flex:none;width:32px;height:32px;min-height:32px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:17px;font-weight:900;color:#35426b;line-height:1;
+    background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.48));
+    border:1px solid rgba(255,255,255,.95);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),0 6px 16px rgba(70,90,160,.28);
+    text-shadow:0 1px 0 rgba(255,255,255,.85);
+    transition:transform .08s ease;
+  }
+  .fsbtn:active{transform:scale(.92)}
+  .fsbtn.on{background:linear-gradient(135deg,rgba(255,179,92,.95),rgba(255,138,92,.88));color:#fff;text-shadow:0 1px 3px rgba(190,90,30,.45)}
   /* ---------- stats ---------- */
   .stats{display:flex;gap:4px}
   .chip{
@@ -123,11 +140,18 @@
   .rule{text-align:left;font-size:10.5px;color:#7c88ad;font-weight:500;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rule b{color:#e8873a}
   /* ---------- board: floating sky bridges ---------- */
-  .boardzone{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;container-type:size}
+  .boardzone{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;container-type:size}
   .board{
-    position:relative;aspect-ratio:1/1;container-type:size;flex:none;
-    width:min(100cqw,205cqh);
-    height:min(100cqh,205cqw);
+    /* Proportions clamped near square: at most 1.12x as tall as wide
+       and at most 1.28x as wide as tall, centred in whatever space is
+       left between the top info and the bottom keys. A tall narrow
+       embed (480x800) or a tall phone no longer stretches the scene
+       vertically into huge empty sky with over-long bridges, and a
+       wide desktop no longer stretches it sideways either; the spare
+       space stays as calm background around the board. */
+    position:relative;container-type:size;flex:none;
+    width:min(100cqw,128cqh);
+    height:min(100cqh,112cqw);
     border-radius:16px;border:1.5px solid rgba(255,255,255,.9);
     box-shadow:0 14px 34px rgba(70,90,160,.28),inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1.5px rgba(120,140,190,.12);
     overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;
@@ -154,13 +178,13 @@
   .ch3 .cloud{opacity:.35}
   @keyframes clouddrift{from{transform:translateX(-2.5cqw)}to{transform:translateX(2.5cqw)}}
   .board svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-  /* bridges */
-  .bridge-shadow{fill:none;stroke:rgba(42,52,108,.20);stroke-width:5.0;stroke-linecap:round}
-  .bridge-side{fill:none;stroke:#7a4f2a;stroke-width:4.5;stroke-linecap:round}
-  .bridge-top{fill:none;stroke:#c98d4e;stroke-width:3.8;stroke-linecap:round}
-  .bridge-center{fill:none;stroke:rgba(255,232,192,.55);stroke-width:.85;stroke-linecap:round;stroke-dasharray:1.7 1.7}
-  .plank{stroke:rgba(90,55,25,.45);stroke-width:.45;stroke-linecap:round}
-  .rope{fill:none;stroke:#8a5a33;stroke-width:.44;opacity:.85}
+  /* bridges: stroke widths scale with --artS (see renderBoard) */
+  .bridge-shadow{fill:none;stroke:rgba(42,52,108,.20);stroke-width:calc(4px*var(--artS,.8));stroke-linecap:round}
+  .bridge-side{fill:none;stroke:#7a4f2a;stroke-width:calc(3.6px*var(--artS,.8));stroke-linecap:round}
+  .bridge-top{fill:none;stroke:#c98d4e;stroke-width:calc(3px*var(--artS,.8));stroke-linecap:round}
+  .bridge-center{fill:none;stroke:rgba(255,232,192,.55);stroke-width:calc(.7px*var(--artS,.8));stroke-linecap:round;stroke-dasharray:calc(1.4px*var(--artS,.8)) calc(1.4px*var(--artS,.8))}
+  .plank{stroke:rgba(90,55,25,.45);stroke-width:calc(.38px*var(--artS,.8));stroke-linecap:round}
+  .rope{fill:none;stroke:#8a5a33;stroke-width:calc(.38px*var(--artS,.8));opacity:.85}
   .post{fill:#6b4226}
   /* four bridge kinds; crossing one sways it by an amount that
      matches its kind. No permanent idle animation on every bridge:
@@ -174,62 +198,62 @@
   .bridge.sway{animation:bridgesway .6s ease}
   @keyframes bridgesway{0%{transform:translateY(0)}35%{transform:translateY(var(--cross,2.6px))}70%{transform:translateY(calc(var(--cross,2.6px)*-.38))}100%{transform:translateY(0)}}
   /* single log */
-  .log-body{fill:none;stroke:#a9713d;stroke-width:3.6;stroke-linecap:round}
-  .log-under{fill:none;stroke:#6b4226;stroke-width:4.1;stroke-linecap:round}
-  .log-shine{fill:none;stroke:#e2b478;stroke-width:1.2;stroke-linecap:round;opacity:.9}
-  .log-bark{fill:none;stroke:rgba(90,55,25,.55);stroke-width:.45;stroke-linecap:round;stroke-dasharray:2.1 2.6}
-  .log-ring{fill:#e8c07a;stroke:#8a5a33;stroke-width:.4}
+  .log-body{fill:none;stroke:#a9713d;stroke-width:calc(2.9px*var(--artS,.8));stroke-linecap:round}
+  .log-under{fill:none;stroke:#6b4226;stroke-width:calc(3.3px*var(--artS,.8));stroke-linecap:round}
+  .log-shine{fill:none;stroke:#e2b478;stroke-width:calc(1px*var(--artS,.8));stroke-linecap:round;opacity:.9}
+  .log-bark{fill:none;stroke:rgba(90,55,25,.55);stroke-width:calc(.38px*var(--artS,.8));stroke-linecap:round;stroke-dasharray:calc(1.7px*var(--artS,.8)) calc(2.1px*var(--artS,.8))}
+  .log-ring{fill:#e8c07a;stroke:#8a5a33;stroke-width:calc(.34px*var(--artS,.8))}
   /* flat plank deck */
-  .plank-deck{fill:none;stroke:#d9a856;stroke-width:4.6;stroke-linecap:round}
-  .plank-under{fill:none;stroke:#7a4f2a;stroke-width:5.1;stroke-linecap:round}
-  .plank-line{fill:none;stroke:rgba(122,79,42,.5);stroke-width:.34;stroke-linecap:round}
-  .plank-beam{stroke:#6b4226;stroke-width:.72;stroke-linecap:round}
+  .plank-deck{fill:none;stroke:#d9a856;stroke-width:calc(3.7px*var(--artS,.8));stroke-linecap:round}
+  .plank-under{fill:none;stroke:#7a4f2a;stroke-width:calc(4.1px*var(--artS,.8));stroke-linecap:round}
+  .plank-line{fill:none;stroke:rgba(122,79,42,.5);stroke-width:calc(.3px*var(--artS,.8));stroke-linecap:round}
+  .plank-beam{stroke:#6b4226;stroke-width:calc(.6px*var(--artS,.8));stroke-linecap:round}
   .plank-nail{fill:rgba(90,55,25,.65)}
   /* rope bridge: two ropes and spaced slats, no solid deck */
-  .rope-main{fill:none;stroke:#8a5a33;stroke-width:.8;stroke-linecap:round}
-  .rope-slat{stroke:#c98d4e;stroke-width:1.2;stroke-linecap:round}
+  .rope-main{fill:none;stroke:#8a5a33;stroke-width:calc(.68px*var(--artS,.8));stroke-linecap:round}
+  .rope-slat{stroke:#c98d4e;stroke-width:calc(1px*var(--artS,.8));stroke-linecap:round}
   /* the grand golden bridge to the castle island */
   .bridge.castle .bridge-top{stroke:#e8b34e}
   .bridge.castle .bridge-side{stroke:#9a6a24}
-  .bridge.castle .rope{stroke:#c9932e;stroke-width:.5}
+  .bridge.castle .rope{stroke:#c9932e;stroke-width:calc(.42px*var(--artS,.8))}
   .bridge.castle .plank{stroke:rgba(122,79,20,.55)}
-  .edge-gold{fill:none;stroke:#ffcf2e;stroke-width:2.5;stroke-linecap:round;opacity:0;transition:opacity .18s}
+  .edge-gold{fill:none;stroke:#ffcf2e;stroke-width:calc(2px*var(--artS,.8));stroke-linecap:round;opacity:0;transition:opacity .18s}
   .edge-gold.on{opacity:1}
-  .edge-hint{fill:none;stroke:#ff5d8f;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:2.3 1.7;opacity:0}
+  .edge-hint{fill:none;stroke:#ff5d8f;stroke-width:calc(2px*var(--artS,.8));stroke-linecap:round;stroke-dasharray:calc(1.9px*var(--artS,.8)) calc(1.4px*var(--artS,.8));opacity:0}
   .edge-hint.on{opacity:.95;animation:hintdash .5s linear infinite}
   @keyframes hintdash{to{stroke-dashoffset:-4}}
   /* floating platforms */
   .plat-shadow{fill:rgba(42,52,108,.22)}
   .plat-rock{fill:url(#rockGrad)}
   .plat-side{fill:#8a5a33}
-  .plat-top{stroke:#7a4f2a;stroke-width:.65}
+  .plat-top{stroke:#7a4f2a;stroke-width:calc(.55px*var(--artS,.8))}
   .node.done{fill:#f2c14e}
-  .plat-inner{fill:rgba(255,240,210,.32);stroke:rgba(122,79,42,.35);stroke-width:.3}
-  .plat-plank{stroke:rgba(122,79,42,.35);stroke-width:.32;stroke-linecap:round}
-  .plat-rim{fill:none;stroke:var(--accent);stroke-width:.92;stroke-dasharray:2.4 1.7;opacity:.92}
+  .plat-inner{fill:rgba(255,240,210,.32);stroke:rgba(122,79,42,.35);stroke-width:calc(.26px*var(--artS,.8))}
+  .plat-plank{stroke:rgba(122,79,42,.35);stroke-width:calc(.27px*var(--artS,.8));stroke-linecap:round}
+  .plat-rim{fill:none;stroke:var(--accent);stroke-width:calc(.78px*var(--artS,.8));stroke-dasharray:calc(2px*var(--artS,.8)) calc(1.4px*var(--artS,.8));opacity:.92}
   /* castle island: bigger, golden, clearly not a junction */
-  .castle-top{stroke:#9a6a24;stroke-width:.7}
-  .castle-inner{fill:rgba(255,236,170,.5);stroke:rgba(154,106,36,.45);stroke-width:.35}
-  .castle-rim{fill:none;stroke:#f2b705;stroke-width:1.5}
-  .bridgehead-rim{fill:none;stroke:#e8b34e;stroke-width:1.15;stroke-dasharray:2.2 1.4;opacity:.95}
+  .castle-top{stroke:#9a6a24;stroke-width:calc(.6px*var(--artS,.8))}
+  .castle-inner{fill:rgba(255,236,170,.5);stroke:rgba(154,106,36,.45);stroke-width:calc(.3px*var(--artS,.8))}
+  .castle-rim{fill:none;stroke:#f2b705;stroke-width:calc(1.25px*var(--artS,.8))}
+  .bridgehead-rim{fill:none;stroke:#e8b34e;stroke-width:calc(.95px*var(--artS,.8));stroke-dasharray:calc(1.8px*var(--artS,.8)) calc(1.15px*var(--artS,.8));opacity:.95}
   .plat-deco{pointer-events:none}
-  .node-ring{fill:none;stroke:#ff8a5c;stroke-width:.65;opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:center}
+  .node-ring{fill:none;stroke:#ff8a5c;stroke-width:calc(.55px*var(--artS,.8));opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:center}
   .node-ring.on{opacity:.95;animation:ringpulse 1s ease-out infinite}
   @keyframes ringpulse{0%{transform:scale(.82);opacity:.95}100%{transform:scale(1.3);opacity:0}}
   .item{
-    position:absolute;transform:translate(-50%,-118%);font-size:min(7.9cqw,7.9cqh);line-height:1;pointer-events:none;
+    position:absolute;transform:translate(-50%,-118%);font-size:min(6.4cqw,6.4cqh,30px);line-height:1;pointer-events:none;
     filter:drop-shadow(0 2px 3px rgba(60,70,120,.35));
     transition:transform .3s ease,opacity .3s ease;z-index:3;
   }
   /* castle sits small on the back/side of its island (exact spot and
      size are picked per level in renderBoard) so it never covers a
      platform or a bridge */
-  .item.castle{font-size:min(7.6cqw,10cqh);transform:translate(-50%,-92%)}
+  .item.castle{font-size:min(7cqw,9cqh,34px);transform:translate(-50%,-92%)}
   .item.castle.ready{filter:drop-shadow(0 0 7px rgba(255,200,40,.95))}
-  .item.flag{font-size:min(6.3cqw,6.3cqh);transform:translate(-115%,-125%)}
+  .item.flag{font-size:min(5.2cqw,5.2cqh,25px);transform:translate(-115%,-125%)}
   /* small lock badge above the castle bridgehead, beside the deck,
      until every other bridge is crossed */
-  .item.lock{font-size:min(3.8cqw,3.8cqh);transform:translate(-50%,-50%);z-index:4}
+  .item.lock{font-size:min(3.4cqw,3.4cqh,18px);transform:translate(-50%,-50%);z-index:4}
   .item.lock .spark{background:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.95);border-radius:999px;padding:min(.35cqw,.35cqh) min(.5cqw,.5cqh);box-shadow:0 3px 9px rgba(70,90,160,.35);animation:none}
   .item.lock.open{transform:translate(-50%,-150%) scale(1.45);opacity:0}
   .item.got{transform:translate(-50%,-175%) scale(1.7);opacity:0}
@@ -237,7 +261,7 @@
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9%)}}
   /* the little explorer */
   .hero{
-    position:absolute;z-index:5;width:min(16.5cqw,11cqh);transform:translate(-50%,-93%);pointer-events:none;
+    position:absolute;z-index:5;width:min(13cqw,10cqh,58px);transform:translate(-50%,-93%);pointer-events:none;
     filter:drop-shadow(0 2px 3px rgba(50,60,110,.45));
   }
   .hero .halo{animation:herohalo 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
@@ -259,7 +283,7 @@
   @keyframes wiggle{0%,100%{transform:scaleX(var(--face,1)) rotate(0)}25%{transform:scaleX(var(--face,1)) rotate(-13deg)}75%{transform:scaleX(var(--face,1)) rotate(13deg)}}
   .floatpts{
     position:absolute;z-index:6;transform:translate(-50%,-50%);font-family:"Baloo 2",sans-serif;font-weight:800;
-    font-size:min(5cqw,5cqh);color:#e8873a;text-shadow:0 1px 0 #fff,0 2px 6px rgba(255,255,255,.8);pointer-events:none;
+    font-size:min(4.6cqw,4.6cqh,24px);color:#e8873a;text-shadow:0 1px 0 #fff,0 2px 6px rgba(255,255,255,.8);pointer-events:none;
     animation:floatup 1s ease-out forwards;white-space:nowrap;
   }
   @keyframes floatup{0%{opacity:0;margin-top:1.5cqh}18%{opacity:1}100%{opacity:0;margin-top:-7cqh}}
@@ -271,7 +295,7 @@
      it stay visible and the board keeps its full size */
   .undofloat{
     position:absolute;top:8px;right:8px;z-index:8;
-    width:48px;height:48px;min-height:48px;border-radius:50%;
+    width:44px;height:44px;min-height:44px;border-radius:50%;
     display:none;flex-direction:column;align-items:center;justify-content:center;
     font-size:21px;font-weight:900;color:#35426b;line-height:1;
     background:linear-gradient(135deg,rgba(255,255,255,.74),rgba(255,255,255,.44));
@@ -462,24 +486,27 @@
     .chip .lab{display:none}
     footer .footlabel,footer .footnote{display:none}
   }
+  @media (max-width:430px){
+    .seal{display:none}
+  }
   @media (max-width:380px){
     .chip .lab{display:none}
+    header{gap:4px}
+    .langseg button{padding:2px 6px}
+    .fsbtn{width:30px;height:30px;min-height:30px;font-size:16px}
   }
   /* ---------- desktop: a centred, width-capped stage ----------
-     The board used to stretch to 2.05x its height across almost the
-     whole window: bridges looked thick, the middle was one big empty
-     sky, and the top info and bottom keys ran wider than the board.
-     Desktop now keeps the whole game on one centred stage whose width
-     follows the board: the board is 1.75x as wide as it is tall
-     (capped at 1100px), and the header, info row, message and keys
-     share exactly that width, with comfortable empty space at the
-     sides. The chrome rows have fixed heights totalling 144px with
-     padding and gaps, which is what the width formula subtracts, so
-     board and chrome stay the same width at any window size.
-     Everything still fits one screen; phones below 900px untouched. */
+     The whole game sits on one centred stage whose width follows the
+     board: the board is at most 1.28x as wide as it is tall (capped
+     at 960px), and the header, info row, message and keys share
+     exactly that width, with comfortable empty space at the sides.
+     The chrome rows have fixed heights totalling 144px with padding
+     and gaps, which is what the width formula subtracts, so board
+     and chrome stay the same width at any window size, fullscreen
+     included. Everything fits one screen. */
   @media (min-width:900px){
     .app{
-      width:min(1100px,calc((100dvh - 144px)*1.75 + 16px),97vw);
+      width:min(960px,calc((100dvh - 144px)*1.28 + 16px),97vw);
       padding:7px 8px calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
       column-gap:8px;row-gap:3px;
       grid-template-rows:29px 25px minmax(0,1fr) 21px 43px;
@@ -506,49 +533,11 @@
     .rule{grid-column:8/-1;grid-row:2;font-size:12px}
     .boardzone{grid-row:3}
     .board{
-      width:min(100cqw,175cqh);
-      height:min(100cqh,57.14cqw);
       border-radius:22px;
       box-shadow:0 18px 44px rgba(70,90,160,.30),inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1.5px rgba(120,140,190,.12);
     }
-    /* desktop refinement: discs, bridges and roads draw at 0.5x
-       (stroke widths here, radii/offsets in renderBoard) so the
-       smaller board looks delicate, not crowded. Tap targets are
-       unchanged; phones keep the chunky art. */
-    .bridge-shadow{stroke-width:2.5}
-    .bridge-side{stroke-width:2.25}
-    .bridge-top{stroke-width:1.9}
-    .bridge-center{stroke-width:.42;stroke-dasharray:.86 .86}
-    .plank{stroke-width:.23}
-    .rope{stroke-width:.22}
-    .log-body{stroke-width:1.8}
-    .log-under{stroke-width:2.05}
-    .log-shine{stroke-width:.6}
-    .log-bark{stroke-width:.23;stroke-dasharray:1.05 1.3}
-    .log-ring{stroke-width:.2}
-    .plank-deck{stroke-width:2.3}
-    .plank-under{stroke-width:2.55}
-    .plank-line{stroke-width:.17}
-    .plank-beam{stroke-width:.36}
-    .rope-main{stroke-width:.4}
-    .rope-slat{stroke-width:.6}
-    .bridge.castle .rope{stroke-width:.25}
-    .edge-gold{stroke-width:1.25}
-    .edge-hint{stroke-width:1.25;stroke-dasharray:1.15 .85}
-    .plat-top{stroke-width:.33}
-    .plat-inner{stroke-width:.15}
-    .plat-plank{stroke-width:.16}
-    .plat-rim{stroke-width:.46;stroke-dasharray:1.2 .85}
-    .castle-top{stroke-width:.35}
-    .castle-inner{stroke-width:.17}
-    .castle-rim{stroke-width:.75}
-    .bridgehead-rim{stroke-width:.58;stroke-dasharray:1.1 .7}
-    .node-ring{stroke-width:.33}
-    .hero{width:min(13cqw,9.5cqh)}
-    .item{font-size:min(6.2cqw,6.2cqh)}
-    .item.flag{font-size:min(5cqw,5cqh)}
-    .item.lock{font-size:min(3.2cqw,3.2cqh)}
-    .undofloat{top:12px;right:12px;width:52px;height:52px;min-height:52px;font-size:23px}
+    .fsbtn{width:34px;height:34px;min-height:34px;font-size:18px}
+    .fsbtn:hover{filter:brightness(1.05)}
     .msg{grid-column:1/8;grid-row:4;min-height:19px;font-size:13.5px}
     footer{grid-column:8/-1;grid-row:4;font-size:10.5px}
     footer .code{font-size:11.5px;min-height:19px;padding:0 7px}
@@ -569,6 +558,17 @@
     .msg{font-size:13px}
     .controls .cbtn,.diffbtn{font-size:14px}
   }
+  @media (max-width:899px) and (min-height:700px){
+    .msg{min-height:22px;font-size:14px}
+    .controls .cbtn,.diffbtn{min-height:48px;font-size:15px}
+  }
+  /* short landscape (fullscreen phone): keep the whole stage, chrome
+     included, as one centred column the width of the board */
+  @media (max-width:899px) and (max-height:520px) and (min-width:600px){
+    .app{width:min(760px,calc((100dvh - 118px)*1.28 + 8px),100vw)}
+  }
+  :fullscreen{background:#eaf6ff}
+  :fullscreen .app{margin:0 auto}
   @media (prefers-reduced-motion:reduce){
     .item .spark,.hero .fig,.hero .halo,.hero.walking .leg,.hero.walking .arm,.cloud,.bridge,.bridge.sway,.node-ring.on,.edge-hint.on,.cbtn.pulse,.undofloat.pulse,.celebrate .cel-stars .st.lit{animation:none}
     .celebrate{transition:none}
@@ -590,6 +590,7 @@
         <button id="langEn" type="button" class="on">EN</button>
       </div>
       <button class="soundbtn" id="soundBtn" type="button" aria-label="Sound on/off">🔊</button>
+      <button class="fsbtn" id="fsBtn" type="button" aria-label="Fullscreen" aria-pressed="false" title="Fullscreen">⛶</button>
     </div>
   </header>
 
@@ -779,7 +780,10 @@ var STR = {
   diffHardDesc:{zh:"桥多、路口多，高手来挑战",en:"Many bridges and junctions — a real challenge"},
   diffCurrent:{zh:"当前",en:"Current"},
   diffKeep:{zh:"继续当前难度",en:"Keep current difficulty"},
-  diffSwitched:{zh:"已切换难度，进度各记各的，放心玩",en:"Difficulty switched — progress kept separately"}
+  diffSwitched:{zh:"已切换难度，进度各记各的，放心玩",en:"Difficulty switched — progress kept separately"},
+  fullscreen:{zh:"全屏",en:"Fullscreen"},
+  exitFullscreen:{zh:"退出全屏",en:"Exit fullscreen"},
+  fullscreenBlocked:{zh:"这里不允许全屏，请用平台的全屏键",en:"Fullscreen is blocked here — use the platform's fullscreen button"}
 };
 /* One language at a time: every string renders in LANG only. */
 function t(key){ var s=STR[key]; if(!s) return key;
@@ -1209,21 +1213,26 @@ function loadLevel(idx){
 }
 function renderBoard(){
   var ci=chapterOf(L.idx),ch=CHAPTERS[ci];
-  /* Desktop (>=900px, same breakpoint as the CSS): discs, bridges
-     and roads draw at 0.5x for a finer, less crowded picture on
-     the smaller, centred board. Platform centres and the
-     nearest-platform tap reach stay exactly as they are, so
-     picking stays accurate. Phones draw at 1x, untouched. */
-  var S=window.matchMedia("(min-width:900px)").matches?0.5:1;
-  var R=L.platR*S,CR=L.castleR*S;
-  /* The board fills the middle of the screen: taller than square on
-     phones, wider on desktop. Draw the scene in coordinates shaped
-     like the board (viewBox height follows the board), scaling only
-     platform positions vertically. Platform shapes, bridge thickness
-     and the explorer keep their proportions at any board size; the
-     platforms simply spread further apart. Hero/item positions stay
-     in board percentages, so they still land on their platforms. */
   var bw=board.clientWidth,bh=board.clientHeight;
+  /* Discs and bridges draw finer as the board gets physically
+     wider, so they keep a similar, delicate size in pixels in a
+     480px embed, on a phone and on a desktop instead of ballooning
+     with the container (the Game Jolt screenshot's huge discs and
+     over-thick bridges). --artS scales every bridge/platform
+     stroke in CSS; S scales the drawn radii and offsets here.
+     Platform centres and the nearest-platform tap reach are
+     unchanged, so picking stays accurate. Sparse levels also cap
+     the disc radius, so a few-platform level is not all disc. */
+  var S=bw>0?Math.max(0.42,Math.min(0.88,320/bw)):0.8;
+  board.style.setProperty("--artS",S.toFixed(3));
+  var R=Math.min(L.platR,7.0)*S,CR=Math.min(L.castleR,8.2)*S;
+  /* The board's proportions are clamped in CSS (near square) and
+     it is centred between the top info and the bottom keys. Draw
+     the scene in coordinates shaped like the board (viewBox height
+     follows the board), scaling only platform positions vertically.
+     Platform shapes, bridge thickness and the explorer keep their
+     proportions at any board size. Hero/item positions stay in
+     board percentages, so they still land on their platforms. */
   var k=bw>0&&bh>0?bh/bw:1;
   var aspect=k; /* k is reused as a loop counter below; keep the ratio */
   svg.setAttribute("viewBox","0 0 100 "+(100*k));
@@ -1247,9 +1256,9 @@ function renderBoard(){
     '<stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#e8b34e"/></linearGradient></defs>';
   /* distant floating islets + stars for depth */
   var rnd=mulberry32(777000+L.idx*331);
-  for(var k=0;k<6;k++){
-    var ix=7+rnd()*86,iy=8+rnd()*66,sc=0.45+rnd()*0.6;
-    var g=el("g",{opacity:ci===3?0.4:0.5});
+  for(var k=0;k<9;k++){
+    var ix=6+rnd()*88,iy=7+rnd()*72,sc=0.38+rnd()*0.55;
+    var g=el("g",{opacity:ci===3?0.35:0.42});
     g.appendChild(el("polygon",{points:(ix-3.4*sc)+","+(iy*k+0.6*sc)+" "+(ix+3.4*sc)+","+(iy*k+0.6*sc)+" "+(ix+1.2*sc)+","+(iy*k+3.6*sc)+" "+ix+","+(iy*k+6.4*sc)+" "+(ix-1.2*sc)+","+(iy*k+3.6*sc),fill:"#8a7460"}));
     g.appendChild(el("ellipse",{cx:ix,cy:iy*k,rx:3.6*sc,ry:1.5*sc,fill:ci===3?"#5a6a9e":"#7fb98a"}));
     var tx=el("text",{x:ix,y:iy*k-0.6*sc,"font-size":3.4*sc,"text-anchor":"middle","class":"plat-deco"});
@@ -1283,8 +1292,8 @@ function renderBoard(){
   var castleSpot=pickCastleSpot(),lockSpot=pickLockSpot(castleSpot.box);
   var castleEl=addItem(L.end,"🏰","castle","castleItem",
     castleSpot.x,castleSpot.y/aspect);
-  castleEl.style.fontSize="min("+(CR*0.86).toFixed(2)+"cqw,"+
-    (CR*1.12).toFixed(2)+"cqh)";
+  castleEl.style.fontSize="min("+(CR*1.02).toFixed(2)+"cqw,"+
+    (CR*1.32).toFixed(2)+"cqh)";
   addItem(L.end,"🔒","lock","castleLock",lockSpot.x,lockSpot.y/aspect);
 
   function bridgeSegs(){
@@ -1309,7 +1318,7 @@ function renderBoard(){
   function pickCastleSpot(){
     var segs=bridgeSegs(),cv=SP[L.end],jv=SP[L.junction];
     /* glyph box in board-width units (the emoji is ~1.22em wide) */
-    var fontW=CR*0.86*Math.min(1,1.302*aspect),gw=1.22*fontW,gh=1.02*fontW;
+    var fontW=CR*1.02*Math.min(1,1.294*aspect),gw=1.22*fontW,gh=1.02*fontW;
     var outx=(cv.x-jv.x)/(Math.hypot(cv.x-jv.x,cv.y-jv.y)||1);
     var best=null;
     [-0.5,-0.38,-0.24,-0.12,0,0.12,0.24,0.38,0.5].forEach(function(oxf){
@@ -1970,6 +1979,7 @@ function renderTexts(){
   var seal=$("seal");seal.textContent=t("seal");
   seal.className="seal"+(LANG==="en"?" seal-en":"");
   $("soundBtn").setAttribute("aria-label",LANG==="en"?"Sound on/off":"声音开关");
+  updateFsBtn();
   board.setAttribute("aria-label",LANG==="en"?"Bridgebound board":"悬桥寻宝棋盘");
   $("shareImg").alt=LANG==="en"?"Share card":"分享成绩卡";
   $("exitShareImg").alt=LANG==="en"?"Share card":"分享成绩卡";
@@ -2216,6 +2226,61 @@ $("winOverlay").addEventListener("click",function(e){
 [$("mapOverlay"),$("exitOverlay"),$("diffOverlay")].forEach(function(ov){
   ov.addEventListener("click",function(e){
     if(e.target===ov){ov.classList.remove("show");resumeOrNext();}
+  });
+});
+
+/* ================= fullscreen =================
+   The glass round key in the header (so it never covers the board)
+   enters/exits fullscreen on the whole page; the clamped, centred
+   board and the one-screen chrome then adapt to the full screen on
+   their own, and the board is redrawn at the new size. Inside an
+   embed the host page must allow fullscreen; if it refuses, say so
+   instead of failing silently. */
+function fsElement(){
+  return document.fullscreenElement||document.webkitFullscreenElement||null;
+}
+function updateFsBtn(){
+  var b=$("fsBtn");if(!b)return;
+  var on=!!fsElement();
+  b.textContent=on?"\u2715":"\u26F6";
+  b.classList.toggle("on",on);
+  b.setAttribute("aria-pressed",on?"true":"false");
+  var lab=t(on?"exitFullscreen":"fullscreen");
+  b.setAttribute("aria-label",lab);b.title=lab;
+}
+function toggleFullscreen(){
+  try{
+    if(fsElement()){
+      var ex=document.exitFullscreen||document.webkitExitFullscreen;
+      if(ex){var r=ex.call(document);if(r&&r.catch)r.catch(function(){});}
+      return;
+    }
+    var root=document.documentElement;
+    var req=root.requestFullscreen||root.webkitRequestFullscreen;
+    if(!req){setMsg("fullscreenBlocked");return;}
+    var pr;
+    try{pr=req.call(root,{navigationUI:"hide"});}
+    catch(e){pr=req.call(root);}
+    if(pr&&pr.catch)pr.catch(function(){
+      /* some browsers reject the options form; retry plain once */
+      try{
+        var p2=req.call(root);
+        if(p2&&p2.catch)p2.catch(function(){setMsg("fullscreenBlocked");});
+      }catch(e2){setMsg("fullscreenBlocked");}
+    });
+  }catch(e){setMsg("fullscreenBlocked");}
+}
+$("fsBtn").addEventListener("click",toggleFullscreen);
+document.addEventListener("keydown",function(e){
+  if(e.key==="f"||e.key==="F")toggleFullscreen();
+});
+["fullscreenchange","webkitfullscreenchange"].forEach(function(ev){
+  document.addEventListener(ev,function(){
+    updateFsBtn();
+    /* redraw once the new size has settled, so discs/bridges are
+       sized for the fullscreen board and nothing is stretched */
+    requestAnimationFrame(function(){if(L)renderBoard();});
+    setTimeout(function(){if(L)renderBoard();refitOpenOverlays();},90);
   });
 });
 
