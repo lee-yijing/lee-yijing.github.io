@@ -1,0 +1,1464 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Fit-to-phone-screen for fixed-width game frames.
+   Game Jolt (and similar hosts) embed the game in a frame of a fixed
+   pixel width (e.g. 480px) even on phones whose screen is narrower
+   (e.g. 412px), so the left and right edges are cropped off and the
+   page looks zoomed-in and unusable. The viewport meta above cannot
+   help inside a frame. When the frame is wider than the device screen
+   on a touch device, scale the whole page down by exactly
+   screen/frame so it fits the screen width with nothing cropped.
+   On a normal phone browser, in the Muse app, and on desktop the
+   frame is never wider than the screen, so nothing changes there. */
+(function(){
+  var root=document.documentElement;
+  var applied=1,baseIw=0,baseSw=0;
+  function fit(force){
+    var sw=(window.screen&&window.screen.width)||0;
+    var iw=window.innerWidth||0;
+    if(!force&&applied!==1&&sw===baseSw&&
+       (Math.abs(iw-baseIw)<=2||Math.abs(iw-baseIw/applied)<=2)){
+      /* A resize caused by our own zoom: applying zoom changes
+         innerWidth, and recomputing from that would clear the zoom
+         again and leave the page cropped. The frame has not really
+         changed size, so keep the current scaling. */
+      return;
+    }
+    root.style.zoom="";
+    applied=1;
+    sw=(window.screen&&window.screen.width)||0;
+    iw=window.innerWidth||0;
+    baseIw=iw;baseSw=sw;
+    var touch=window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
+    if(touch&&sw>0&&sw<1024&&iw>sw+8){
+      /* a few px of margin so neither edge touches the screen edge */
+      applied=(sw-4)/iw;
+      root.style.zoom=applied;
+      root.classList.add("fit-frame");
+    }else{
+      root.classList.remove("fit-frame");
+    }
+  }
+  fit(true);
+  window.addEventListener("resize",function(){fit(false);});
+  window.addEventListener("orientationchange",function(){setTimeout(function(){fit(true);},80);});
+  window.addEventListener("load",function(){setTimeout(function(){fit(false);},60);});
+})();
+</script>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>星座运势与匹配｜今日运势 · 十二星座配对 · Zodiac Horoscope &amp; Compatibility</title>
+<meta name="description" content="免费在线星座运势：查十二星座今日运势、每日运势、每月运势与年度运势，男女星座性格特点、星座匹配与星座配对分析，还可按生日查星座。Free online zodiac horoscope: daily horoscope, monthly and yearly horoscopes, zodiac compatibility and love compatibility, personality traits for men and women, and a find-your-sign-by-birthday tool for all twelve zodiac signs.">
+<meta name="keywords" content="星座,星座运势,今日运势,星座匹配,星座配对,十二星座,星座性格,男女星座性格,每日运势,每月运势,年度运势,按生日查星座,免费在线星座运势,zodiac,horoscope,daily horoscope,zodiac compatibility,love compatibility,astrology,zodiac signs,personality,birth chart sign finder,free online horoscope">
+<meta property="og:type" content="website">
+<meta property="og:title" content="星座运势与匹配｜今日运势 · 十二星座配对 · Zodiac Horoscope &amp; Compatibility">
+<meta property="og:description" content="免费在线星座运势：十二星座今日运势、年·月·日运势、男女星座性格、星座匹配配对分析，按生日查星座。Free online zodiac horoscope — daily horoscope, zodiac compatibility and personality for all twelve zodiac signs.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="星座运势与匹配｜今日运势 · 十二星座配对 · Zodiac Horoscope &amp; Compatibility">
+<meta name="twitter:description" content="免费在线星座运势：十二星座今日运势、男女星座性格、星座匹配配对，按生日查星座。Free online zodiac horoscope, daily horoscope and zodiac compatibility.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ece9f7; --bg2:#f7f5ff; --card:#ffffff; --card2:#f1edfd;
+  --ink:#221d3f; --muted:#6b6490; --line:#d9d2f0;
+  --gold:#a87f14; --gold2:#c9a227; --accent:#5b4bc4; --accent-ink:#ffffff;
+  --rose:#c2437a; --teal:#147d74; --shadow:0 10px 30px rgba(60,45,140,.12);
+  --star:rgba(91,75,196,.35);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a0e24; --bg2:#101634; --card:#161c3f; --card2:#1c2450;
+    --ink:#f0ecff; --muted:#a9a3cf; --line:#2c3570;
+    --gold:#e8c766; --gold2:#d4af37; --accent:#8f7ff0; --accent-ink:#14102e;
+    --rose:#f08bb8; --teal:#5fd3c6; --shadow:0 12px 34px rgba(0,0,0,.45);
+    --star:rgba(232,199,102,.8);
+  }
+}
+*{box-sizing:border-box}
+html{background:var(--bg);overscroll-behavior-y:contain}
+body{
+  margin:0; color:var(--ink);
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  background:
+    radial-gradient(900px 480px at 85% -80px, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%),
+    radial-gradient(700px 420px at -10% 240px, color-mix(in srgb, var(--gold2) 16%, transparent), transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 420px);
+  background-repeat:no-repeat;background-size:100% 560px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  line-height:1.65;
+}
+button,select,input{min-height:40px;font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,.serif{font-family:"Noto Serif SC","Cormorant Garamond",serif}
+.en{font-family:"Cormorant Garamond","Noto Serif SC",serif}
+body.lang-zh .en-t{display:none!important}
+body.lang-en .zh-t{display:none!important}
+.zh-t + .en-t{margin-left:.35em}
+.hero h1 .zh-t + .en-t{margin-left:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 36px}
+
+/* ---------- hero (compact) ---------- */
+.hero{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:22px 4px 12px}
+.stars{position:absolute;inset:-6px -16px auto;height:150px;pointer-events:none;overflow:hidden}
+.stars i{position:absolute;border-radius:50%;background:var(--star);opacity:.55}
+@media (prefers-reduced-motion:reduce){.sign-btn{transition:none!important}.sign-btn.on{transform:none}html{scroll-behavior:auto}}
+.hero-text{min-width:0}
+/* title on one line (Chinese + English), red seal right after that line */
+.hero h1{display:flex;flex-wrap:nowrap;align-items:center;column-gap:12px;font-size:clamp(26px,3.4vw,36px);margin:0;font-weight:900;letter-spacing:.05em;line-height:1.2;white-space:nowrap}
+.hero h1 .en-t{order:1;flex:none;font-size:clamp(14px,1.8vw,18px);font-weight:600;letter-spacing:.1em;color:var(--gold)}
+body.lang-en .hero h1 .en-t{font-size:clamp(26px,3.4vw,36px);letter-spacing:.04em;color:var(--ink)}
+/* red “游戏” seal after the title line, as in the I Ching game */
+.game-seal{order:2;flex:none;background:#b92a1e;color:#fff;font-size:15px;font-weight:700;letter-spacing:.22em;text-indent:.22em;line-height:1.35;padding:3px 8px;border-radius:6px;transform:rotate(-2deg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 2px 6px rgba(185,42,30,.35)}
+@media(max-width:980px){
+  .hero{flex-direction:column;gap:10px}
+  .langbar{margin-top:0}
+}
+.hero p.sub{color:var(--muted);margin:6px 0 0;font-size:13.5px;line-height:1.55}
+.langbar{display:flex;flex:none;gap:0;margin-top:6px;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.langbar button{border:0;background:transparent;padding:7px 15px;font-size:13.5px;color:var(--muted)}
+.langbar button.on{background:var(--accent);color:var(--accent-ink);font-weight:700}
+@media(max-width:640px){
+  .hero{flex-direction:column;gap:10px;padding-top:16px}
+  /* narrow screens: Chinese title + seal stay on one line, English below */
+  .hero h1{flex-wrap:wrap;font-size:clamp(24px,7vw,27px);column-gap:9px;white-space:normal}
+  .hero h1 .en-t{order:3;flex-basis:100%;font-size:15px;letter-spacing:.12em;margin-top:2px}
+  .game-seal{order:2}
+  body.lang-en .hero h1 .en-t{order:1;flex-basis:auto;font-size:clamp(21px,6vw,24px);margin-top:0}
+  .langbar{margin-top:0}
+  .langbar button{padding:7px 14px}
+}
+
+/* ---------- controls: tabs + birthday finder in one bar ---------- */
+.controls{position:sticky;top:8px;z-index:50;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;
+  padding:10px 12px;margin-top:4px;background:var(--card);
+  border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:8px 15px;font-size:14.5px;font-weight:600;white-space:nowrap}
+.tabs button .en-t{font-size:12.5px;color:var(--muted);margin-left:5px}
+.tabs button.on{background:var(--ink);color:var(--bg2);border-color:var(--ink)}
+.tabs button.on .en-t{color:inherit;opacity:.75}
+.finder{display:flex;gap:7px;align-items:center;flex-wrap:nowrap;margin:0}
+.finder label{font-size:13.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+select,input[type=date]{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.finder select{background:var(--card2)}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:8px 18px;font-weight:700;white-space:nowrap}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn:active{transform:translateY(1px)}
+.card{scroll-margin-top:92px}
+@media(max-width:1080px){
+  .finder label .en-t{display:none}
+  body.lang-en .finder label .en-t{display:inline}
+  .tabs button{padding:8px 12px}
+}
+@media(max-width:760px){
+  .controls{flex-direction:column;align-items:stretch;gap:8px;padding:9px 10px;top:6px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .tabs button{padding:8px 4px;font-size:14px}
+  .tabs button .en-t{display:none}
+  body.lang-en .tabs button .en-t{display:inline;margin:0;font-size:12px}
+  .finder{justify-content:space-between}
+  .finder label .en-t,.finder .btn .en-t{display:none}
+  body.lang-en .finder label .en-t,body.lang-en .finder .btn .en-t{display:inline}
+  .finder select{flex:1;min-width:0;padding:7px 6px}
+  .finder .btn{padding:8px 16px;flex:none}
+  .wrap section.panel{scroll-margin-top:150px}
+  .wrap .card{scroll-margin-top:150px}
+}
+
+section.panel{display:none;padding-top:16px;scroll-margin-top:92px}
+section.panel.on{display:block}
+.sec-title{font-size:22px;margin:4px 0 4px;font-weight:900}
+.sec-title .en-t{color:var(--gold);font-size:17px;margin-left:8px;letter-spacing:.06em}
+.sec-sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+
+/* ---------- sign grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(6,1fr)}}
+/* element colours: fire / earth / air / water */
+[data-el="0"]{--el:#d94f26}
+[data-el="1"]{--el:#5f7d2c}
+[data-el="2"]{--el:#1b7f9e}
+[data-el="3"]{--el:#5b4bc4}
+@media (prefers-color-scheme:dark){
+  [data-el="0"]{--el:#e86a3c}
+  [data-el="1"]{--el:#7d9b45}
+  [data-el="2"]{--el:#2b93b5}
+  [data-el="3"]{--el:#7a68d8}
+}
+.sign-btn{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 6px 10px;text-align:center;
+  transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}
+.sign-btn .g{font-size:29px;line-height:1.15;color:var(--el,var(--gold))}
+.sign-btn .n{font-weight:700;font-size:15px}
+.sign-btn .e{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.sign-btn .d{font-size:11px;color:var(--muted)}
+.sign-btn:hover{border-color:var(--el,var(--gold2));transform:translateY(-1px)}
+/* selected sign: saturated element colour + badge, no separate hero display */
+.sign-btn.on{background:linear-gradient(150deg,var(--el),color-mix(in srgb,var(--el) 66%,#191038));border-color:var(--el);color:#fff;
+  box-shadow:0 10px 22px color-mix(in srgb,var(--el) 45%,transparent);transform:translateY(-2px)}
+.sign-btn.on .g{color:#fff;font-size:32px}
+.sign-btn.on .e,.sign-btn.on .d{color:rgba(255,255,255,.88)}
+.sel-badge{position:absolute;top:6px;right:6px;background:rgba(255,255,255,.94);color:#2a2140;font-size:10.5px;font-weight:800;line-height:1;padding:4px 7px;border-radius:999px}
+@media(max-width:560px){.sel-badge{font-size:10px;padding:3px 5px;top:5px;right:5px}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-top:13px}
+@media(max-width:560px){.card{padding:17px}}
+.detail-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.detail-head .glyph{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:32px;color:var(--gold);
+  border:1.5px solid var(--gold2);background:var(--card2);flex:none}
+.detail-head h3{margin:0;font-size:26px}
+.detail-head h3 .en-t{color:var(--gold);font-size:20px;margin-left:8px}
+.meta{color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.chip{font-size:13px;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:3px 12px}
+.chip b{color:var(--gold)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card2);margin:18px 0 4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 18px;font-size:14px;color:var(--muted)}
+.seg button.on{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.cols{display:grid;gap:16px;margin-top:14px}
+@media(min-width:760px){.cols.two{grid-template-columns:1fr 1fr}}
+.sub-card{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.sub-card h4{margin:0 0 8px;font-size:16px}
+.sub-card h4 .en-t{color:var(--gold);font-size:14px;margin-left:6px}
+.sub-card p{margin:0 0 8px;font-size:15px}
+.en-sub{display:block;color:var(--muted);font-size:14px;margin-top:3px;font-family:"Cormorant Garamond",serif;font-size:16px;line-height:1.5}
+body.lang-en .en-sub{color:var(--ink);font-family:inherit;font-size:15px;margin:0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.kv .item{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kv .k{font-size:12.5px;color:var(--muted);letter-spacing:.05em}
+.kv .v{font-weight:700;margin-top:2px;font-size:15px}
+.taglist{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.tag{font-size:13.5px;padding:4px 12px;border-radius:999px;border:1px solid var(--line)}
+.tag.good{color:var(--teal);border-color:color-mix(in srgb,var(--teal) 45%,var(--line))}
+.tag.bad{color:var(--rose);border-color:color-mix(in srgb,var(--rose) 45%,var(--line))}
+
+/* ---------- compatibility ---------- */
+.match-pickers{display:grid;gap:14px}
+@media(min-width:760px){.match-pickers{grid-template-columns:1fr auto 1fr;align-items:start}}
+.person{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.person h3{margin:0 0 10px;font-size:17px}
+.person h3 .en-t{color:var(--gold);font-size:14px;margin-left:6px}
+.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.mini-grid button{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 2px;font-size:13px;line-height:1.35}
+.mini-grid button .g{display:block;font-size:20px;color:var(--el,var(--gold))}
+.mini-grid button.on{background:linear-gradient(150deg,var(--el),color-mix(in srgb,var(--el) 66%,#191038));border-color:var(--el);color:#fff;font-weight:800;box-shadow:0 6px 14px color-mix(in srgb,var(--el) 40%,transparent)}
+.mini-grid button.on .g{color:#fff}
+.swap{align-self:center;justify-self:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;color:var(--gold)}
+.score-wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.score-ring{position:relative;width:148px;height:148px;flex:none;margin:0 auto}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring .track{fill:none;stroke:var(--line);stroke-width:10}
+.score-ring .val{fill:none;stroke:var(--gold2);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .9s ease}
+.score-num{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.score-num b{font-size:42px;line-height:1;font-family:"Noto Serif SC",serif}
+/* keep the bilingual label inside the ring: Chinese on one line,
+   English smaller below it (inline they crossed the gold ring) */
+.score-num span{display:block;font-size:12px;line-height:1.35;color:var(--muted)}
+.score-num span .en-t{display:block;margin:0;font-size:11px}
+/* cap the bars' width on wide desktop screens so the score numbers
+   stay clear of the floating 恢复初始 pill at the bottom-right */
+.bars{flex:1;min-width:230px;max-width:720px}
+@media(min-width:760px){
+  .score-wrap{justify-content:center}
+  .bars .bar-row{grid-template-columns:150px minmax(0,1fr) 38px}
+}
+.bar-row{display:grid;grid-template-columns:86px 1fr 38px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.bar{height:9px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--gold2));transition:width .8s ease}
+.verdict{font-size:19px;font-weight:800;margin:0 0 6px}
+.verdict .en-t{color:var(--gold);font-size:16px;margin-left:8px}
+
+/* ---------- fortune ---------- */
+.period-seg{margin-top:0}
+.fortune-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.stars-row{font-size:22px;letter-spacing:3px;color:var(--gold2)}
+.stars-row .off{color:var(--line)}
+.cat-grid{display:grid;gap:12px;margin-top:16px}
+@media(min-width:760px){.cat-grid{grid-template-columns:1fr 1fr}}
+.cat{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:15px 17px}
+.cat h4{margin:0;font-size:15.5px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cat h4 .sc{color:var(--gold);font-family:"Noto Serif SC",serif;font-size:18px}
+.cat p{margin:7px 0 0;font-size:14.5px}
+.lucky{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:14px}
+.lucky .item{text-align:center;background:var(--card2);border:1px dashed color-mix(in srgb,var(--gold2) 55%,var(--line));border-radius:14px;padding:12px 6px}
+.lucky .k{font-size:12.5px;color:var(--muted)}
+.lucky .v{font-weight:800;font-size:16px;margin-top:2px}
+.swatch{display:inline-block;width:15px;height:15px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+.yiji{display:grid;gap:12px;margin-top:14px}
+@media(min-width:640px){.yiji{grid-template-columns:1fr 1fr}}
+.rank{margin-top:16px}
+.rank-row{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:12px;margin-top:7px;background:var(--card);font-size:14.5px;width:100%;text-align:left}
+.rank-row .no{font-family:"Noto Serif SC",serif;font-weight:900;color:var(--gold);text-align:center}
+.rank-row .sc{font-weight:800}
+.rank-row.top{border-color:var(--gold2);background:var(--card2)}
+.date-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--muted)}
+
+/* ---------- calendar ---------- */
+.cal-card{margin-top:16px}
+.cal-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-top:14px}
+.cal-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cal-nav .btn{padding:8px 14px}
+.cal-arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card2);font-size:18px;color:var(--gold);flex:none}
+.cal-title{font-family:"Noto Serif SC",serif;font-weight:900;font-size:19px}
+.cal-title .en-t{color:var(--gold);font-size:15px;margin-left:6px}
+.cal-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px;text-align:center;font-size:13px;color:var(--muted);font-weight:700}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}
+.cal-cell{background:var(--card2);border:1px solid var(--line);border-radius:12px;min-height:56px;padding:6px 2px 5px;text-align:center;line-height:1.25}
+.cal-cell .dnum{display:block;font-weight:800;font-size:16px}
+.cal-cell .dscore{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.cal-cell .dscore b{color:var(--accent)}
+.cal-cell.other{opacity:.42}
+.cal-cell.today{border-color:var(--gold2);box-shadow:inset 0 0 0 1px var(--gold2)}
+.cal-cell.sel{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.cal-cell.sel .dscore{color:inherit;opacity:.85}
+.cal-cell.sel .dscore b{color:inherit}
+.cal-cell:hover{border-color:var(--gold2)}
+.cal-legend{font-size:13px;color:var(--muted);margin-top:10px}
+.my-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.my-cell{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 4px 11px;text-align:center;line-height:1.3}
+.my-cell .mname{display:block;font-weight:800;font-size:16px}
+.my-cell .mscore{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.my-cell .mscore b{color:var(--accent)}
+.my-cell.cur{border-color:var(--gold2);box-shadow:inset 0 0 0 1px var(--gold2)}
+.my-cell.sel{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.my-cell.sel .mscore{color:inherit;opacity:.85}
+.my-cell.sel .mscore b{color:inherit}
+.my-cell:hover{border-color:var(--gold2)}
+@media(max-width:560px){
+  .cal-cell{min-height:48px;border-radius:10px;padding:5px 1px 4px}
+  .cal-cell .dnum{font-size:15px}
+  .cal-cell .dscore{font-size:10.5px}
+  .cal-grid,.cal-week{gap:4px}
+  .my-grid{grid-template-columns:repeat(3,1fr)}
+  .cal-title{font-size:17px;width:100%}
+  .period-seg{display:flex;width:100%}
+  .period-seg button{flex:1;padding:8px 4px;font-size:13.5px}
+}
+
+/* ---------- invite ---------- */
+.invite{margin-top:30px;border:1px solid var(--gold2);border-radius:20px;padding:24px 22px;text-align:center;
+  background:linear-gradient(160deg,var(--card2),var(--card));box-shadow:var(--shadow)}
+.invite h2{margin:0 0 6px;font-size:20px}
+.invite h2 .en-t{display:block;color:var(--gold);font-size:16px;margin-top:2px;letter-spacing:.05em}
+.invite p{color:var(--muted);font-size:14.5px;margin:6px auto;max-width:600px}
+.code-row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:14px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:26px;font-weight:800;letter-spacing:.22em;
+  border:1.5px dashed var(--gold2);border-radius:14px;padding:8px 20px 8px 26px;background:var(--card);color:var(--gold)}
+.copy-msg{font-size:13.5px;color:var(--teal);min-height:20px;margin-top:8px;font-weight:600}
+.foot-note{text-align:center;color:var(--muted);font-size:12.5px;margin-top:20px}
+
+/* ---------- narrow-embed fixes (e.g. PlayMyAI phone frame on desktop) ---------- */
+/* language switch: never squeeze its labels into vertical text */
+.langbar{align-self:flex-start;max-width:100%}
+.langbar button{white-space:nowrap;flex:0 0 auto}
+/* title + red seal always share one line; only the English line may drop below */
+.hero h1 .zh-t{flex:none;white-space:nowrap}
+.game-seal{white-space:nowrap}
+.tabs button{min-width:0}
+@media(max-width:640px){
+  .hero h1{row-gap:4px}
+  /* English-only mode: let the long English title wrap internally so the seal stays beside it */
+  body.lang-en .hero h1 .en-t{flex:1 1 auto;min-width:0;white-space:normal}
+}
+@media(max-width:420px){
+  .tabs button{font-size:13.5px;padding:8px 2px}
+  .finder label{font-size:13px}
+  .finder .btn{padding:8px 12px}
+  .langbar button{padding:7px 12px}
+}
+html:fullscreen{overflow-y:auto;background:var(--bg)}
+
+/* ---------- full-screen wide-view escape button ----------
+   Shown by JS only when the viewport is narrow (<=680px) but the screen
+   itself is a wide desktop (>=900px): i.e. embedded in a phone frame.
+   It sits as a translucent floating pill directly under the title, so it
+   is the first thing seen in a narrow desktop frame. */
+#fsBar{position:relative;z-index:60;display:none;align-items:stretch;
+  width:fit-content;max-width:100%;margin:12px 0 4px;border-radius:999px;border:1.5px solid var(--gold2);
+  background:linear-gradient(135deg,var(--accent),#2a1e6e);
+  box-shadow:0 12px 28px rgba(25,16,56,.35),inset 0 1px 0 rgba(255,255,255,.35);
+}
+#fsBar.show{display:flex}
+#fsBtn{border:0;background:transparent;color:#fff;text-align:center;padding:9px 6px 9px 20px;line-height:1.3;text-shadow:0 1px 3px rgba(25,16,56,.45)}
+#fsBtn .fs-main{display:block;font-size:17px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+#fsBtn .fs-main .en-t{font-size:14px;font-weight:700}
+#fsBtn .fs-sub{display:block;font-size:11.5px;opacity:.88;margin-top:1px;white-space:nowrap}
+#fsBtn .fs-sub .en-t{display:none}
+body.lang-en #fsBtn .fs-sub .en-t{display:inline}
+#fsClose{border:0;background:transparent;color:#fff;opacity:.75;font-size:17px;padding:0 14px 0 4px;line-height:1}
+#fsClose:hover{opacity:1}
+#fsToast{position:fixed;left:50%;transform:translateX(-50%) translateY(-8px);z-index:301;pointer-events:none;
+  width:max-content;max-width:calc(100vw - 32px);text-align:center;font-size:14px;line-height:1.55;
+  background:var(--ink);color:var(--bg2);border-radius:14px;padding:12px 18px;box-shadow:var(--shadow);
+  opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;
+  top:calc(176px + env(safe-area-inset-top,0px))}
+#fsToast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+@media(max-width:460px){
+  #fsBtn{padding:9px 2px 9px 16px}
+  #fsBtn .fs-main,#fsBtn .fs-sub{white-space:normal}
+  #fsClose{padding:0 12px 0 2px}
+}
+@media (prefers-reduced-motion:reduce){#fsToast{transition:none}}
+
+/* ---------- mobile width: never wider than the screen ----------
+   Large system font settings can inflate text and push the 4th column
+   (and the 查找 button) off the right edge. Columns are forced to equal
+   shares of the available width, text wraps inside its card, and the
+   whole mobile layout is a touch narrower/smaller. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip}
+.stars{inset:-6px 0 auto}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:760px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.mini-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cal-week,.cal-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+.my-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sign-btn,.mini-grid button,.cal-cell,.my-cell,.person,.sub-card,.cat{min-width:0}
+.rank-row{grid-template-columns:34px minmax(0,1fr) auto}
+.sign-btn .n,.sign-btn .e,.sign-btn .d,.mini-grid button{overflow-wrap:anywhere}
+@media(max-width:640px){
+  .wrap{padding:0 10px 32px}
+  .hero{padding:22px 2px 10px}
+  .langbar{margin-top:4px}
+  .controls{padding:8px;gap:8px}
+  .tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .tabs button{padding:8px 2px;font-size:13.5px;overflow:hidden;text-overflow:ellipsis}
+  .finder{gap:6px}
+  .finder label{font-size:12.5px;flex:none}
+  .finder select{flex:1 1 0;min-width:0;width:0;padding:7px 4px;font-size:14px}
+  .finder .btn{padding:8px 12px;font-size:14px;flex:none}
+  .grid{gap:7px}
+  .sign-btn{padding:11px 3px 8px;border-radius:14px}
+  .sign-btn .g{font-size:25px}
+  .sign-btn.on .g{font-size:27px}
+  .sign-btn .n{font-size:14px}
+  .sign-btn .e{font-size:11px;letter-spacing:0}
+  .sign-btn .d{font-size:10.5px}
+  .card{padding:15px 14px;border-radius:18px}
+  .person{padding:15px 14px}
+  .detail-head{gap:12px}
+  .detail-head h3{font-size:23px}
+  .bars{min-width:0}
+  .bar-row{grid-template-columns:74px minmax(0,1fr) 36px;gap:8px}
+  .kv{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+  .lucky{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
+  .invite{padding:20px 14px}
+  .code{font-size:23px;padding:8px 14px 8px 19px}
+  .sec-title{font-size:20px}
+  .my-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:380px){
+  .finder label{font-size:12px}
+  .sign-btn .n{font-size:13px}
+  .tabs button{font-size:13px}
+}
+
+/* detail-card jump buttons: short labels, share the row, never overflow */
+.detail-actions{margin-top:16px;display:flex;gap:8px}
+.detail-actions .btn{flex:1 1 0;min-width:0;white-space:normal;text-align:center;
+  padding:9px 10px;font-size:14.5px;line-height:1.35}
+@media(max-width:640px){
+  .detail-actions .btn{padding:8px 6px;font-size:14px}
+  /* bilingual: English drops to its own smaller line under the Chinese */
+  .detail-actions .btn .en-t{display:block;margin:1px 0 0;font-size:12px}
+}
+
+/* "Best match" from the male/female comparison view: the gender is not
+   decided yet, so the action row turns into an in-place question first.
+   Picking 男生/女生 then runs the match; 取消 restores the buttons. */
+.match-ask{margin-top:16px;border:1.5px solid var(--gold2);background:var(--card2);
+  border-radius:16px;padding:16px;text-align:center}
+.match-ask:focus{outline:2px solid var(--accent);outline-offset:2px}
+.match-ask-q{margin:0 0 12px;font-weight:800;font-size:16px;line-height:1.5}
+.match-ask-q .en-t{display:block;margin-top:2px;font-size:13.5px;font-weight:600}
+.match-ask-btns{display:flex;gap:8px}
+.match-ask-btns .btn{flex:1 1 0;min-width:0;white-space:normal;text-align:center;
+  padding:11px 10px;font-size:16px;line-height:1.35}
+.match-ask-btns .btn .en-t{color:inherit!important;opacity:.85}
+.match-ask-cancel{margin-top:8px;border:0;background:transparent;color:var(--muted);
+  padding:6px 14px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){
+  .match-ask{padding:14px 12px}
+  .match-ask-btns .btn{padding:10px 6px;font-size:15.5px}
+  .match-ask-btns .btn .en-t{display:block;margin:1px 0 0;font-size:12px}
+}
+
+/* match result on phones: stack the score ring above the bars instead
+   of squeezing them side by side (which wrapped the pair's names
+   mid-word and made the result look broken) */
+@media(max-width:640px){
+  .score-wrap{flex-direction:column;align-items:stretch;gap:14px}
+  .score-ring{margin:0 auto}
+  .bars{width:100%}
+  .verdict{text-align:center;font-size:18px;line-height:1.5}
+  .bar-row{grid-template-columns:94px minmax(0,1fr) 36px}
+  .bar-row>span{overflow-wrap:normal}
+}
+/* rapid taps on phones should select, not double-tap-zoom and shift targets */
+button{touch-action:manipulation}
+
+/* ---------- reset / 恢复初始 ----------
+   Floating pill, bottom-right, like the restart key in the other games.
+   It stays hidden on the opening screen and only pops in after the
+   player has actually run 与谁最配 (Best match), 今日运势 (Today) or
+   年·月·日运势 (Horoscope); resetting hides it again. It floats instead
+   of joining the sticky control bar so the phone layout gains no extra
+   row and nothing gets squeezed. */
+#resetBtn{position:fixed;right:16px;z-index:120;
+  bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:9px 16px;
+  border-radius:999px;border:1.5px solid var(--gold2);
+  background:var(--card);
+  color:var(--ink);font-size:14px;font-weight:700;line-height:1.2;
+  box-shadow:0 10px 24px rgba(25,16,56,.22);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(18px) scale(.88);
+  transition:opacity .28s ease,transform .28s ease,visibility .28s}
+#resetBtn.show{opacity:1;visibility:visible;pointer-events:auto;
+  transform:none;animation:resetPop .38s cubic-bezier(.2,1.45,.4,1)}
+@keyframes resetPop{
+  0%{opacity:0;transform:translateY(22px) scale(.82)}
+  60%{opacity:1;transform:translateY(-3px) scale(1.05)}
+  100%{opacity:1;transform:none}}
+#resetBtn .en-t{color:var(--gold);font-size:12.5px}
+#resetBtn:active{transform:translateY(1px)}
+#resetBtn .reset-done{display:none;color:var(--teal)}
+#resetBtn.done .reset-label{display:none}
+#resetBtn.done .reset-done{display:inline}
+@media(max-width:640px){
+  #resetBtn{right:12px;padding:8px 14px;font-size:13.5px;
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media (prefers-reduced-motion:reduce){#resetBtn{transition:none}#resetBtn.show{animation:none}}
+@media print{#resetBtn{display:none}}
+
+/* ---------- scrolling inside game-platform frames ----------
+   Game Jolt (and similar hosts) embed the game in a fixed-size frame
+   with scrolling switched off, so the document viewport itself can
+   never scroll and everything below the fold is unreachable — the
+   mouse wheel and touch drag do nothing. Making <body> its own
+   scroll container fixes that everywhere: the frame still cannot
+   scroll, but the content inside it can, with a visible scrollbar.
+   html overflow:hidden is what stops body's overflow from being
+   propagated to the (unscrollable) viewport. */
+html{height:100%;overflow:hidden}
+body{height:100%;overflow-y:auto;overflow-x:clip;
+  overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;
+  /* keep the hero gradient at the top of the content, scrolling away
+     with it exactly as it did when the document scrolled */
+  background-attachment:local}
+html:fullscreen{overflow:hidden}
+@media print{html,body{height:auto;overflow:visible}}
+/* When the fit-to-screen scaling above is active (fixed-width frame on
+   a narrower phone), lock gestures to vertical scrolling so a swipe
+   cannot drag or pinch the scaled page sideways off the screen. */
+html.fit-frame body{touch-action:pan-y;max-width:100%}
+/* In a fixed-size frame the host chrome can cover the very top of the
+   frame, hiding the 中文 / 中英双语 / English switch. Give the hero
+   extra headroom and drop the sticky control bar a little so neither
+   sits flush against the top edge. */
+html.fit-frame .hero{padding-top:38px}
+html.fit-frame .controls{top:16px}
+html.fit-frame .wrap{padding-left:12px;padding-right:12px}
+</style>
+</head>
+<body class="lang-both">
+<div class="wrap">
+
+  <header class="hero">
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <div class="hero-text">
+      <h1><span class="zh-t">星座运势与匹配</span><span class="game-seal" aria-label="游戏">游戏</span><span class="en-t">Zodiac Fortune &amp; Compatibility</span></h1>
+      <!-- Translucent floating pill under the title; shown only when embedded
+           in a narrow frame on a wide desktop screen -->
+      <div id="fsBar">
+        <button type="button" id="fsBtn">
+          <span class="fs-main">⛶ <span class="zh-t">全屏宽屏</span><span class="en-t">Full-screen wide view</span></span>
+          <span class="fs-sub"><span class="zh-t">电脑上点这里，展开成宽版</span><span class="en-t">On a computer, tap to expand</span></span>
+        </button>
+        <button type="button" id="fsClose" aria-label="关闭 / Dismiss">✕</button>
+      </div>
+      <p class="sub"><span class="zh-t">十二星座男女性格 · 相互匹配分析 · 年 / 月 / 日运势</span>
+      <span class="en-t">Personality for men &amp; women · Compatibility · Yearly, monthly &amp; daily horoscopes</span></p>
+    </div>
+    <div class="langbar" role="group" aria-label="Language">
+      <button type="button" data-lang="zh">中文</button>
+      <button type="button" data-lang="both" class="on">中英双语</button>
+      <button type="button" data-lang="en">English</button>
+    </div>
+  </header>
+
+  <div class="controls">
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" data-tab="personality" class="on"><span class="zh-t">性格特点</span><span class="en-t">Personality</span></button>
+      <button type="button" data-tab="match"><span class="zh-t">相互匹配</span><span class="en-t">Compatibility</span></button>
+      <button type="button" data-tab="fortune"><span class="zh-t">年·月·日运势</span><span class="en-t">Horoscope</span></button>
+    </nav>
+    <form class="finder" id="finder">
+      <label for="bMonth"><span class="zh-t">按生日找星座</span><span class="en-t">Find your sign</span></label>
+      <select id="bMonth" aria-label="Month"></select>
+      <select id="bDay" aria-label="Day"></select>
+      <button class="btn" type="submit"><span class="zh-t">查找</span><span class="en-t">Find</span></button>
+    </form>
+  </div>
+
+  <!-- Personality -->
+  <section class="panel on" id="panel-personality">
+    <h2 class="sec-title"><span class="zh-t">星座性格</span><span class="en-t">Sign Personality</span></h2>
+    <p class="sec-sub"><span class="zh-t">点选一个星座，查看男生与女生的性格特点。</span><span class="en-t">Pick a sign to see how its men and women differ.</span></p>
+    <div class="grid" id="signGrid"></div>
+    <div class="card" id="signDetail"></div>
+  </section>
+
+  <!-- Compatibility -->
+  <section class="panel" id="panel-match">
+    <h2 class="sec-title"><span class="zh-t">星座匹配分析</span><span class="en-t">Compatibility Analysis</span></h2>
+    <p class="sec-sub"><span class="zh-t">选择两个人的星座与性别，看看你们合不合拍。</span><span class="en-t">Choose both signs and genders to see how well you match.</span></p>
+    <div class="match-pickers">
+      <div class="person" id="personA"></div>
+      <button type="button" class="swap" id="swapBtn" aria-label="Swap / 交换">⇄</button>
+      <div class="person" id="personB"></div>
+    </div>
+    <div class="card" id="matchResult"></div>
+  </section>
+
+  <!-- Fortune -->
+  <section class="panel" id="panel-fortune">
+    <h2 class="sec-title"><span class="zh-t">星座运势</span><span class="en-t">Horoscope</span></h2>
+    <p class="sec-sub"><span class="zh-t">运势与日历结合：点选任意日期、月份或年份查看对应运势，格子里的数字是该星座当期的综合分。</span><span class="en-t">Pick any date, month or year on the calendar — the number in each cell is that sign's overall score for the period.</span></p>
+    <div class="grid" id="fortuneGrid"></div>
+    <div class="card cal-card" id="calendarCard"></div>
+    <div class="card" id="fortuneDetail"></div>
+    <div class="card rank" id="rankCard"></div>
+  </section>
+
+  <!-- Invite -->
+  <footer class="invite">
+    <h2><span class="zh-t">本应用由 Muse 制作</span><span class="en-t">Made with Muse</span></h2>
+    <p><span class="zh-t">喜欢这个星座应用吗？用下面的邀请码加入 Muse，加入后 48 小时内在 Settings（设置）中兑换，你和邀请人各得 10 亿 Muse tokens。</span></p>
+    <p><span class="en-t">Enjoying this zodiac app? Join Muse with the invite code below and redeem it in Settings within 48 hours of joining — you and your inviter each receive 1 billion Muse tokens.</span></p>
+    <div class="code-row">
+      <span class="code" id="inviteCode">A6WCEK</span>
+      <button type="button" class="btn" id="copyBtn"><span class="zh-t">一键复制</span><span class="en-t">Copy code</span></button>
+    </div>
+    <div class="copy-msg" id="copyMsg" role="status"></div>
+  </footer>
+
+  <p class="foot-note"><span class="zh-t">免费在线星座运势：十二星座今日运势与年·月·日运势、男女星座性格特点、星座匹配与星座配对分析，还可按生日查星座。</span>
+  <span class="en-t">Free online zodiac horoscope: daily, monthly and yearly horoscopes, zodiac compatibility and love compatibility, and personality traits for men and women across all twelve zodiac signs.</span></p>
+  <p class="foot-note"><span class="zh-t">星座运势仅供娱乐与自我探索参考。</span> <span class="en-t">For entertainment and self-reflection only.</span></p>
+</div>
+
+<button type="button" id="resetBtn" aria-label="恢复初始 / Reset to initial state" aria-hidden="true" tabindex="-1">
+  <span class="reset-label"><span aria-hidden="true">↺</span> <span class="zh-t">恢复初始</span><span class="en-t">Reset</span></span>
+  <span class="reset-done">✓ <span class="zh-t">已恢复</span><span class="en-t">Reset done</span></span>
+</button>
+
+<div id="fsToast" role="status"></div>
+
+<script>
+"use strict";
+/* ================= data ================= */
+/* element: 0 fire 火, 1 earth 土, 2 air 风, 3 water 水 ; modality: 0 cardinal 开创 1 fixed 固定 2 mutable 变动 */
+var ELEMENTS=[["火象","Fire"],["土象","Earth"],["风象","Air"],["水象","Water"]];
+var MODES=[["开创","Cardinal"],["固定","Fixed"],["变动","Mutable"]];
+var SIGNS=[
+{g:"♈",zh:"白羊座",en:"Aries",dates:"3.21 – 4.19",el:0,mode:0,ruler:["火星","Mars"],kw:["勇敢","直接","行动派"],kwe:["Bold","Direct","Action-first"],
+ male:["白羊男像一团火：想到就做，竞争心强，不喜欢拐弯抹角。感情里主动热烈，喜欢就直说；缺点是脾气来得快、耐心不足，容易三分钟热度，需要一个能陪他冲、也能在他冲动时拉他一把的人。",
+       "The Aries man is pure fire — he acts first and talks later. Competitive and refreshingly direct, he pursues love openly and passionately. His temper flares fast and patience runs thin, so he needs a partner who can run beside him and gently rein him in."],
+ female:["白羊女独立爽快，不爱依附任何人，事业心不输男生。恋爱时热情坦率，占有欲不强但自尊心强，最受不了被冷落和被管束；给她自由和尊重，她会用满满的活力回报你。",
+       "The Aries woman is independent and outspoken, with a career drive that rivals anyone's. In love she is warm and honest, proud rather than possessive, and she cannot stand being ignored or controlled. Give her freedom and respect, and she returns boundless energy."],
+ good:[["行动力强","Driven"],["坦率真诚","Honest"],["感染力强","Inspiring"]],bad:[["冲动急躁","Impulsive"],["缺乏耐心","Impatient"]],
+ love:["一见钟情型，喜欢热烈直接的表达","Falls fast; loves bold, direct affection"],
+ career:["创业、销售、竞技、开拓型岗位","Startups, sales, sport, pioneering roles"]},
+{g:"♉",zh:"金牛座",en:"Taurus",dates:"4.20 – 5.20",el:1,mode:1,ruler:["金星","Venus"],kw:["踏实","专一","重享受"],kwe:["Steady","Loyal","Sensual"],
+ male:["金牛男沉稳可靠，是典型的长期主义者：赚钱有计划，花钱有分寸，认定的事十头牛也拉不回。感情里慢热但专一，用行动而不是甜言蜜语表达爱；缺点是固执、爱吃醋，吵架时喜欢冷战。",
+       "The Taurus man is steady and dependable, a true long-term thinker who earns carefully and spends wisely. Slow to warm up but deeply loyal, he shows love through actions, not words. He can be stubborn and quietly jealous, and tends to go silent in arguments."],
+ female:["金牛女温柔务实，持家有道，对美食、美物和舒适生活有天然的品味。恋爱中专一长情，重视安全感与物质基础，不喜欢不确定的关系；一旦信任建立，她是最值得托付终身的人之一。",
+       "The Taurus woman is gentle and practical, with a natural eye for good food, beautiful things and a comfortable home. Faithful and security-minded, she dislikes uncertain relationships — but once trust is built, she is one of the most devoted partners in the zodiac."],
+ good:[["可靠专一","Reliable"],["有耐心","Patient"],["理财有道","Good with money"]],bad:[["固执己见","Stubborn"],["占有欲强","Possessive"]],
+ love:["细水长流型，看重陪伴与安全感","Slow-burn love; values security and presence"],
+ career:["金融、餐饮、设计、稳定型行业","Finance, food, design, stable industries"]},
+{g:"♊",zh:"双子座",en:"Gemini",dates:"5.21 – 6.21",el:2,mode:2,ruler:["水星","Mercury"],kw:["聪明","好奇","善沟通"],kwe:["Witty","Curious","Expressive"],
+ male:["双子男头脑转得飞快，幽默健谈，兴趣广泛，走到哪都是气氛担当。感情里需要新鲜感和精神交流，怕无聊更怕被束缚；缺点是注意力容易分散，承诺之前想清楚、答应之后别反悔是他要修的功课。",
+       "The Gemini man's mind never stops — witty, talkative and endlessly curious, he lights up any room. In love he craves novelty and mental connection, fearing boredom more than anything. His lesson: think before promising, and keep the promises he makes."],
+ female:["双子女灵动多变，像一本翻不完的书：能聊工作也能聊八卦，能独立也能撒娇。她在感情里看重聊得来，讨厌一成不变；给她空间和新鲜话题，她会一直对你保持好奇与热情。",
+       "The Gemini woman is quicksilver — a book you never finish. She can talk business or gossip, be independent one moment and playful the next. Conversation is her love language; keep things fresh and give her space, and her curiosity about you never fades."],
+ good:[["反应敏捷","Quick-minded"],["幽默风趣","Funny"],["适应力强","Adaptable"]],bad:[["三心二意","Restless"],["情绪多变","Moody"]],
+ love:["精神共鸣型，先聊得来再谈感情","Mind first — conversation sparks love"],
+ career:["媒体、教育、销售、创意传播","Media, teaching, sales, creative work"]},
+{g:"♋",zh:"巨蟹座",en:"Cancer",dates:"6.22 – 7.22",el:3,mode:0,ruler:["月亮","the Moon"],kw:["温柔","顾家","敏感"],kwe:["Gentle","Homey","Intuitive"],
+ male:["巨蟹男外表温和、内心柔软，极重家庭与亲情，是会默默记住你所有喜好的人。感情里体贴专一，但敏感多疑、容易想太多，需要伴侣给他明确的安全感；他的温柔，值得被温柔以待。",
+       "The Cancer man is gentle outside and tender within, devoted to home and family, quietly remembering everything you like. Caring and faithful in love, he can overthink and needs clear reassurance. His softness deserves softness in return."],
+ female:["巨蟹女母性十足，直觉敏锐，照顾人是她的本能。她在感情里全心投入，渴望一个安稳温暖的家；缺点是情绪化、爱翻旧账。被她爱上的人，会被细心呵护一辈子。",
+       "The Cancer woman is nurturing and deeply intuitive — caring for others is her instinct. She loves wholeheartedly and dreams of a warm, stable home. She can be emotional and revisit old hurts, but whoever she loves is cherished for life."],
+ good:[["体贴细心","Caring"],["直觉敏锐","Intuitive"],["重情重义","Devoted"]],bad:[["情绪化","Emotional"],["容易多疑","Overthinks"]],
+ love:["以家为中心，渴望安稳与归属","Home-centred; longs for belonging"],
+ career:["医疗、教育、餐饮、心理服务","Healthcare, education, food, counselling"]},
+{g:"♌",zh:"狮子座",en:"Leo",dates:"7.23 – 8.22",el:0,mode:1,ruler:["太阳","the Sun"],kw:["自信","大方","领导力"],kwe:["Confident","Generous","Charismatic"],
+ male:["狮子男自带光环，讲义气、爱面子，天生是人群中的领导者。感情里大方宠溺，愿意为爱人花钱花心思，但需要被崇拜、被肯定；批评他可以，千万别当众让他下不来台。",
+       "The Leo man carries his own spotlight — loyal, proud and born to lead. In love he is generous and adoring, happy to spoil his partner, but he needs admiration in return. Criticise him in private if you must; never embarrass him in public."],
+ female:["狮子女明艳自信，气场强大，走到哪里都是焦点。她恋爱时热情专一，像女王也像小女孩：对外能独当一面，对爱人却渴望被宠爱和被重视。真诚的赞美，是打开她心门的钥匙。",
+       "The Leo woman is radiant and self-assured, the centre of any room. In love she is passionate and loyal — a queen to the world, yet longing to be pampered by her partner. Sincere admiration is the key to her heart."],
+ good:[["自信大方","Confident"],["有领导力","Natural leader"],["重义气","Loyal"]],bad:[["好面子","Proud"],["需要关注","Needs attention"]],
+ love:["轰轰烈烈型，爱要说出口","Grand gestures; love spoken out loud"],
+ career:["管理、演艺、公关、创业","Management, performing, PR, startups"]},
+{g:"♍",zh:"处女座",en:"Virgo",dates:"8.23 – 9.22",el:1,mode:2,ruler:["水星","Mercury"],kw:["细致","理性","追求完美"],kwe:["Precise","Analytical","Devoted"],
+ male:["处女男理性细致，做事有条理，是团队里最靠谱的把关人。感情里不善言辞，却会用默默的付出表达爱：记得你的习惯、帮你处理麻烦。缺点是挑剔、爱操心，需要学会放松和接受不完美。",
+       "The Virgo man is rational and meticulous, the reliable quality-checker of any team. Not one for sweet talk, he shows love by quietly handling your problems and remembering your habits. His growth edge: relax, and accept imperfection."],
+ female:["处女女聪明自律，气质干净，内心有一套自己的标准。她在感情里慢热谨慎，一旦认定便全心付出；表面挑剔，其实是希望两个人都变得更好。理解她的用心，她的温柔超乎想象。",
+       "The Virgo woman is intelligent, disciplined and quietly elegant, with standards of her own. Slow and careful in love, she gives everything once committed. Her criticism is really a wish for both of you to grow — understand that, and her tenderness will surprise you."],
+ good:[["细心靠谱","Meticulous"],["逻辑清晰","Logical"],["默默付出","Quietly devoted"]],bad:[["过于挑剔","Critical"],["容易焦虑","Anxious"]],
+ love:["日久生情型，爱在细节里","Love grows slowly, hidden in details"],
+ career:["医疗、数据、编辑、品质管理","Medicine, data, editing, quality control"]},
+{g:"♎",zh:"天秤座",en:"Libra",dates:"9.23 – 10.23",el:2,mode:0,ruler:["金星","Venus"],kw:["优雅","公正","重关系"],kwe:["Graceful","Fair","Diplomatic"],
+ male:["天秤男温文尔雅，谈吐得体，审美在线，是社交场上的绅士。感情里浪漫体贴，重视仪式感，但选择困难、怕冲突，有时显得优柔寡断；给他明确的选项，他会给你最舒服的陪伴。",
+       "The Libra man is polished and charming, with impeccable taste and manners. Romantic and considerate in love, he values little rituals — but he hates conflict and struggles to decide. Give him clear choices and he gives you the most comfortable companionship."],
+ female:["天秤女优雅迷人，天生懂得平衡与分寸，人缘极好。她在感情里追求平等与和谐，讨厌粗鲁和争吵；表面随和，内心其实很有主见。尊重她的品味与节奏，她会把日子过成诗。",
+       "The Libra woman is graceful and magnetic, a natural at balance and tact, loved by everyone. She seeks equality and harmony in love and hates rudeness or rows. Easygoing on the surface, she knows her own mind — respect her taste and pace, and she turns life into poetry."],
+ good:[["优雅得体","Graceful"],["公正客观","Fair"],["人缘好","Well-liked"]],bad:[["优柔寡断","Indecisive"],["怕得罪人","Avoids conflict"]],
+ love:["浪漫平衡型，重视仪式感","Romantic and balanced; loves rituals"],
+ career:["法律、设计、公关、外交","Law, design, PR, diplomacy"]},
+{g:"♏",zh:"天蝎座",en:"Scorpio",dates:"10.24 – 11.22",el:3,mode:1,ruler:["冥王星","Pluto"],kw:["深情","敏锐","意志强"],kwe:["Intense","Perceptive","Determined"],
+ male:["天蝎男神秘内敛，洞察力惊人，认定目标不达目的不罢休。感情里专一而炽烈，占有欲强，爱恨分明；他最恨背叛，一旦信任崩塌很难修复。走进他心里的人，会得到毫无保留的忠诚。",
+       "The Scorpio man is private and penetrating, unstoppable once he sets a goal. In love he is faithful and intense, possessive and all-or-nothing. Betrayal is unforgivable to him — but earn his trust, and his loyalty is absolute."],
+ female:["天蝎女外冷内热，气场神秘，直觉准得吓人。她在感情里全心投入、眼里揉不得沙子，爱得深也记得清。表面强势，其实极重感情；给她足够的安全感，她会是你最坚定的同盟。",
+       "The Scorpio woman is cool outside, fiery within, with uncanny intuition. She loves completely and tolerates no dishonesty, remembering everything. Strong on the surface, deeply emotional underneath — give her security and she becomes your fiercest ally."],
+ good:[["意志坚定","Determined"],["洞察力强","Perceptive"],["专一深情","Deeply loyal"]],bad:[["占有欲强","Possessive"],["记仇","Holds grudges"]],
+ love:["灵魂绑定型，非黑即白","Soul-deep bonds; all or nothing"],
+ career:["研究、金融、侦查、心理分析","Research, finance, investigation, psychology"]},
+{g:"♐",zh:"射手座",en:"Sagittarius",dates:"11.23 – 12.21",el:0,mode:2,ruler:["木星","Jupiter"],kw:["自由","乐观","爱探索"],kwe:["Free","Optimistic","Adventurous"],
+ male:["射手男阳光洒脱，爱旅行、爱哲思，心里装着远方。他在感情里真诚大方，但最怕被束缚和查岗；能陪他看世界、又给他自由空间的人，最能留住他的心。他的承诺一旦给出，分量很重。",
+       "The Sagittarius man is sunny and free-spirited, in love with travel and big ideas. Honest and generous in relationships, he fears being tied down or monitored. Share his adventures and respect his freedom, and his rare commitment will be rock-solid."],
+ female:["射手女独立开朗，像一阵自由的风，不喜欢小情小爱和勾心斗角。她在感情里坦率直接，讨厌猜疑；和她在一起永远不无聊，但要跟上她的节奏，接受她偶尔需要独自远行。",
+       "The Sagittarius woman is independent and bright, a free wind who dislikes petty drama. Direct and honest in love, she hates suspicion games. Life with her is never dull — just keep up with her pace and let her roam now and then."],
+ good:[["乐观豁达","Optimistic"],["真诚坦率","Honest"],["见识广博","Worldly"]],bad:[["怕被束缚","Restless"],["说话太直","Blunt"]],
+ love:["伙伴型爱情，一起看世界","Partners in adventure; explore together"],
+ career:["旅游、教育、出版、国际业务","Travel, education, publishing, global business"]},
+{g:"♑",zh:"摩羯座",en:"Capricorn",dates:"12.22 – 1.19",el:1,mode:0,ruler:["土星","Saturn"],kw:["坚韧","务实","有野心"],kwe:["Ambitious","Disciplined","Patient"],
+ male:["摩羯男沉稳内敛，事业心极强，是默默攀登高峰的人。他不擅长甜言蜜语，却会用责任感和实际行动守护爱人；缺点是工作狂、不懂浪漫，需要伴侣主动表达需求，他其实都记在心里。",
+       "The Capricorn man is reserved and driven, quietly climbing his mountain. Sweet talk is not his style — he protects his partner with responsibility and action. A workaholic who can seem unromantic, he actually remembers everything you tell him."],
+ female:["摩羯女独立坚强，目标清晰，是能把日子越过越好的人。她在感情里谨慎慢热，认定后极其专一可靠；表面冷静克制，内心渴望被理解和被心疼。她的爱，是细水长流的陪伴。",
+       "The Capricorn woman is strong, clear-eyed and steadily building a better life. Cautious and slow to open up, she is utterly faithful once committed. Calm on the surface, she longs to be understood — her love is a long, steady companionship."],
+ good:[["坚韧自律","Disciplined"],["责任感强","Responsible"],["有长远眼光","Far-sighted"]],bad:[["过于严肃","Serious"],["不善表达","Reserved"]],
+ love:["责任型爱情，爱是担当","Love as commitment and responsibility"],
+ career:["管理、金融、工程、创业","Management, finance, engineering, business"]},
+{g:"♒",zh:"水瓶座",en:"Aquarius",dates:"1.20 – 2.18",el:2,mode:1,ruler:["天王星","Uranus"],kw:["独立","创新","博爱"],kwe:["Original","Independent","Humanitarian"],
+ male:["水瓶男思想前卫，不走寻常路，对朋友比对恋人还上心是常有的事。他在感情里重视精神契合与自由，讨厌黏腻和控制；能和他聊未来、聊理想，又互不干涉的人，是他的理想型。",
+       "The Aquarius man thinks ahead of his time and walks his own path — sometimes more devoted to friends than romance. He needs mental connection and freedom, and hates clinginess. Talk futures and ideals with him, respect his space, and you are his ideal."],
+ female:["水瓶女独特聪明，有自己的世界和坚持，不随波逐流。她在感情里先做朋友再做恋人，看重理解与尊重；表面疏离，其实对认定的人极其长情。别试图改变她，欣赏她就好。",
+       "The Aquarius woman is original and bright, with a world and principles of her own. Friendship comes before romance for her; understanding and respect matter most. Seemingly distant, she is remarkably constant to those she chooses. Don't try to change her — appreciate her."],
+ good:[["思想独立","Original"],["博爱友善","Friendly"],["有远见","Visionary"]],bad:[["疏离冷淡","Detached"],["固执己见","Stubborn"]],
+ love:["灵魂朋友型，先懂我再爱我","Soul-friends first: understand, then love"],
+ career:["科技、科研、公益、新媒体","Tech, research, social causes, new media"]},
+{g:"♓",zh:"双鱼座",en:"Pisces",dates:"2.19 – 3.20",el:3,mode:2,ruler:["海王星","Neptune"],kw:["浪漫","善良","有灵气"],kwe:["Romantic","Compassionate","Dreamy"],
+ male:["双鱼男温柔浪漫，艺术气质浓，天生懂得体贴人。他在感情里全心投入、仪式感拉满，但容易心软逃避、缺乏主见；一个温柔而坚定的伴侣，能帮他把梦想落到实处。",
+       "The Pisces man is tender and romantic, artistic and naturally considerate. He loves wholeheartedly with grand romantic gestures, but can be soft-hearted and avoidant. A gentle yet steady partner helps him turn dreams into reality."],
+ female:["双鱼女如梦似幻，善良敏感，共情能力极强，是天生的治愈者。她在感情里渴望被宠爱、被保护，也愿意为爱付出一切；缺点是容易理想化对方。珍惜她的柔软，她会给你最浪漫的爱情。",
+       "The Pisces woman is dreamy, kind and deeply empathetic — a born healer. She longs to be cherished and protected, and gives everything for love, though she may idealise her partner. Treasure her softness, and she offers the most romantic love of all."],
+ good:[["善良体贴","Compassionate"],["浪漫有灵气","Romantic"],["直觉强","Intuitive"]],bad:[["容易逃避","Avoidant"],["太理想化","Idealistic"]],
+ love:["童话型爱情，渴望灵魂共鸣","Fairytale love; seeks soul resonance"],
+ career:["艺术、音乐、影视、疗愈行业","Art, music, film, healing work"]}
+];
+
+/* fortune phrase pools [zh,en] */
+var POOLS={
+overall:[
+["状态在线，做事顺手，适合把拖延已久的事情一口气推进。","You are in good form — a great time to push through things you have been putting off."],
+["节奏宜慢不宜快，先稳住基本盘，好运在后半程。","Slow and steady wins now; protect your base and luck builds later."],
+["贵人运不错，主动开口求助或合作，容易得到意想不到的支持。","Helpful people are around — ask, collaborate, and support will surprise you."],
+["想法很多但精力有限，挑最重要的一件事做深做透。","Many ideas, limited energy: pick the one thing that matters and do it well."],
+["适合学习与充电，新知识会在不久后派上大用场。","A good period for learning — new knowledge will soon prove very useful."],
+["情绪容易被外界牵动，少刷负面信息，多亲近让你放松的人。","Your mood is easily swayed; limit negative noise and stay near calming people."],
+["突破口在细节里，认真检查一遍流程，会发现被忽略的机会。","The breakthrough hides in details — review your process and spot the missed chance."],
+["适合整理与断舍离，清掉旧物旧念，空间和心情都会变轻。","Declutter time: clearing old things and old thoughts lightens both space and mind."]],
+love:[
+["单身者容易在日常场景里遇到聊得来的人，别宅着。","Singles may meet someone easy to talk to in everyday places — don't stay in."],
+["有伴者适合一起做件小事，陪伴比礼物更能升温。","Couples: doing something small together warms things more than gifts."],
+["把心里话说出来，别让对方猜，误会多半源于沉默。","Say what you feel instead of letting them guess; silence breeds misunderstanding."],
+["桃花偏旺，但要分辨是心动还是寂寞，慢一点更稳。","Romantic energy is high — tell real sparks from loneliness, and take it slow."],
+["适合制造小惊喜，一句真诚的夸奖胜过千言万语。","Plan a small surprise; one sincere compliment outweighs a thousand words."],
+["旧人旧事可能浮现，想清楚自己要什么，再决定是否回头。","Old flames or memories may resurface — know what you want before looking back."],
+["感情需要留白，给彼此一点空间，反而更亲近。","Leave some breathing room; a little space brings you closer."],
+["魅力值上升，主动一点，好感很容易被点燃。","Your charm is rising — be a little proactive and sparks will fly."]],
+career:[
+["工作推进顺利，适合汇报、提案或争取新项目。","Work flows well — good for presentations, proposals and new projects."],
+["留意沟通细节，重要事项留文字记录，避免口头误会。","Mind communication details; put key points in writing to avoid mix-ups."],
+["适合深耕专业技能，短期看不见回报，长期非常值钱。","Invest in your craft; the payoff is slow but very valuable long-term."],
+["团队协作是关键，主动补位会让你被看见。","Teamwork is key — stepping up to help gets you noticed."],
+["避免冲动跳槽或大改方向，先收集信息再决策。","Avoid impulsive job changes; gather information before deciding."],
+["有机会接触新领域，保持好奇，小尝试可能打开新门。","A new field may open up — stay curious and try small experiments."],
+["效率高峰期，把最难的任务放在精力最好的时段。","Peak efficiency: schedule your hardest task when energy is highest."],
+["注意与上级的沟通方式，先讲结论再讲过程。","With your boss, lead with the conclusion, then the process."]],
+money:[
+["财运平稳，正财为主，适合做预算和储蓄计划。","Finances are steady; focus on regular income, budgeting and saving."],
+["有意外小财的可能，但别因此放松大额支出把关。","A small windfall is possible — still keep big spending in check."],
+["避免冲动消费和跟风投资，看不懂的项目不要碰。","Avoid impulse buys and hype investments; skip what you don't understand."],
+["适合梳理账目，取消用不上的订阅，省下的就是赚到的。","Review your accounts and cancel unused subscriptions — saved is earned."],
+["投资眼光不错，但要分批进场，给自己留足余地。","Your investment eye is sharp; enter in stages and keep a buffer."],
+["人情支出可能增加，量力而行，情谊不在金额。","Social spending may rise — give within your means; friendship isn't priced."],
+["适合谈加薪、报价或合作分成，主动争取合理回报。","Good time to negotiate pay, prices or profit shares — ask fairly."],
+["守财比赚钱更重要，警惕高收益话术与借贷请求。","Guarding money matters more now; beware high-return pitches and loan requests."]],
+health:[
+["精力不错，适合运动出汗，睡眠质量也会跟着变好。","Energy is good — exercise, sweat, and sleep will improve too."],
+["注意颈肩与眼睛，每小时起来活动几分钟。","Watch your neck, shoulders and eyes; move a few minutes every hour."],
+["肠胃偏敏感，饮食清淡规律，少吃生冷油腻。","Your stomach is sensitive; eat light, regular meals and skip greasy food."],
+["适合早睡养神，睡前放下手机，恢复效果翻倍。","Sleep early and put the phone away — recovery doubles."],
+["情绪与身体互相影响，散步和晒太阳是最便宜的良药。","Mood and body affect each other; walks and sunlight are cheap medicine."],
+["旧的小毛病别拖，及时检查，安心比什么都重要。","Don't delay that small health issue — get it checked for peace of mind."],
+["适合尝试瑜伽、拉伸或冥想，让紧绷的神经松下来。","Try yoga, stretching or meditation to unwind tense nerves."],
+["多喝水、少熬夜，看似简单，却是这段时间最有效的保养。","Water and sleep sound simple, but they are your best care right now."]],
+advice:[
+["先完成，再完美。","Done is better than perfect."],
+["把时间花在重要的人身上。","Spend time on the people who matter."],
+["慢一点，反而更快。","Slower can be faster."],
+["说“不”也是一种能力。","Saying no is also a skill."],
+["今天的努力，是明天的底气。","Today's effort is tomorrow's confidence."],
+["保持好奇，好运喜欢有趣的人。","Stay curious — luck loves interesting people."],
+["整理桌面，就是整理思路。","Clearing your desk clears your mind."],
+["微笑是最便宜的幸运符。","A smile is the cheapest lucky charm."]]
+};
+var LUCKY_COLORS=[["金色","Gold","#d4af37"],["深蓝","Deep blue","#2b4acb"],["酒红","Burgundy","#8e2434"],["墨绿","Forest green","#1e6b4f"],["紫色","Purple","#7b4bc4"],["银白","Silver white","#c9ccd6"],["珊瑚橙","Coral orange","#f2764a"],["天青","Sky teal","#3aa6a0"],["玫瑰粉","Rose pink","#e58bb1"],["藏青","Navy","#1d2a52"],["米白","Cream","#efe6d0"],["橄榄绿","Olive","#7a8450"]];
+var DIRECTIONS=[["正东","East"],["东南","Southeast"],["正南","South"],["西南","Southwest"],["正西","West"],["西北","Northwest"],["正北","North"],["东北","Northeast"]];
+var YI=[["表白","Confess feelings"],["签约","Sign contracts"],["出行","Travel"],["学习新技能","Learn a skill"],["整理房间","Tidy your room"],["约朋友聚餐","Dinner with friends"],["运动健身","Exercise"],["谈合作","Discuss cooperation"],["理发换造型","New hairstyle"],["复盘计划","Review plans"],["主动沟通","Reach out"],["投资自己","Invest in yourself"]];
+var JI=[["冲动消费","Impulse shopping"],["熬夜","Staying up late"],["争吵翻旧账","Rehashing old fights"],["借钱给人","Lending money"],["空腹喝酒","Drinking on empty stomach"],["拖延重要事","Procrastinating"],["跟风投资","Hype investing"],["说气话","Speaking in anger"],["久坐不动","Sitting all day"],["过度承诺","Over-promising"]];
+
+/* ================= helpers ================= */
+var lang="both";
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function bi(zh,en){ /* bilingual block */
+  if(lang==="zh")return esc(zh);
+  if(lang==="en")return esc(en);
+  return esc(zh)+'<span class="en-sub">'+esc(en)+'</span>';
+}
+function lab(zh,en){ /* inline label */
+  if(lang==="zh")return esc(zh);
+  if(lang==="en")return esc(en);
+  return esc(zh)+' <span class="en-t" style="color:var(--gold)">'+esc(en)+'</span>';
+}
+function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function pick(r,arr){return arr[Math.floor(r()*arr.length)];}
+function score(r,lo,hi){return Math.round(lo+r()*(hi-lo));}
+function $(id){return document.getElementById(id);}
+
+/* ================= state ================= */
+var curSign=0, genderView="both";
+var askMatchGender=false; /* comparison view: waiting for 男生/女生 before Best match */
+var matchA={sign:0,gender:"male"}, matchB={sign:6,gender:"female"};
+var fortuneSign=0, period="day", fortuneDate=new Date();
+var calYear=fortuneDate.getFullYear(), calMonth=fortuneDate.getMonth();
+var yearWindowStart=fortuneDate.getFullYear()-5;
+/* 恢复初始 stays hidden until a result action runs: 与谁最配, 今日运势
+   or 年·月·日运势. Browsing signs/genders, the birthday finder, the
+   language switch and manually opening 相互匹配 do not reveal it. */
+var resetShown=false, resetHideTimer=null;
+function showReset(){
+  var btn=$("resetBtn");if(!btn)return;
+  if(resetHideTimer){clearTimeout(resetHideTimer);resetHideTimer=null;}
+  btn.classList.remove("done");
+  resetShown=true;
+  btn.classList.add("show");
+  btn.removeAttribute("aria-hidden");
+  btn.removeAttribute("tabindex");
+}
+
+/* stars */
+(function(){var box=$("stars"),r=rng(42),html="";
+for(var i=0;i<70;i++){var s=(r()*2.2+1).toFixed(1);
+html+='<i style="left:'+(r()*100).toFixed(1)+'%;top:'+(r()*100).toFixed(1)+'%;width:'+s+'px;height:'+s+'px;animation-delay:'+(r()*3).toFixed(1)+'s"></i>';}
+box.innerHTML=html;})();
+
+/* ================= sign grid ================= */
+function signBtnHTML(s,i,on){
+  var name=lang==="en"?s.en:s.zh, sub=lang==="en"?s.zh:s.en;
+  var badge=on?'<span class="sel-badge">✓ '+(lang==="en"?"Selected":"已选")+'</span>':"";
+  return '<button type="button" class="sign-btn'+(on?" on":"")+'" data-sign="'+i+'" data-el="'+s.el+'" aria-pressed="'+(on?"true":"false")+'">'+badge+
+    '<div class="g">'+s.g+'</div><div class="n">'+name+'</div><div class="e">'+sub+'</div><div class="d">'+s.dates+'</div></button>';
+}
+function renderGrids(){
+  $("signGrid").innerHTML=SIGNS.map(function(s,i){return signBtnHTML(s,i,i===curSign);}).join("");
+  $("fortuneGrid").innerHTML=SIGNS.map(function(s,i){return signBtnHTML(s,i,i===fortuneSign);}).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("#signGrid .sign-btn"),function(b){
+    b.onclick=function(){curSign=+b.dataset.sign;askMatchGender=false;renderGrids();renderDetail();};
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#fortuneGrid .sign-btn"),function(b){
+    b.onclick=function(){fortuneSign=+b.dataset.sign;curSign=fortuneSign;renderGrids();renderFortune();renderDetail();};
+  });
+}
+
+/* ================= personality detail ================= */
+function genderCard(s,g){
+  var male=g==="male";
+  var title=male?lab("男生性格","The Man"):lab("女生性格","The Woman");
+  var txt=male?s.male:s.female;
+  return '<div class="sub-card"><h4>'+(male?"♂ ":"♀ ")+title+'</h4><p>'+bi(txt[0],txt[1])+'</p></div>';
+}
+function renderDetail(focusAsk){
+  var s=SIGNS[curSign];
+  var kw=(lang==="en"?s.kwe:s.kw).map(function(k){return '<span class="chip">'+esc(k)+'</span>';}).join("");
+  var good=s.good.map(function(t){return '<span class="tag good">'+esc(lang==="en"?t[1]:t[0])+'</span>';}).join("");
+  var bad=s.bad.map(function(t){return '<span class="tag bad">'+esc(lang==="en"?t[1]:t[0])+'</span>';}).join("");
+  var cards="";
+  if(genderView==="both")cards='<div class="cols two">'+genderCard(s,"male")+genderCard(s,"female")+'</div>';
+  else cards='<div class="cols">'+genderCard(s,genderView)+'</div>';
+  $("signDetail").innerHTML=
+    '<div class="detail-head"><div class="glyph">'+s.g+'</div><div>'+
+      '<h3><span class="zh-t">'+s.zh+'</span><span class="en-t">'+s.en+'</span></h3>'+
+      '<div class="meta">'+s.dates+' · '+lab(ELEMENTS[s.el][0],ELEMENTS[s.el][1])+' · '+lab(MODES[s.mode][0],MODES[s.mode][1])+' · '+lab("守护星","Ruler")+' '+lab(s.ruler[0],s.ruler[1])+'</div>'+
+      '<div class="chips">'+kw+'</div></div></div>'+
+    '<div class="seg" id="genderSeg">'+
+      '<button type="button" data-g="male"'+(genderView==="male"?' class="on"':"")+'>♂ '+lab("男生","Male")+'</button>'+
+      '<button type="button" data-g="female"'+(genderView==="female"?' class="on"':"")+'>♀ '+lab("女生","Female")+'</button>'+
+      '<button type="button" data-g="both"'+(genderView==="both"?' class="on"':"")+'>'+lab("男女对比","Compare")+'</button>'+
+    '</div>'+cards+
+    '<div class="cols two">'+
+      '<div class="sub-card"><h4>'+lab("优点","Strengths")+'</h4><div class="taglist">'+good+'</div>'+
+      '<h4 style="margin-top:14px">'+lab("需要注意","Watch out")+'</h4><div class="taglist">'+bad+'</div></div>'+
+      '<div class="sub-card"><h4>'+lab("爱情模式","Love style")+'</h4><p>'+bi(s.love[0],s.love[1])+'</p>'+
+      '<h4 style="margin-top:12px">'+lab("适合领域","Career fit")+'</h4><p>'+bi(s.career[0],s.career[1])+'</p></div>'+
+    '</div>'+
+    (askMatchGender&&genderView==="both"
+      ? '<div class="match-ask" id="matchAsk" tabindex="-1" role="group" aria-label="'+
+          esc(lang==="en"?"Choose male or female first":"先选择男生还是女生")+'">'+
+          '<p class="match-ask-q">'+s.g+" "+esc(lang==="en"?s.en:s.zh)+" · "+
+            lab("先选择男生还是女生，再看与谁最配","Choose male or female first")+'</p>'+
+          '<div class="match-ask-btns">'+
+            '<button type="button" class="btn" id="askMale">♂ '+lab("男生","Male")+'</button>'+
+            '<button type="button" class="btn" id="askFemale">♀ '+lab("女生","Female")+'</button>'+
+          '</div>'+
+          '<button type="button" class="match-ask-cancel" id="askCancel">'+lab("取消","Cancel")+'</button>'+
+        '</div>'
+      : '<div class="detail-actions">'+
+          '<button type="button" class="btn ghost" id="goMatch">'+lab("与谁最配","Best match")+'</button>'+
+          '<button type="button" class="btn ghost" id="goFortune">'+lab("今日运势","Today")+'</button>'+
+        '</div>');
+  Array.prototype.forEach.call(document.querySelectorAll("#genderSeg button"),function(b){
+    b.onclick=function(){genderView=b.dataset.g;askMatchGender=false;renderDetail();};
+  });
+  /* Carry over the sign AND the chosen gender, then actually find the
+     best-matching sign for Person B. Previously only the sign was
+     copied: the gender silently fell back to the old match-tab value
+     and Person B stayed on whatever stale selection was there (even
+     the same sign), so the result looked wrong — most noticeably on
+     phones, where this button is the main way into the match tab. */
+  function runBestMatch(gender){
+    askMatchGender=false;
+    renderDetail(); /* restore the normal action buttons for when they come back */
+    matchA={sign:curSign,gender:gender};
+    var best=-1,bestScore=-1;
+    for(var i=0;i<SIGNS.length;i++){
+      if(i===curSign)continue;
+      var t=compat(curSign,i).total;
+      if(t>bestScore){bestScore=t;best=i;}
+    }
+    matchB={sign:best,gender:gender==="male"?"female":"male"};
+    switchTab("match");renderMatch();
+    showReset(); /* 与谁最配 has run: 恢复初始 pops in */
+  }
+  if($("goMatch"))$("goMatch").onclick=function(){
+    /* 男女对比 shows both genders, so neither is chosen yet: ask
+       男生还是女生 first instead of silently reusing a stale gender. */
+    if(genderView==="both"){askMatchGender=true;renderDetail(true);return;}
+    runBestMatch(genderView);
+  };
+  if($("askMale"))$("askMale").onclick=function(){runBestMatch("male");};
+  if($("askFemale"))$("askFemale").onclick=function(){runBestMatch("female");};
+  if($("askCancel"))$("askCancel").onclick=function(){
+    askMatchGender=false;renderDetail();
+    var b=$("goMatch");if(b)b.focus({preventScroll:true});
+  };
+  if(focusAsk&&$("matchAsk")){
+    var ask=$("matchAsk");
+    ask.focus({preventScroll:true});
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    ask.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});
+  }
+  if($("goFortune"))$("goFortune").onclick=function(){fortuneSign=curSign;switchTab("fortune");renderGrids();renderFortune();showReset();};
+}
+
+/* ================= compatibility ================= */
+var EL_TEXT={
+"same":["同属{el}，节奏与价值观天然接近，理解彼此几乎不用解释。","Both {elEn} signs — your rhythms and values align naturally; you understand each other without much explaining."],
+"fire-air":["火与风相遇，风助火势：一个有热情，一个有想法，在一起火花不断。","Fire meets Air and the wind feeds the flame: passion plus ideas make constant sparks."],
+"earth-water":["土与水相融，土给水归宿，水让土滋润，是安稳长久的组合。","Earth and Water nourish each other — grounding meets tenderness, a recipe for lasting stability."],
+"fire-earth":["火想冲、土想稳，节奏不同容易互相嫌弃，但也能彼此补足短板。","Fire wants speed, Earth wants stability. Different tempos can grate, yet you complete each other's gaps."],
+"fire-water":["火与水天生相克又相吸，情绪与热情的碰撞强烈，需要学会降温与包容。","Fire and Water clash and attract in equal measure — intense, and in need of cooling and patience."],
+"air-earth":["风爱自由、土重实际，一个聊理想一个算账本，磨合好了就是梦想落地。","Air dreams, Earth calculates. With good tuning, this pair turns dreams into reality."],
+"air-water":["风与水一个重理性、一个重感受，沟通方式不同，但好奇心能把你们拉近。","Air thinks, Water feels. You communicate differently, but curiosity draws you together."]};
+function elKey(a,b){
+  if(a===b)return "same";
+  var p=[a,b].sort().join("-");
+  return {"0-2":"fire-air","1-3":"earth-water","0-1":"fire-earth","0-3":"fire-water","1-2":"air-earth","2-3":"air-water"}[p];
+}
+function compat(a,b){
+  var sa=SIGNS[a],sb=SIGNS[b];
+  var dist=Math.min(Math.abs(a-b),12-Math.abs(a-b));
+  /* Base score by the pair's aspect (distance on the zodiac wheel),
+     following the conventional ranking: same-element trines (dist 4,
+     e.g. 白羊–狮子) harmonise best, then fire–air / earth–water
+     sextiles (dist 2, e.g. 白羊–水瓶), same sign, oppositions
+     (dist 6, polar attraction), and finally the tense semisextile /
+     quincunx / square. The old formula rewarded the element pair
+     first and gave trines a penalty, so almost every sign's "best
+     match" came out as a capped 98 with 99 sub-scores and the
+     traditional best pairings (白羊–狮子, 金牛–处女…) ranked below
+     sextiles — the result looked wrong on desktop and phone alike. */
+  var base=[88,68,90,62,94,66,78][dist];
+  var r=rng(hashStr("match-"+Math.min(a,b)+"-"+Math.max(a,b)));
+  var jitter=r()*5-2.5; /* small per-pair variation, same both ways */
+  function sub(off){return Math.max(45,Math.min(97,Math.round(base+jitter+off+(r()*6-3))));}
+  var love=sub(dist===6?4:dist===4?2:dist===3?-2:0);
+  var talk=sub((sa.el===2||sb.el===2)?3:((sa.el===1||sa.el===3)&&(sb.el===1||sb.el===3))?-1:0);
+  var values=sub(sa.el===sb.el?3:dist===6?-3:dist===5?-2:0);
+  var long=sub((sa.el===1||sa.el===3||sb.el===1||sb.el===3)?2:-1);
+  /* the headline score is the average of the four bars, so the ring
+     and the bars can never contradict each other */
+  var total=Math.round((love+talk+values+long)/4);
+  return {total:total,love:love,talk:talk,values:values,long:long,dist:dist};
+}
+function personHTML(p,titleZh,titleEn,id){
+  var btns=SIGNS.map(function(s,i){
+    return '<button type="button" data-p="'+id+'" data-sign="'+i+'" data-el="'+s.el+'"'+(p.sign===i?' class="on"':"")+'><span class="g">'+s.g+'</span>'+(lang==="en"?s.en.replace(/座$/,""):s.zh.replace("座",""))+'</button>';
+  }).join("");
+  return '<h3>'+lab(titleZh,titleEn)+'</h3>'+
+    '<div class="seg" style="margin:0 0 12px">'+
+    '<button type="button" data-pg="'+id+'" data-g="male"'+(p.gender==="male"?' class="on"':"")+'>♂ '+lab("男生","Male")+'</button>'+
+    '<button type="button" data-pg="'+id+'" data-g="female"'+(p.gender==="female"?' class="on"':"")+'>♀ '+lab("女生","Female")+'</button></div>'+
+    '<div class="mini-grid">'+btns+'</div>';
+}
+function barRow(labelZh,labelEn,v){
+  return '<div class="bar-row"><span>'+lab(labelZh,labelEn)+'</span><div class="bar"><i style="width:'+v+'%"></i></div><b>'+v+'</b></div>';
+}
+function renderMatch(){
+  $("personA").innerHTML=personHTML(matchA,"第一位","Person A","A");
+  $("personB").innerHTML=personHTML(matchB,"第二位","Person B","B");
+  /* Scope to the two person pickers: the fortune period buttons also
+     carry data-p ("day"/"month"/"year"), and an unscoped selector
+     bound them too — tapping a period then overwrote matchB.sign
+     with NaN and froze the match result on stale/wrong values. */
+  Array.prototype.forEach.call(document.querySelectorAll("#personA [data-p],#personB [data-p]"),function(b){
+    b.onclick=function(){(b.dataset.p==="A"?matchA:matchB).sign=+b.dataset.sign;renderMatch();};
+  });
+  /* Picking one person's gender sets the other to the opposite:
+     第一位选男 → 第二位自然选女，反之亦然 (and the same from B's side). */
+  Array.prototype.forEach.call(document.querySelectorAll("#personA [data-pg],#personB [data-pg]"),function(b){
+    b.onclick=function(){
+      var me=b.dataset.pg==="A"?matchA:matchB, other=b.dataset.pg==="A"?matchB:matchA;
+      me.gender=b.dataset.g;
+      other.gender=b.dataset.g==="male"?"female":"male";
+      renderMatch();
+    };
+  });
+  var sa=SIGNS[matchA.sign],sb=SIGNS[matchB.sign],c=compat(matchA.sign,matchB.sign);
+  var verdict=c.total>=90?["天生一对","A match made in heaven"]:c.total>=82?["非常合拍","Highly compatible"]:
+    c.total>=72?["互补型组合","Complementary pair"]:c.total>=64?["磨合中见真情","Good with a little tuning"]:["挑战型组合","A challenging pair"];
+  var el=EL_TEXT[elKey(sa.el,sb.el)];
+  var elZh=el[0].replace("{el}",ELEMENTS[sa.el][0]), elEn=el[1].replace("{elEn}",ELEMENTS[sa.el][1]);
+  var nameA=(matchA.gender==="male"?"♂ ":"♀ ")+(lang==="en"?sa.en:sa.zh);
+  var nameB=(matchB.gender==="male"?"♂ ":"♀ ")+(lang==="en"?sb.en:sb.zh);
+  var tip=c.total>=80?["你们的相处秘诀是保持现在的默契，再多一点仪式感，好感会持续升温。","Your secret is simple: keep the chemistry and add small rituals — affection will keep growing."]:
+    c.total>=65?["多沟通、少猜测：把需求说清楚，你们的差异就会变成互补。","Communicate, don't guess. State your needs clearly and your differences become strengths."]:
+    ["这段关系需要更多耐心：尊重彼此的节奏，先做朋友、再谈感情，成功率更高。","This pairing needs patience. Respect each other's pace and build friendship first — it raises your odds a lot."];
+  var circ=2*Math.PI*62, off=circ*(1-c.total/100);
+  $("matchResult").innerHTML=
+    '<div class="score-wrap"><div class="score-ring">'+
+      '<svg width="148" height="148" viewBox="0 0 148 148"><circle class="track" cx="74" cy="74" r="62"/><circle class="val" cx="74" cy="74" r="62" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg>'+
+      '<div class="score-num"><div><b>'+c.total+'</b><br><span>'+lab("匹配指数","Match score")+'</span></div></div></div>'+
+    '<div class="bars"><p class="verdict">'+sa.g+" "+nameA+" × "+sb.g+" "+nameB+'<br>'+lab(verdict[0],verdict[1])+'</p>'+
+      barRow("感情契合","Romance",c.love)+barRow("沟通默契","Communication",c.talk)+
+      barRow("价值观","Values",c.values)+barRow("长久指数","Longevity",c.long)+'</div></div>'+
+    '<div class="cols two"><div class="sub-card"><h4>'+lab("元素解读","Element reading")+'</h4><p>'+bi(elZh,elEn)+'</p></div>'+
+    '<div class="sub-card"><h4>'+lab("相处建议","Relationship tip")+'</h4><p>'+bi(tip[0],tip[1])+'</p></div></div>'+
+    '<div class="cols two"><div class="sub-card"><h4>'+sa.g+" "+nameA+'</h4><p>'+bi((matchA.gender==="male"?sa.male:sa.female)[0],(matchA.gender==="male"?sa.male:sa.female)[1])+'</p></div>'+
+    '<div class="sub-card"><h4>'+sb.g+" "+nameB+'</h4><p>'+bi((matchB.gender==="male"?sb.male:sb.female)[0],(matchB.gender==="male"?sb.male:sb.female)[1])+'</p></div></div>';
+}
+$("swapBtn").onclick=function(){var t=matchA;matchA=matchB;matchB=t;renderMatch();};
+
+/* ================= fortune ================= */
+function dateKey(d,p){
+  var y=d.getFullYear(),m=("0"+(d.getMonth()+1)).slice(-2),day=("0"+d.getDate()).slice(-2);
+  return p==="day"?y+"-"+m+"-"+day:p==="month"?y+"-"+m:""+y;
+}
+function fortuneFor(signIdx,p,d){
+  var r=rng(hashStr("fortune-"+signIdx+"-"+p+"-"+dateKey(d,p)));
+  var overall=score(r,58,98);
+  function cat(pool){return {score:score(r,52,98),text:pick(r,pool)};}
+  var f={overall:overall,overallText:pick(r,POOLS.overall),love:cat(POOLS.love),career:cat(POOLS.career),
+    money:cat(POOLS.money),health:cat(POOLS.health),advice:pick(r,POOLS.advice),
+    color:pick(r,LUCKY_COLORS),number:1+Math.floor(r()*99),dir:pick(r,DIRECTIONS),
+    luckySign:Math.floor(r()*12),yi:[],ji:[]};
+  var yiPool=YI.slice(),jiPool=JI.slice();
+  for(var i=0;i<3;i++)f.yi.push(yiPool.splice(Math.floor(r()*yiPool.length),1)[0]);
+  for(var j=0;j<2;j++)f.ji.push(jiPool.splice(Math.floor(r()*jiPool.length),1)[0]);
+  var n=p==="day"?3:p==="month"?4:4;
+  f.sub=[];for(var k=0;k<n;k++)f.sub.push(score(r,50,97));
+  return f;
+}
+function starRow(v){var n=Math.round(v/20),s="";for(var i=0;i<5;i++)s+=i<n?"★":'<span class="off">★</span>';return s;}
+function catCard(zh,en,c){
+  return '<div class="cat"><h4><span>'+lab(zh,en)+'</span><span class="sc">'+c.score+'</span></h4>'+
+    '<div class="bar" style="margin-top:6px"><i style="width:'+c.score+'%"></i></div><p>'+bi(c.text[0],c.text[1])+'</p></div>';
+}
+function periodLabel(p,d){
+  var y=d.getFullYear(),m=d.getMonth()+1,day=d.getDate();
+  if(p==="day")return lang==="en"?d.toDateString():y+"年"+m+"月"+day+"日";
+  if(p==="month")return lang==="en"?d.toLocaleString("en",{month:"long",year:"numeric"}):y+"年"+m+"月";
+  return lang==="en"?y+"":y+"年";
+}
+function renderFortune(){
+  var s=SIGNS[fortuneSign],f=fortuneFor(fortuneSign,period,fortuneDate);
+  var subLabels=period==="day"?[["上午","Morning"],["下午","Afternoon"],["晚上","Evening"]]:
+    period==="month"?[["第一周","Week 1"],["第二周","Week 2"],["第三周","Week 3"],["第四周","Week 4"]]:
+    [["第一季度","Q1"],["第二季度","Q2"],["第三季度","Q3"],["第四季度","Q4"]];
+  var subBars=f.sub.map(function(v,i){return barRow(subLabels[i][0],subLabels[i][1],v);}).join("");
+  var yi=f.yi.map(function(t){return '<span class="tag good">'+esc(lang==="en"?t[1]:t[0])+'</span>';}).join("");
+  var ji=f.ji.map(function(t){return '<span class="tag bad">'+esc(lang==="en"?t[1]:t[0])+'</span>';}).join("");
+  var ls=SIGNS[f.luckySign];
+  $("fortuneDetail").innerHTML=
+    '<div class="fortune-head"><div>'+
+      '<h3 style="margin:0;font-size:24px">'+s.g+' <span class="zh-t">'+s.zh+'</span><span class="en-t" style="color:var(--gold)">'+s.en+'</span></h3>'+
+      '<div class="meta">'+periodLabel(period,fortuneDate)+' · '+lab("综合运势","Overall")+'</div></div>'+
+      '<div style="text-align:right"><div class="stars-row">'+starRow(f.overall)+'</div>'+
+      '<div style="font-family:\'Noto Serif SC\',serif;font-size:30px;font-weight:900;color:var(--gold)">'+f.overall+'<span style="font-size:14px;color:var(--muted)"> / 100</span></div></div></div>'+
+    '<p style="font-size:15.5px;margin:12px 0 0">'+bi(f.overallText[0],f.overallText[1])+'</p>'+
+    '<div class="cat-grid">'+catCard("爱情","Love",f.love)+catCard("事业","Career",f.career)+
+      catCard("财运","Money",f.money)+catCard("健康","Health",f.health)+'</div>'+
+    '<div class="cols two"><div class="sub-card"><h4>'+lab(period==="day"?"时段运势":period==="month"?"周运势":"季度运势",period==="day"?"By time of day":period==="month"?"By week":"By quarter")+'</h4>'+subBars+'</div>'+
+    '<div class="sub-card"><h4>'+lab("一句话建议","One-line advice")+'</h4><p style="font-size:17px;font-weight:700">'+bi(f.advice[0],f.advice[1])+'</p>'+
+      '<div class="yiji" style="margin-top:10px"><div><div class="meta">'+lab("宜","Do")+'</div><div class="taglist">'+yi+'</div></div>'+
+      '<div><div class="meta">'+lab("忌","Avoid")+'</div><div class="taglist">'+ji+'</div></div></div></div></div>'+
+    '<div class="lucky">'+
+      '<div class="item"><div class="k">'+lab("幸运色","Lucky colour")+'</div><div class="v"><span class="swatch" style="background:'+f.color[2]+'"></span>'+esc(lang==="en"?f.color[1]:f.color[0])+'</div></div>'+
+      '<div class="item"><div class="k">'+lab("幸运数字","Lucky number")+'</div><div class="v">'+f.number+'</div></div>'+
+      '<div class="item"><div class="k">'+lab("幸运方位","Lucky direction")+'</div><div class="v">'+esc(lang==="en"?f.dir[1]:f.dir[0])+'</div></div>'+
+      '<div class="item"><div class="k">'+lab("贵人星座","Lucky sign")+'</div><div class="v">'+ls.g+" "+esc(lang==="en"?ls.en:ls.zh)+'</div></div>'+
+    '</div>';
+  renderCalendar();
+}
+/* ================= calendar ================= */
+var MONTHS_EN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var MONTHS_EN_S=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function sameDay(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();}
+function setFortuneDate(d){
+  fortuneDate=d;calYear=d.getFullYear();calMonth=d.getMonth();
+  if(d.getFullYear()<yearWindowStart||d.getFullYear()>yearWindowStart+11)yearWindowStart=d.getFullYear()-5;
+  renderFortune();renderRank();
+}
+function yearOptions(sel){
+  var nowY=new Date().getFullYear();
+  var lo=Math.min(nowY-10,sel-2),hi=Math.max(nowY+10,sel+2),html="";
+  for(var y=lo;y<=hi;y++)html+='<option value="'+y+'"'+(y===sel?" selected":"")+'>'+y+(lang==="en"?"":"年")+'</option>';
+  return html;
+}
+function renderCalendar(){
+  var card=$("calendarCard");if(!card)return;
+  var today=new Date(),s=SIGNS[fortuneSign];
+  var seg='<div class="seg period-seg" id="periodSeg" style="margin:0">'+
+    '<button type="button" data-p="day"'+(period==="day"?' class="on"':"")+'>'+lab("日运势","Daily")+'</button>'+
+    '<button type="button" data-p="month"'+(period==="month"?' class="on"':"")+'>'+lab("月运势","Monthly")+'</button>'+
+    '<button type="button" data-p="year"'+(period==="year"?' class="on"':"")+'>'+lab("年运势","Yearly")+'</button></div>';
+  var signName=lang==="en"?s.en:s.zh;
+  var html=seg;
+  if(period==="day"){
+    var first=new Date(calYear,calMonth,1);
+    var startOffset=(first.getDay()+6)%7; /* Monday first */
+    var start=new Date(calYear,calMonth,1-startOffset);
+    var monthOpts="";
+    for(var m=0;m<12;m++)monthOpts+='<option value="'+m+'"'+(m===calMonth?" selected":"")+'>'+(lang==="en"?MONTHS_EN[m]:(m+1)+"月")+'</option>';
+    var dateVal=fortuneDate.getFullYear()+"-"+("0"+(fortuneDate.getMonth()+1)).slice(-2)+"-"+("0"+fortuneDate.getDate()).slice(-2);
+    html+='<div class="cal-head"><div class="cal-title">'+
+      (lang==="en"?MONTHS_EN[calMonth]+" "+calYear:calYear+"年"+(calMonth+1)+"月")+
+      (lang==="both"?'<span class="en-t">'+MONTHS_EN[calMonth]+" "+calYear+'</span>':"")+'</div>'+
+      '<div class="cal-nav">'+
+      '<button type="button" class="cal-arrow" id="calPrev" aria-label="'+(lang==="en"?"Previous month":"上个月")+'">‹</button>'+
+      '<select id="calYearSel" aria-label="'+(lang==="en"?"Year":"年份")+'">'+yearOptions(calYear)+'</select>'+
+      '<select id="calMonthSel" aria-label="'+(lang==="en"?"Month":"月份")+'">'+monthOpts+'</select>'+
+      '<button type="button" class="cal-arrow" id="calNext" aria-label="'+(lang==="en"?"Next month":"下个月")+'">›</button>'+
+      '<button type="button" class="btn ghost" id="calToday">'+lab("今天","Today")+'</button></div></div>';
+    var wk=lang==="en"?["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]:["一","二","三","四","五","六","日"];
+    html+='<div class="cal-week">'+wk.map(function(w){return "<span>"+w+"</span>";}).join("")+'</div><div class="cal-grid">';
+    for(var i=0;i<42;i++){
+      var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);
+      var sc=fortuneFor(fortuneSign,"day",d).overall;
+      var cls="cal-cell"+(d.getMonth()!==calMonth?" other":"")+(sameDay(d,today)?" today":"")+(sameDay(d,fortuneDate)?" sel":"");
+      html+='<button type="button" class="'+cls+'" data-cal-day="'+d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()+'" aria-pressed="'+sameDay(d,fortuneDate)+'" aria-label="'+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()+'">'+
+        '<span class="dnum">'+d.getDate()+'</span><span class="dscore">'+s.g+' <b>'+sc+'</b></span></button>';
+    }
+    html+='</div><div class="cal-legend">'+
+      (lang==="en"?"Tap a date to see "+signName+"'s horoscope for that day. Gold ring = today.":
+       lang==="zh"?"点任意日期查看"+signName+"当天的运势，金色圈为今天。":
+       "点任意日期查看"+signName+"当天的运势，金色圈为今天。 Tap a date for that day's horoscope; gold ring = today.")+'</div>'+
+      '<div class="date-row"><span>'+lab("或直接选日期","Or pick a date")+'</span>'+
+      '<input type="date" id="fortuneDateInput" aria-label="'+(lang==="en"?"Pick a date":"选择日期")+'" value="'+dateVal+'"></div>';
+  }else if(period==="month"){
+    var vy=fortuneDate.getFullYear();
+    html+='<div class="cal-head"><div class="cal-title">'+
+      (lang==="en"?""+vy:vy+"年")+(lang==="both"?'<span class="en-t">Monthly · '+vy+'</span>':"")+'</div>'+
+      '<div class="cal-nav">'+
+      '<button type="button" class="cal-arrow" id="calPrev" aria-label="'+(lang==="en"?"Previous year":"上一年")+'">‹</button>'+
+      '<select id="calYearSel" aria-label="'+(lang==="en"?"Year":"年份")+'">'+yearOptions(vy)+'</select>'+
+      '<button type="button" class="cal-arrow" id="calNext" aria-label="'+(lang==="en"?"Next year":"下一年")+'">›</button>'+
+      '<button type="button" class="btn ghost" id="calToday">'+lab("本月","This month")+'</button></div></div>'+
+      '<div class="my-grid">';
+    for(var mm=0;mm<12;mm++){
+      var md=new Date(vy,mm,1);
+      var msc=fortuneFor(fortuneSign,"month",md).overall;
+      var mcls="my-cell"+(vy===today.getFullYear()&&mm===today.getMonth()?" cur":"")+(mm===fortuneDate.getMonth()?" sel":"");
+      html+='<button type="button" class="'+mcls+'" data-cal-month="'+mm+'" aria-pressed="'+(mm===fortuneDate.getMonth())+'">'+
+        '<span class="mname">'+(lang==="en"?MONTHS_EN_S[mm]:(mm+1)+"月")+'</span>'+
+        '<span class="mscore">'+s.g+' <b>'+msc+'</b></span></button>';
+    }
+    html+='</div><div class="cal-legend">'+
+      (lang==="en"?"Tap a month to see "+signName+"'s monthly horoscope.":
+       lang==="zh"?"点任意月份查看"+signName+"的月运势，金色圈为本月。":
+       "点任意月份查看"+signName+"的月运势。 Tap a month for the monthly horoscope.")+'</div>';
+  }else{
+    var sy=fortuneDate.getFullYear();
+    html+='<div class="cal-head"><div class="cal-title">'+
+      (lang==="en"?"Yearly horoscope":"年运势")+(lang==="both"?'<span class="en-t">Yearly</span>':"")+'</div>'+
+      '<div class="cal-nav">'+
+      '<button type="button" class="cal-arrow" id="calPrev" aria-label="'+(lang==="en"?"Earlier years":"更早年份")+'">‹</button>'+
+      '<select id="calYearSel" aria-label="'+(lang==="en"?"Year":"年份")+'">'+yearOptions(sy)+'</select>'+
+      '<button type="button" class="cal-arrow" id="calNext" aria-label="'+(lang==="en"?"Later years":"更晚年份")+'">›</button>'+
+      '<button type="button" class="btn ghost" id="calToday">'+lab("今年","This year")+'</button></div></div>'+
+      '<div class="my-grid">';
+    for(var yi2=0;yi2<12;yi2++){
+      var yy=yearWindowStart+yi2;
+      var ysc=fortuneFor(fortuneSign,"year",new Date(yy,0,1)).overall;
+      var ycls="my-cell"+(yy===today.getFullYear()?" cur":"")+(yy===sy?" sel":"");
+      html+='<button type="button" class="'+ycls+'" data-cal-year="'+yy+'" aria-pressed="'+(yy===sy)+'">'+
+        '<span class="mname">'+yy+(lang==="en"?"":"年")+'</span>'+
+        '<span class="mscore">'+s.g+' <b>'+ysc+'</b></span></button>';
+    }
+    html+='</div><div class="cal-legend">'+
+      (lang==="en"?"Tap a year to see "+signName+"'s yearly horoscope.":
+       lang==="zh"?"点任意年份查看"+signName+"的年运势，金色圈为今年。":
+       "点任意年份查看"+signName+"的年运势。 Tap a year for the yearly horoscope.")+'</div>';
+  }
+  card.innerHTML=html;
+  Array.prototype.forEach.call(card.querySelectorAll("#periodSeg button"),function(b){
+    b.addEventListener("click",function(){
+      period=b.dataset.p;
+      calYear=fortuneDate.getFullYear();calMonth=fortuneDate.getMonth();
+      renderFortune();renderRank();
+    });
+  });
+  var prev=$("calPrev"),next=$("calNext"),todayBtn=$("calToday"),yearSel=$("calYearSel");
+  if(prev)prev.addEventListener("click",function(){
+    if(period==="day"){var d=new Date(calYear,calMonth-1,1);calYear=d.getFullYear();calMonth=d.getMonth();renderCalendar();}
+    else if(period==="month"){setFortuneDate(new Date(fortuneDate.getFullYear()-1,fortuneDate.getMonth(),1));}
+    else{yearWindowStart-=12;renderCalendar();}
+  });
+  if(next)next.addEventListener("click",function(){
+    if(period==="day"){var d=new Date(calYear,calMonth+1,1);calYear=d.getFullYear();calMonth=d.getMonth();renderCalendar();}
+    else if(period==="month"){setFortuneDate(new Date(fortuneDate.getFullYear()+1,fortuneDate.getMonth(),1));}
+    else{yearWindowStart+=12;renderCalendar();}
+  });
+  if(todayBtn)todayBtn.addEventListener("click",function(){setFortuneDate(new Date());});
+  if(yearSel)yearSel.addEventListener("change",function(){
+    var y=+this.value;
+    if(period==="day"){calYear=y;renderCalendar();}
+    else setFortuneDate(new Date(y,period==="month"?fortuneDate.getMonth():0,1));
+  });
+  var monthSel=$("calMonthSel");
+  if(monthSel)monthSel.addEventListener("change",function(){calMonth=+this.value;renderCalendar();});
+  var dateInput=$("fortuneDateInput");
+  if(dateInput)dateInput.addEventListener("change",function(){
+    if(this.value){var p=this.value.split("-");setFortuneDate(new Date(+p[0],+p[1]-1,+p[2]));}
+  });
+  Array.prototype.forEach.call(card.querySelectorAll("[data-cal-day]"),function(b){
+    b.addEventListener("click",function(){
+      var p=b.dataset.calDay.split("-");
+      setFortuneDate(new Date(+p[0],+p[1],+p[2]));
+    });
+  });
+  Array.prototype.forEach.call(card.querySelectorAll("[data-cal-month]"),function(b){
+    b.addEventListener("click",function(){
+      setFortuneDate(new Date(fortuneDate.getFullYear(),+b.dataset.calMonth,1));
+    });
+  });
+  Array.prototype.forEach.call(card.querySelectorAll("[data-cal-year]"),function(b){
+    b.addEventListener("click",function(){
+      setFortuneDate(new Date(+b.dataset.calYear,0,1));
+    });
+  });
+}
+function renderRank(){
+  var rows=SIGNS.map(function(s,i){return {i:i,score:fortuneFor(i,period,fortuneDate).overall};})
+    .sort(function(a,b){return b.score-a.score;});
+  var title=periodLabel(period,fortuneDate)+" "+lab("运势排行榜","Horoscope ranking");
+  $("rankCard").innerHTML='<h3 style="margin:0 0 4px;font-size:18px">'+title+'</h3>'+
+    '<p class="sec-sub" style="margin-bottom:8px">'+lab("点任意星座查看详情","Tap a sign for details")+'</p>'+
+    rows.map(function(r,idx){var s=SIGNS[r.i];
+      return '<button type="button" class="rank-row'+(idx<3?" top":"")+'" data-rank="'+r.i+'"><span class="no">'+(idx+1)+'</span>'+
+      '<span>'+s.g+" "+esc(lang==="en"?s.en:s.zh)+' <span style="color:var(--muted);font-size:12.5px">'+esc(lang==="en"?s.zh:s.en)+'</span></span>'+
+      '<span class="sc">'+r.score+'</span></button>';}).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-rank]"),function(b){
+    b.onclick=function(){fortuneSign=+b.dataset.rank;curSign=fortuneSign;renderGrids();renderFortune();renderDetail();
+      $("fortuneDetail").scrollIntoView({behavior:"smooth",block:"start"});};
+  });
+}
+
+/* ================= tabs / language / finder ================= */
+function switchTab(name,scroll){
+  /* Entering 年·月·日运势 counts as running it, so 恢复初始 pops in.
+     No other tab does this on its own. */
+  if(name==="fortune")showReset();
+  Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){
+    b.classList.toggle("on",b.dataset.tab===name);
+    b.setAttribute("aria-pressed",b.dataset.tab===name?"true":"false");});
+  ["personality","match","fortune"].forEach(function(n){
+    $("panel-"+n).classList.toggle("on",n===name);});
+  if(scroll!==false){
+    /* Bring the newly opened panel into view. Without this, switching
+       while scrolled down (common on desktop, where the sticky tab bar
+       stays on top) leaves the viewport over the footer and the new
+       panel looks like it never opened. */
+    var panel=$("panel-"+name);
+    requestAnimationFrame(function(){
+      panel.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  }
+}
+document.querySelector(".tabs").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("button[data-tab]"):null;
+  if(b)switchTab(b.dataset.tab);
+});
+Array.prototype.forEach.call(document.querySelectorAll(".langbar button"),function(b){
+  b.onclick=function(){
+    lang=b.dataset.lang;
+    document.body.className="lang-"+lang;
+    Array.prototype.forEach.call(document.querySelectorAll(".langbar button"),function(x){
+      x.classList.toggle("on",x===b);});
+    renderAll();
+  };
+});
+var CUTOFFS=[[1,19,9],[2,18,10],[3,20,11],[4,19,0],[5,20,1],[6,21,2],[7,22,3],[8,22,4],[9,22,5],[10,23,6],[11,22,7],[12,21,8]];
+function signByBirthday(m,d){
+  var c=CUTOFFS[m-1];
+  if(d<=c[1])return c[2];
+  return CUTOFFS[m%12][2];
+}
+(function(){
+  var bm=$("bMonth"),bd=$("bDay"),i;
+  for(i=1;i<=12;i++)bm.innerHTML+='<option value="'+i+'">'+i+'月</option>';
+  for(i=1;i<=31;i++)bd.innerHTML+='<option value="'+i+'">'+i+'日</option>';
+  bm.value=new Date().getMonth()+1;bd.value=new Date().getDate();
+  $("finder").onsubmit=function(e){
+    e.preventDefault();
+    curSign=fortuneSign=signByBirthday(+bm.value,+bd.value);askMatchGender=false;
+    renderAll();switchTab("personality",false);
+    $("panel-personality").scrollIntoView({behavior:"smooth",block:"start"});
+  };
+})();
+
+/* invite copy */
+$("copyBtn").onclick=function(){
+  var code="A6WCEK",msg=$("copyMsg");
+  function done(){msg.textContent=lang==="en"?"Copied! Redeem it in Settings within 48 hours of joining Muse.":
+    lang==="zh"?"已复制！加入 Muse 后 48 小时内在 Settings 中兑换。":
+    "已复制 Copied! 加入后 48 小时内在 Settings 兑换 · Redeem in Settings within 48 hours.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code).then(done,function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=code;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){msg.textContent=code;}
+    document.body.removeChild(ta);
+  }
+};
+
+function renderAll(){
+  var bm=$("bMonth"),bd=$("bDay"),i;
+  for(i=0;i<12;i++)bm.options[i].text=lang==="en"?["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][i]:(i+1)+"月";
+  for(i=0;i<31;i++)bd.options[i].text=lang==="en"?""+(i+1):(i+1)+"日";
+  renderGrids();renderDetail();renderMatch();renderFortune();renderRank();
+}
+renderAll();
+
+/* ================= reset / 恢复初始 =================
+   Like the restart key in the other games: one tap returns everything
+   to the exact state the app opened in — personality tab, Aries,
+   male/female comparison, the default match pair, today's daily
+   horoscope, birthday finder back to today. The language choice is
+   kept, same as restarting the other games. The button then hides
+   again, since the opening state has no 恢复初始 on screen. */
+$("resetBtn").onclick=function(){
+  curSign=0;genderView="both";askMatchGender=false;
+  matchA={sign:0,gender:"male"};matchB={sign:6,gender:"female"};
+  fortuneSign=0;period="day";fortuneDate=new Date();
+  calYear=fortuneDate.getFullYear();calMonth=fortuneDate.getMonth();
+  yearWindowStart=fortuneDate.getFullYear()-5;
+  $("bMonth").value=fortuneDate.getMonth()+1;
+  $("bDay").value=fortuneDate.getDate();
+  $("copyMsg").textContent="";
+  renderAll();
+  switchTab("personality",false);
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* body is the scroll container (see the frame-scrolling CSS), so
+     scroll it directly; window.scrollTo stays as a fallback */
+  document.body.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+  window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+  var btn=$("resetBtn");
+  resetShown=false;
+  btn.classList.add("done");
+  if(resetHideTimer)clearTimeout(resetHideTimer);
+  resetHideTimer=setTimeout(function(){
+    resetHideTimer=null;
+    if(resetShown)return; /* a result action ran again meanwhile */
+    btn.classList.remove("done","show");
+    btn.setAttribute("aria-hidden","true");
+    btn.setAttribute("tabindex","-1");
+  },1400);
+};
+
+/* ===== full-screen wide-view escape =====
+   Platforms like PlayMyAI embed the game in a narrow phone frame even on
+   desktop. When the viewport is narrow but the screen itself is wide,
+   offer a prominent button that expands to full screen, where the normal
+   wide desktop layout takes over. On phones (narrow screen) and on normal
+   wide windows the button never appears. */
+(function(){
+  var bar=$("fsBar"),btn=$("fsBtn"),close=$("fsClose"),toast=$("fsToast");
+  var dismissed=false,toastTimer=null;
+  function embeddedNarrow(){
+    return window.innerWidth<=680 &&
+      ((window.screen&&window.screen.width)||0)>=900 &&
+      !document.fullscreenElement && !document.webkitFullscreenElement;
+  }
+  function update(){bar.classList.toggle("show",!dismissed&&embeddedNarrow());}
+  function showToast(){
+    toast.textContent=
+      lang==="en"?"Full screen was blocked by the platform. Please use the platform's own full-screen button, or open the game link directly in your browser.":
+      lang==="zh"?"全屏被平台限制了，请点平台自己的全屏按钮，或把游戏链接复制到浏览器里直接打开。":
+      "全屏被平台限制了，请点平台自己的全屏按钮，或复制链接到浏览器直接打开。 Full screen was blocked by the platform.";
+    toast.classList.add("show");
+    if(toastTimer)clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove("show");},4500);
+  }
+  btn.onclick=function(){
+    var el=document.documentElement;
+    var req=el.requestFullscreen||el.webkitRequestFullscreen;
+    if(!req){showToast();return;}
+    try{
+      var p=req.call(el);
+      if(p&&p.catch)p.catch(function(){showToast();});
+    }catch(e){showToast();}
+  };
+  close.onclick=function(){dismissed=true;update();};
+  window.addEventListener("resize",update);
+  window.addEventListener("orientationchange",update);
+  document.addEventListener("fullscreenchange",update);
+  document.addEventListener("webkitfullscreenchange",update);
+  update();
+})();
+</script>
+</body>
+</html>
