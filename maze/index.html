@@ -126,11 +126,13 @@
   }
   .scorebox{flex:1;min-width:0;overflow:hidden;text-align:right;font-size:10.5px;color:#2e4a75;font-weight:700;white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.45)}
   .scorebox b{font-family:"Baloo 2",sans-serif;font-size:13px;color:#e8873a}
-  /* difficulty key: first in the bottom button row, same size and
-     shape as its neighbours, coloured by the current difficulty.
-     Current value on top, the word for difficulty underneath, so it
-     stays readable in English at phone width. */
-  .diffbtn{
+  /* level key: first in the bottom button row, same size and shape
+     as its neighbours, coloured by the current difficulty. The
+     current level on top (Level 1-1 / 关卡 1-1), the current
+     difficulty underneath in small type; tapping it opens the
+     treasure map, where levels are picked and the difficulty is
+     switched at the top. */
+  .levelbtn{
     position:relative;overflow:hidden;flex:1;border-radius:13px;padding:2px 1px;
     font-weight:900;font-size:12.5px;color:#fff;line-height:1.12;min-height:35px;
     white-space:nowrap;
@@ -139,17 +141,17 @@
     box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 16px rgba(90,110,170,.20);
     transition:transform .08s ease;
   }
-  .diffbtn::before{
+  .levelbtn::before{
     content:"";position:absolute;left:6%;right:6%;top:2px;height:42%;border-radius:999px;
     background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));
     pointer-events:none;
   }
-  .diffbtn .diffsub{display:block;font-size:9px;font-weight:700;letter-spacing:.05em;opacity:.92;line-height:1.15}
-  body.lang-en .diffbtn .diffsub{font-family:"Baloo 2",sans-serif}
-  .diffbtn.easy{background:linear-gradient(135deg,#57b877,#2f9e63)}
-  .diffbtn.normal{background:linear-gradient(135deg,#ffb35c,#ff8a5c)}
-  .diffbtn.hard{background:linear-gradient(135deg,#9a7fe0,#6f4fc4)}
-  .diffbtn:active{transform:scale(.95)}
+  .levelbtn .levelsub{display:block;font-size:9px;font-weight:700;letter-spacing:.05em;opacity:.92;line-height:1.15}
+  body.lang-en .levelbtn .levelsub{font-family:"Baloo 2",sans-serif}
+  .levelbtn.easy{background:linear-gradient(135deg,#57b877,#2f9e63)}
+  .levelbtn.normal{background:linear-gradient(135deg,#ffb35c,#ff8a5c)}
+  .levelbtn.hard{background:linear-gradient(135deg,#9a7fe0,#6f4fc4)}
+  .levelbtn:active{transform:scale(.95)}
   .progress{height:4px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(90,110,170,.12)}
   .progress i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ffd166,#ffb35c,#ff8a5c);transition:width .25s ease}
   .rule{text-align:left;font-size:10.5px;color:#2e4a75;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 rgba(255,255,255,.45)}
@@ -358,7 +360,7 @@
   @keyframes btnpulse{from{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 6px 16px rgba(90,110,170,.16)}to{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 4px rgba(255,138,92,.55)}}
   .cbtn:disabled{opacity:.45}
   .controls .cbtn{font-size:13.5px;padding-left:1px;padding-right:1px;min-height:40px}
-  .diffbtn{min-height:40px;font-size:13.5px}
+  .levelbtn{min-height:40px;font-size:13.5px}
   .cbtn.exitbtn{background:linear-gradient(135deg,rgba(255,224,224,.95),rgba(255,205,205,.85));color:#a84a52}
   /* brief win celebration, then auto-advance */
   .celebrate{
@@ -456,22 +458,29 @@
   .lvlbtn.cur{border-color:#ff8a5c;box-shadow:0 0 0 2.5px rgba(255,138,92,.5)}
   .lvlbtn:disabled{opacity:.42;box-shadow:none}
   .resetlink{margin-top:9px;font-size:12px;color:#b3bdd6;text-decoration:underline;min-height:28px}
-  /* difficulty choices */
-  .diffopt{
-    display:block;width:100%;text-align:left;border-radius:16px;padding:9px 12px 8px;margin:7px 0;
-    border:1.5px solid rgba(227,234,247,.95);min-height:44px;
-    background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,248,236,.6));
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 3px 9px rgba(90,110,170,.10);
+  /* difficulty selector at the top of the level map: three pills,
+     each with that difficulty's star count, the current one filled
+     in its colour; switching re-renders the map below it */
+  .mapdiff{margin:5px 0 1px}
+  .mapdiff .dhead{text-align:left;font-weight:900;font-size:13.5px;color:#35426b;margin-bottom:4px}
+  .dseg{
+    display:flex;gap:4px;padding:3px;border-radius:999px;
+    background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,248,236,.45));
+    border:1px solid rgba(227,234,247,.95);
+    box-shadow:inset 0 1px 3px rgba(90,110,170,.14);
   }
-  .diffopt:active{transform:scale(.985)}
-  .diffopt .dname{font-weight:900;font-size:16px;color:#35426b;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-  .diffopt.easy .dname .dlabel{color:#2f9e63}
-  .diffopt.normal .dname .dlabel{color:#e8873a}
-  .diffopt.hard .dname .dlabel{color:#6f4fc4}
-  .diffopt .dstats{font-family:"Baloo 2","Noto Sans SC",sans-serif;font-size:12px;font-weight:700;color:#e8873a;white-space:nowrap}
-  .diffopt .ddesc{display:block;font-size:11.5px;color:#7c88ad;margin-top:1px;line-height:1.35}
-  .diffopt.cur{border-color:#ff8a5c;box-shadow:0 0 0 2.5px rgba(255,138,92,.45),inset 0 1px 0 rgba(255,255,255,.95)}
-  .curbadge{font-size:10px;font-weight:900;color:#fff;background:linear-gradient(135deg,#ffb35c,#ff8a5c);border-radius:999px;padding:1px 7px;vertical-align:2px;white-space:nowrap}
+  .dseg button{
+    flex:1;min-width:0;border-radius:999px;padding:4px 2px 3px;min-height:38px;
+    font-weight:900;font-size:13.5px;color:#7c88ad;line-height:1.15;white-space:nowrap;
+    transition:transform .08s ease;
+  }
+  .dseg button small{display:block;font-size:9.5px;font-weight:700;opacity:.88;line-height:1.15}
+  .dseg button:active{transform:scale(.96)}
+  .dseg button.cur{color:#fff;text-shadow:0 1px 2px rgba(60,60,90,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 4px 10px rgba(90,110,170,.25)}
+  .dseg button.cur.easy{background:linear-gradient(135deg,#57b877,#2f9e63)}
+  .dseg button.cur.normal{background:linear-gradient(135deg,#ffb35c,#ff8a5c)}
+  .dseg button.cur.hard{background:linear-gradient(135deg,#9a7fe0,#6f4fc4)}
+  .mapdiff .ddesc{font-size:11px;color:#8a94b8;margin-top:4px;line-height:1.35}
   @media (max-height:720px){
     .wincastle{font-size:22px}
     .bigstars{font-size:25px}
@@ -576,10 +585,10 @@
     footer{grid-column:8/-1;grid-row:5;font-size:10.5px}
     footer .code{font-size:11.5px;min-height:19px;padding:0 7px}
     .controls{grid-row:6;width:100%;justify-self:center;gap:8px}
-    .controls .cbtn,.diffbtn{min-height:43px;font-size:15px;border-radius:14px}
+    .controls .cbtn,.levelbtn{min-height:43px;font-size:15px;border-radius:14px}
     .cbtn small{font-size:10.5px}
-    .diffbtn .diffsub{font-size:10px}
-    .cbtn:hover,.diffbtn:hover{filter:brightness(1.04)}
+    .levelbtn .levelsub{font-size:10px}
+    .cbtn:hover,.levelbtn:hover{filter:brightness(1.04)}
     .sheet{width:min(92vw,430px);max-width:92vw}
     .lvlbtn{min-height:52px;font-size:17px}
     .celebrate{width:min(78vw,340px)}
@@ -595,7 +604,7 @@
   @media (min-width:900px) and (max-height:700px){
     h1{font-size:19px}
     .msg{font-size:13px}
-    .controls .cbtn,.diffbtn{font-size:14px}
+    .controls .cbtn,.levelbtn{font-size:14px}
   }
   @media (min-width:900px) and (max-height:560px){
     .seal{display:none}
@@ -603,7 +612,7 @@
   }
   @media (max-width:899px) and (min-height:700px){
     .msg{min-height:22px;font-size:13px}
-    .controls .cbtn,.diffbtn{min-height:48px;font-size:15px}
+    .controls .cbtn,.levelbtn{min-height:48px;font-size:15px}
   }
   /* ---------- embeds & squarish windows: same smaller stage ----------
      A 480x640 embed (itch / Game Jolt), a tablet or a narrow
@@ -716,10 +725,9 @@
   <div class="msg" id="msg"></div>
 
   <div class="controls">
-    <button class="diffbtn normal" id="diffBtn" type="button" aria-label="Difficulty: Normal"></button>
+    <button class="levelbtn normal" id="levelBtn" type="button" aria-label="Level 1-1"></button>
     <button class="cbtn primary" id="hintBtn" type="button"></button>
     <button class="cbtn" id="restartBtn" type="button"></button>
-    <button class="cbtn" id="mapBtn" type="button"></button>
     <button class="cbtn exitbtn" id="exitBtn" type="button"></button>
   </div>
 
@@ -759,23 +767,12 @@
 <div class="overlay" id="mapOverlay">
   <div class="sheet" role="dialog" aria-modal="true">
     <h2 id="mapTitle"></h2>
+    <div class="mapdiff" id="mapDiff"></div>
     <div class="sub" id="mapSub"></div>
     <div id="mapBody"></div>
     <button class="resetlink" id="resetBtn" type="button"></button>
     <div class="sheetbtns">
       <button class="cbtn primary" id="mapCloseBtn" type="button"></button>
-    </div>
-  </div>
-</div>
-
-<!-- difficulty sheet -->
-<div class="overlay" id="diffOverlay">
-  <div class="sheet" role="dialog" aria-modal="true">
-    <h2 id="diffTitle"></h2>
-    <div class="sub" id="diffSub"></div>
-    <div id="diffBody"></div>
-    <div class="sheetbtns">
-      <button class="cbtn" id="diffCloseBtn" type="button"></button>
     </div>
   </div>
 </div>
@@ -813,7 +810,8 @@ var STR = {
   score:{zh:"分数",en:"Score"},
   rule:{zh:"走完<b>所有桥</b>不重复 · 🏰城堡在最后，小心别掉下去！",en:"Cross <b>every bridge</b> once · 🏰 Castle last — don't fall!"},
   undo:{zh:"↩ 撤销",en:"Undo"}, hint:{zh:"💡 提示",en:"Hint"},
-  restart:{zh:"↺ 重开",en:"Restart"}, map:{zh:"🗺 地图",en:"Map"},
+  restart:{zh:"↺ 重开",en:"Restart"},   map:{zh:"🗺 关卡",en:"🗺 Level"},
+  levelKey:{zh:"点开选关卡和难度",en:"Tap to pick a level and difficulty"},
   start:{zh:"点相邻平台，过桥出发 · 城堡最后到",en:"Tap a platform to cross · Castle last"},
   good:{zh:"稳稳过桥，金光亮起来啦！",en:"Steady! Golden bridge lit!"},
   gem:{zh:"捡到宝石 +50！",en:"Gem +50!"},
@@ -845,13 +843,9 @@ var STR = {
   best:{zh:"最佳",en:"Best"},
   difficulty:{zh:"难度",en:"Difficulty"},
   diffEasy:{zh:"简单",en:"Easy"}, diffNormal:{zh:"普通",en:"Normal"}, diffHard:{zh:"困难",en:"Hard"},
-  diffTitle:{zh:"选择难度",en:"Choose Difficulty"},
-  diffSub:{zh:"选适合自己的，每个难度单独记进度，切换不丢记录",en:"Pick your pace — each difficulty keeps its own progress"},
   diffEasyDesc:{zh:"桥少、路口少，适合新手和孩子，一关很快",en:"Fewer bridges and junctions — great for beginners and kids"},
   diffNormalDesc:{zh:"经典 36 关，难度刚刚好",en:"The classic 36 levels, just right"},
   diffHardDesc:{zh:"桥多、路口多，高手来挑战",en:"Many bridges and junctions — a real challenge"},
-  diffCurrent:{zh:"当前",en:"Current"},
-  diffKeep:{zh:"继续当前难度",en:"Keep current difficulty"},
   diffSwitched:{zh:"已切换难度，进度各记各的，放心玩",en:"Difficulty switched — progress kept separately"},
   fullscreen:{zh:"全屏",en:"Fullscreen"},
   exitFullscreen:{zh:"退出全屏",en:"Exit fullscreen"},
@@ -1937,7 +1931,7 @@ function fitOverlay(ov){
   sheet.style.setProperty("--fit",s.toFixed(3));
 }
 function refitOpenOverlays(){
-  [$("winOverlay"),$("mapOverlay"),$("exitOverlay"),$("diffOverlay")].forEach(function(ov){
+  [$("winOverlay"),$("mapOverlay"),$("exitOverlay")].forEach(function(ov){
     if(ov.classList.contains("show"))fitOverlay(ov);
   });
 }
@@ -2038,7 +2032,14 @@ function totalStars(m){m=m||M;var s=0;for(var k in m.best)s+=m.best[k].stars||0;
 function totalGems(m){m=m||M;var s=0;for(var k in m.best)s+=m.best[k].gems||0;return s;}
 function diffLabel(d){return t(DIFFS[d||DIFF].name);}
 function renderHUD(){
-  $("statLevel").textContent=levelLabel(L?L.idx:M.current||0);
+  var curIdx=L?L.idx:(M.current||0);
+  $("statLevel").textContent=levelLabel(curIdx);
+  var lb=$("levelBtn");
+  lb.className="levelbtn "+DIFF;
+  lb.innerHTML=t("level")+" "+levelLabel(curIdx)+" ▾"+
+    '<span class="levelsub">'+diffLabel()+"</span>";
+  lb.setAttribute("aria-label",t("level")+" "+levelLabel(curIdx)+", "+
+    diffLabel()+" — "+t("levelKey"));
   $("statStars").textContent="⭐ "+totalStars()+"/"+(TOTAL*3);
   $("statGems").textContent="💎 "+totalGems();
   $("statStreak").textContent="🔥 "+(M.streak||0);
@@ -2070,7 +2071,6 @@ function renderTexts(){
   $("undoBtn").setAttribute("aria-label",t("undo").replace("↩ ","")+" -10");
   $("hintBtn").innerHTML=btnHTML("hint",' <small>-30</small>');
   $("restartBtn").innerHTML=btnHTML("restart");
-  $("mapBtn").innerHTML=btnHTML("map");
   $("exitBtn").innerHTML=btnHTML("exit");
   $("exitTitle").innerHTML=t("pauseTitle");
   $("exitContinueBtn").innerHTML=btnHTML("continueGame");
@@ -2082,7 +2082,7 @@ function renderTexts(){
   $("winMapBtn").innerHTML=btnHTML("map");
   $("nextBtn").innerHTML=btnHTML(lastWin&&lastWin.idx>=TOTAL-1?"replay":"next");
   $("mapTitle").innerHTML=t("mapTitle");
-  $("mapSub").textContent=diffLabel()+" · ⭐ "+totalStars()+"/"+(TOTAL*3)+" · 💎 "+totalGems()+" · 🔥 "+(M.streak||0);
+  $("mapSub").textContent="⭐ "+totalStars()+"/"+(TOTAL*3)+" · 💎 "+totalGems()+" · 🔥 "+(M.streak||0);
   $("mapCloseBtn").innerHTML=btnHTML("close");
   $("resetBtn").innerHTML=t(resetArmed?"resetSure":"reset");
   $("footer").innerHTML=
@@ -2091,10 +2091,6 @@ function renderTexts(){
     '<span class="footnote"> '+(LANG==="en"?"Redeem in Settings within 48h — both get 1B tokens"
                 :"加入后48小时内在设置兑换，双方各得10亿 token")+'</span>';
   $("inviteCode").addEventListener("click",function(){copyText("A6WCEK");setMsg("copied");tone(1318.5,0.25,"sine",0.1);});
-  var db=$("diffBtn");
-  db.className="diffbtn "+DIFF;
-  db.innerHTML=diffLabel()+" ▾"+'<span class="diffsub">'+t("difficulty")+"</span>";
-  db.setAttribute("aria-label",t("difficulty")+": "+diffLabel());
   $("langZh").classList.toggle("on",LANG==="zh");
   $("langEn").classList.toggle("on",LANG==="en");
   $("soundBtn").textContent=save.sound?"🔊":"🔇";
@@ -2107,13 +2103,13 @@ function setLang(l){
   if(lastWin)makeShareCard(); /* the score card follows the language too */
 }
 
-/* ================= map ================= */
+/* ================= level map + difficulty ================= */
 var resetArmed=false;
 /* On phones, the tap that presses 保存退出 can fall through as a second
    ("ghost") tap at the same spot once the exit sheet disappears and the
    game board is back underneath. Ignore taps for a brief moment after
    保存退出 so that ghost tap cannot hit the board or a bottom button
-   (e.g. 地图) by accident. The map itself only opens from 地图. */
+   (e.g. 关卡 Level) by accident. The map itself only opens from 关卡. */
 var exitGuardUntil=0;
 function guardNow(){return window.performance&&performance.now?performance.now():Date.now();}
 ["pointerdown","click"].forEach(function(ev){
@@ -2123,7 +2119,29 @@ function guardNow(){return window.performance&&performance.now?performance.now()
 });
 function showMap(){
   pauseTimer();
-  resetArmed=false;renderTexts();
+  resetArmed=false;
+  renderMap();
+  $("mapOverlay").classList.add("show");
+  fitOverlay($("mapOverlay"));
+}
+/* The map sheet is the level picker: difficulty pills at the top,
+   then this difficulty's chapters and levels with its own stars and
+   locks. Re-rendered in place when the difficulty is switched, so
+   the sheet stays open and the map follows the difficulty. */
+function renderMap(){
+  renderTexts();
+  var dh='<div class="dhead">'+t("difficulty")+'</div><div class="dseg" role="group" aria-label="'+t("difficulty")+'">';
+  DIFF_ORDER.forEach(function(d){
+    var m=save.modes[d];
+    dh+='<button type="button" class="'+d+(d===DIFF?" cur":"")+'" data-diff="'+d+'"'+
+      ' aria-pressed="'+(d===DIFF?"true":"false")+'">'+t(DIFFS[d].name)+
+      "<small>⭐ "+totalStars(m)+"/"+(TOTAL*3)+"</small></button>";
+  });
+  dh+='</div><div class="ddesc">'+t(DIFFS[DIFF].desc)+"</div>";
+  $("mapDiff").innerHTML=dh;
+  Array.prototype.forEach.call($("mapDiff").querySelectorAll("[data-diff]"),function(btn){
+    btn.addEventListener("click",function(){switchDiff(btn.getAttribute("data-diff"));});
+  });
   var html="";
   CHAPTERS.forEach(function(ch,ci){
     html+='<div class="mapchap">'+ch.emoji+" "+(LANG==="en"?ch.en:ch.zh)+
@@ -2142,44 +2160,21 @@ function showMap(){
       loadLevel(parseInt(btn.getAttribute("data-lvl"),10));
     });
   });
-  $("mapOverlay").classList.add("show");
-  fitOverlay($("mapOverlay"));
-}
-
-/* ================= difficulty ================= */
-function showDiff(){
-  pauseTimer();
-  $("diffTitle").innerHTML=t("diffTitle");
-  $("diffSub").innerHTML=t("diffSub");
-  $("diffCloseBtn").innerHTML=btnHTML("diffKeep");
-  var html="";
-  DIFF_ORDER.forEach(function(d){
-    var m=save.modes[d];
-    html+='<button type="button" class="diffopt '+d+(d===DIFF?" cur":"")+'" data-diff="'+d+'">'+
-      '<span class="dname"><span class="dlabel">'+t(DIFFS[d].name)+
-      (d===DIFF?' <span class="curbadge">✓ '+tPlain("diffCurrent")+"</span>":"")+"</span>"+
-      '<span class="dstats">⭐ '+totalStars(m)+"/"+(TOTAL*3)+" · 💎 "+totalGems(m)+
-      " · 🔥 "+(m.streak||0)+"</span></span>"+
-      '<span class="ddesc">'+t(DIFFS[d].desc)+"</span></button>";
-  });
-  $("diffBody").innerHTML=html;
-  Array.prototype.forEach.call($("diffBody").querySelectorAll(".diffopt"),function(btn){
-    btn.addEventListener("click",function(){switchDiff(btn.getAttribute("data-diff"));});
-  });
-  $("diffOverlay").classList.add("show");
-  fitOverlay($("diffOverlay"));
 }
 function switchDiff(d){
-  $("diffOverlay").classList.remove("show");
-  if(d===DIFF){resumeOrNext();return;}
+  if(d===DIFF)return; /* already on it: stay in the map, nothing to do */
   /* each difficulty keeps its own progress; switching only changes
-     which record (and which 36 levels) is in play */
+     which record (and which 36 levels) is in play. The map stays
+     open and re-renders for the new difficulty; the level behind it
+     becomes that difficulty's current level. */
   DIFF=d;save.diff=d;M=save.modes[d];
   lastWin=null;shareCanvas=null;
+  resetArmed=false;
   persist();
-  hideWin();hideExit();$("mapOverlay").classList.remove("show");
+  hideWin();hideExit();
   loadLevel(Math.min(M.current||0,M.unlocked||0));
-  renderTexts();
+  renderMap();
+  fitOverlay($("mapOverlay"));
   setMsg("diffSwitched");
   tone(1046.5,0.25,"sine",0.1);tone(1318.5,0.3,"sine",0.09,0.09);
 }
@@ -2249,9 +2244,7 @@ $("undoBtn").addEventListener("pointerdown",function(e){e.stopPropagation();});
 $("undoBtn").addEventListener("click",undo);
 $("hintBtn").addEventListener("click",hint);
 $("restartBtn").addEventListener("click",function(){loadLevel(L.idx);});
-$("mapBtn").addEventListener("click",showMap);
-$("diffBtn").addEventListener("click",showDiff);
-$("diffCloseBtn").addEventListener("click",function(){$("diffOverlay").classList.remove("show");resumeOrNext();});
+$("levelBtn").addEventListener("click",showMap);
 $("winMapBtn").addEventListener("click",showMap);
 $("mapCloseBtn").addEventListener("click",function(){$("mapOverlay").classList.remove("show");resumeOrNext();});
 $("exitBtn").addEventListener("click",showExit);
@@ -2260,7 +2253,7 @@ $("exitSaveBtn").addEventListener("click",saveCard);
 $("exitQuitBtn").addEventListener("click",function(e){
   /* Save progress and go straight back to the main game screen.
      The treasure map does NOT open here — it only opens from the
-     地图 Map button. The brief guard stops this same tap's
+     关卡 Level button. The brief guard stops this same tap's
      fall-through ("ghost") tap on a phone from hitting the board
      or a bottom button underneath the sheet. */
   e.preventDefault();e.stopPropagation();
@@ -2302,7 +2295,7 @@ $("soundBtn").addEventListener("click",function(){
 $("winOverlay").addEventListener("click",function(e){
   if(e.target===$("winOverlay"))hideWin();
 });
-[$("mapOverlay"),$("exitOverlay"),$("diffOverlay")].forEach(function(ov){
+[$("mapOverlay"),$("exitOverlay")].forEach(function(ov){
   ov.addEventListener("click",function(e){
     if(e.target===ov){ov.classList.remove("show");resumeOrNext();}
   });
