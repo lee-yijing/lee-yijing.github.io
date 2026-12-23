@@ -367,6 +367,45 @@
     .subbtn{max-width:none;height:auto;font-size:15px;padding:1px 4px}
     .toast{bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   }
+  /* ---------- Desktop version ----------
+     On a laptop the game must fit ONE screen: HUD, arena and the
+     bottom keys (Guide / angle / Hold & Fire) all visible at once,
+     with the PLAY button in plain sight — never cropped below the
+     fold. Embedded players (itch etc.) can hand us an iframe taller
+     than the laptop screen, so the whole game is capped at 600px
+     tall and top-aligned: everything, fire key included, sits inside
+     the first screenful of a 1366×768 laptop. The ⛶ button (or F)
+     goes true fullscreen, where the cap lifts and the arena fills
+     the monitor. Popups and the toast anchor to the game box, not
+     the iframe, so they can never land below the visible fold. */
+  .kbhint{display:none}
+  @media (min-width:641px){
+    .wrap{position:relative;height:min(100dvh,600px);max-width:1240px;margin:0 auto}
+    #ovWin,#ovFail,#ovLevels,#ovHow{position:absolute;inset:0}
+    #ovWin .panel,#ovFail .panel,#ovLevels .panel,#ovHow .panel{max-height:100%}
+    .toast{position:absolute;bottom:104px}
+    /* menu sized for the capped stage: title, tagline and a big,
+       unmissable PLAY key all inside the arena */
+    #ovMenu .panel{padding:14px 28px 16px;max-height:100%}
+    #ovMenu h1{font-size:44px}
+    #ovMenu h1 br{display:none}
+    #ovMenu .panel p{font-size:13.5px;line-height:1.45;margin:6px 0}
+    #ovMenu .btnrow{margin-top:12px}
+    #btnPlay{padding:15px 44px;min-height:56px;font-size:22px;
+      box-shadow:0 10px 28px rgba(255,140,50,.55),0 0 0 2px rgba(255,233,189,.65)}
+    .kbhint{display:block;text-align:center;font-size:12px;color:#b8a888;margin:0}
+    .kbhint b{color:#ffc46e;font-weight:600}
+  }
+  @media (min-width:901px){
+    .toast{bottom:72px}
+    .sideinfo{left:max(16px,calc(50% - 604px))}
+  }
+  /* fullscreen: cap lifts, arena fills the monitor */
+  .wrap:fullscreen{height:100dvh;max-width:none;background:#0d0a18}
+  .wrap:-webkit-full-screen{height:100dvh;max-width:none;background:#0d0a18}
+  @media (max-width:640px) and (orientation:portrait){
+    #btnFull{display:none}
+  }
 </style>
 </head>
 <body>
@@ -379,6 +418,7 @@
     <span class="chip" id="hudStarsChip"><span class="gold">★</span><span id="hudStars">0 / 54</span></span>
     <span class="spacer"></span>
     <button class="hbtn" id="btnSound" aria-label="sound">♪</button>
+    <button class="hbtn" id="btnFull" aria-label="fullscreen" title="Fullscreen (F)">⛶</button>
     <button class="hbtn" id="btnLang">中文</button>
   </div>
 
@@ -468,6 +508,7 @@
       <button class="subbtn" id="btnRestart" data-i18n="restart">Restart</button>
     </div>
   </div>
+  <p class="kbhint" data-i18n="kbHint">🖱 Click / drag to aim · ↑ ↓ fine-tune · Space hold &amp; fire · H guide · R restart · F fullscreen</p>
 </div>
 
 <script>
@@ -656,6 +697,7 @@ var STR={
   angle:"ANGLE",guideBtn:"◆ GUIDE LINE",
   holdFireBtn:"◎ Hold & Fire",holdFireSub:"tap · or hold & release",
   invite:"Made with Muse · Invite code",copy:"Copy",copied:"Invite code copied!",
+  kbHint:"🖱 Click / drag to aim · ↑ ↓ fine-tune · Space hold & fire · H guide · R restart · F fullscreen",
   helpSub:"free · ∞ · tap to toggle",
   helpOn:"Guide on — explore angles, then fire",
   helpHit:"✓ HIT — fire!",
@@ -728,6 +770,7 @@ var STR={
   angle:"角度",guideBtn:"◆ 引导线",
   holdFireBtn:"◎ 屏息射击",holdFireSub:"轻点射击 · 按住屏息松开",
   invite:"用 Muse 制作 · 邀请码",copy:"复制",copied:"邀请码已复制！",
+  kbHint:"🖱 鼠标点击 / 拖动瞄准 · ↑ ↓ 微调角度 · 空格按住屏息松开射击 · H 引导线 · R 重开 · F 全屏",
   helpSub:"免费无限 · 点按开关",
   helpOn:"引导线已开启——探讨角度，再开火",
   helpHit:"✓ 命中——开火！",
@@ -3270,7 +3313,25 @@ $("btnCopy").onclick=function(){
     navigator.clipboard.writeText("A6WCEK").then(done).catch(done);
   }else done();
 };
+/* Desktop fullscreen: ⛶ button or F lifts the 600px height cap so
+   the arena fills the monitor; Esc / F again returns to the
+   one-screen laptop size. */
+function toggleFullscreen(){
+  var wrap=document.querySelector(".wrap");
+  try{
+    if(document.fullscreenElement||document.webkitFullscreenElement){
+      (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+    }else{
+      var p=(wrap.requestFullscreen||wrap.webkitRequestFullscreen).call(wrap);
+      if(p&&p.catch)p.catch(function(){});
+    }
+  }catch(err){}
+}
+$("btnFull").onclick=function(){audio();toggleFullscreen();};
+document.addEventListener("fullscreenchange",function(){setTimeout(relayout,60);});
+document.addEventListener("webkitfullscreenchange",function(){setTimeout(relayout,60);});
 document.addEventListener("keydown",function(e){
+  if(e.code==="KeyF"&&!e.repeat){toggleFullscreen();return;}
   if(!playing)return;
   if(e.code==="ShiftLeft"||e.code==="ShiftRight"||e.code==="Space"){
     e.preventDefault();
